@@ -8,6 +8,7 @@ import AiDataExportSandbox from './components/AiDataExportSandbox.vue'
 import ThemePreviewSandbox from './components/ThemePreviewSandbox.vue'
 import PageCopilotSandbox from './components/PageCopilotSandbox.vue'
 import DocCenterSandbox from './components/DocCenterSandbox.vue'
+import '../../../vendor/deckcore-ui/flowdesk-ui.css'
 import './style.css'
 
 /**

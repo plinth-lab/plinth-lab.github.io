@@ -8,6 +8,27 @@
  * - Repeatable structured-row tier table with add/remove/undo
  */
 import { computed, ref } from 'vue'
+import { FdButton, FdInput, FdSelect } from '../../../../vendor/deckcore-ui/flowdesk-ui.es.js'
+
+const channelFilterOptions = [
+  { label: '全部渠道', value: 'ALL' },
+  { label: 'AppStore', value: 'AppStore' },
+  { label: 'WebPay', value: 'WebPay' },
+  { label: 'GooglePlay', value: 'GooglePlay' },
+]
+
+const channelFormOptions = [
+  { label: 'AppStore', value: 'AppStore' },
+  { label: 'WebPay', value: 'WebPay' },
+  { label: 'GooglePlay', value: 'GooglePlay' },
+]
+
+const extTypeOptions = [
+  { label: '文本输入', value: 'text' },
+  { label: '数字输入', value: 'number' },
+  { label: '下拉单选', value: 'select' },
+  { label: '布尔开关', value: 'switch' },
+]
 
 interface ExtFieldDef {
   key: string
@@ -218,37 +239,32 @@ function saveForm() {
   <div class="vp-raw dc-crud-wrap">
     <div class="dc-crud-bar">
       <div class="dc-crud-filters">
-        <input v-model="keyword" type="text" class="dc-ctl-input" placeholder="搜索活动编码 / 名称...">
-        <select v-model="channelFilter" class="dc-ctl-select" aria-label="渠道筛选">
-          <option value="ALL">全部渠道</option>
-          <option value="AppStore">AppStore</option>
-          <option value="WebPay">WebPay</option>
-          <option value="GooglePlay">GooglePlay</option>
-        </select>
+        <FdInput v-model="keyword" placeholder="搜索活动编码 / 名称..." style="width: 210px" />
+        <FdSelect
+          v-model="channelFilter"
+          :options="channelFilterOptions"
+          placeholder="全部渠道"
+          style="width: 148px"
+        />
         <span v-if="toast" class="dc-badge dc-badge--ok">{{ toast }}</span>
       </div>
 
       <div class="dc-crud-actions">
-        <button type="button" class="dc-btn" @click="showAddExt = !showAddExt">
+        <FdButton variant="default" @click="showAddExt = !showAddExt">
           ⚙️ 在线加扩展字段 ({{ extSchema.length }})
-        </button>
-        <button type="button" class="dc-btn dc-btn--primary" @click="openCreate">
+        </FdButton>
+        <FdButton variant="primary" @click="openCreate">
           ＋ 新增配置
-        </button>
+        </FdButton>
       </div>
     </div>
 
     <div v-if="showAddExt" class="dc-ext-creator">
       <strong>动态扩展字段配置（0 代码加字段，自动存入 JSON 扩展列，立即生效到列表与表单）：</strong>
       <div class="dc-ext-creator-row">
-        <input v-model="newExtLabel" type="text" class="dc-ctl-input" placeholder="输入新字段名，如：审批单号 / 返佣比例">
-        <select v-model="newExtType" class="dc-ctl-select">
-          <option value="text">文本输入</option>
-          <option value="number">数字输入</option>
-          <option value="select">下拉单选</option>
-          <option value="switch">布尔开关</option>
-        </select>
-        <button type="button" class="dc-btn dc-btn--primary" @click="addExtField">立即添加到表单</button>
+        <FdInput v-model="newExtLabel" placeholder="输入新字段名，如：审批单号 / 返佣比例" style="width: 260px" />
+        <FdSelect v-model="newExtType" :options="extTypeOptions" style="width: 140px" />
+        <FdButton variant="primary" @click="addExtField">立即添加到表单</FdButton>
       </div>
     </div>
 
@@ -321,11 +337,7 @@ function saveForm() {
             </label>
             <label class="dc-field">
               <span>投放渠道</span>
-              <select v-model="formDraft.channel" class="dc-ctl-select">
-                <option value="AppStore">AppStore</option>
-                <option value="WebPay">WebPay</option>
-                <option value="GooglePlay">GooglePlay</option>
-              </select>
+              <FdSelect v-model="formDraft.channel" :options="channelFormOptions" />
             </label>
             <label class="dc-field">
               <span>活动预算 (USD)</span>
@@ -342,9 +354,11 @@ function saveForm() {
               <span>{{ f.label }}</span>
               <input v-if="f.type === 'text'" v-model="formDraft.ext[f.key]" type="text" class="dc-ctl-input">
               <input v-else-if="f.type === 'number'" v-model.number="formDraft.ext[f.key]" type="number" class="dc-ctl-input">
-              <select v-else-if="f.type === 'select'" v-model="formDraft.ext[f.key]" class="dc-ctl-select">
-                <option v-for="opt in f.options" :key="opt" :value="opt">{{ opt }}</option>
-              </select>
+              <FdSelect
+                v-else-if="f.type === 'select'"
+                v-model="formDraft.ext[f.key]"
+                :options="(f.options || []).map((opt) => ({ label: opt, value: opt }))"
+              />
               <label v-else class="dc-switch-inline">
                 <input v-model="formDraft.ext[f.key]" type="checkbox">
                 <span>{{ formDraft.ext[f.key] ? '已开启' : '未开启' }}</span>

@@ -8,6 +8,7 @@
  * - Version revision history snapshots on save
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { FdSelect } from '../../../../vendor/deckcore-ui/flowdesk-ui.es.js'
 
 interface DocTodo {
   id: string
@@ -279,18 +280,14 @@ function restoreSnapshot() {
       </div>
 
       <div class="dc-doc-history">
-        <label>
+        <label style="display: inline-flex; align-items: center; gap: 8px">
           历史版本快照
-          <select v-model="selectedVersion" aria-label="选择历史版本">
-            <option value="">{{ docSnapshots.length ? '选择历史版本…' : '保存后可查看历史版本' }}</option>
-            <option
-              v-for="snapshot in docSnapshots"
-              :key="snapshot.doc.version"
-              :value="String(snapshot.doc.version)"
-            >
-              v{{ snapshot.doc.version }} · {{ snapshot.savedAt }}
-            </option>
-          </select>
+          <FdSelect
+            v-model="selectedVersion"
+            :options="docSnapshots.map((s) => ({ label: `v${s.doc.version} · ${s.savedAt}`, value: String(s.doc.version) }))"
+            :placeholder="docSnapshots.length ? '选择历史版本…' : '保存后可查看历史版本'"
+            style="width: 220px"
+          />
         </label>
         <button
           type="button"
