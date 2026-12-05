@@ -60,7 +60,7 @@ function buildAssistantTurn(question: string, activeMode: 'llm' | 'heuristic'): 
     { label: '读取 activePageContext', detail: '/reports/revenue-daily · 6 行 · 2 组对比汇总' },
     { label: '入模前自动脱敏', detail: '已剥离 route_query, user_phone, password_hash, api_key' },
     { label: '统计信号预计算', detail: 'z-score = +2.41 · 环比 +50.0% · Top1 占比 80.0%' },
-    { label: isLlm ? '调用 AI 大模型归因' : '本地规则自动分析', detail: isLlm ? '结合业务上下文生成深度归因与建议' : '无需外接大模型，本地自动完成波动与集中度排查' },
+    { label: isLlm ? '调用 AI 大模型归因' : '执行自定义本地业务规则', detail: isLlm ? '结合业务上下文生成深度归因与建议' : '按企业自定义业务阈值完成波动与集中度排查（免模型可用）' },
   ]
 
   if (question.includes('环比') || question.includes('增长') || question.includes('下跌') || question.includes('驱动')) {
@@ -339,7 +339,7 @@ function onKeydown(event: KeyboardEvent) {
                 class="dc-mode-pill"
                 @click="mode = mode === 'llm' ? 'heuristic' : 'llm'"
               >
-                {{ mode === 'llm' ? '模式：AI 大模型深度分析 ▾' : '模式：本地规则分析（免模型）▾' }}
+                {{ mode === 'llm' ? '模式：AI 大模型深度分析 ▾' : '模式：自定义本地业务规则 ▾' }}
               </button>
             </div>
             <button

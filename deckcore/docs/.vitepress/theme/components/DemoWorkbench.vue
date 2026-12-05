@@ -15,8 +15,8 @@ type TabId = 'excel' | 'copilot' | 'docs' | 'theme'
 const activeTab = ref<TabId>('excel')
 
 const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }> = [
-  { id: 'excel', title: '类 Excel 30,000 行大表', subtitle: '几万条数据秒开秒排 · 表头首列冻结 · 点击复制与一键导出', badge: '30K 行' },
-  { id: 'copilot', title: 'AI 辅助分析（Page Copilot）', subtitle: '敏感数据自动脱敏 · 桌面侧边栏对话 · 支持免模型本地规则分析', badge: 'AI 副驾驶' },
+  { id: 'excel', title: '10 万行类 Excel 超级大表', subtitle: '多列组合排序 · 框选合计与一键制图 · 图片/视频列预览 · 复制直贴 Excel', badge: '100K 行' },
+  { id: 'copilot', title: 'AI 辅助分析（Page Copilot）', subtitle: '敏感数据自动脱敏 · 桌面侧边栏对话 · 支持按企业口径定制本地规则', badge: 'AI 副驾驶' },
   { id: 'docs', title: '类飞书内嵌知识文档中心', subtitle: '指标口径与操作手册直接写在后台 · 实时编辑与权限同步', badge: '知识库' },
   { id: 'theme', title: '多主题工坊与双容器隔离', subtitle: '亮暗多套商业主题实时切换 · 同页嵌套多后台样式互不串扰', badge: '主题工坊' },
 ]
