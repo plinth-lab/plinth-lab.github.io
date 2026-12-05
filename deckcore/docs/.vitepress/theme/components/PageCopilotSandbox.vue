@@ -60,7 +60,7 @@ function buildAssistantTurn(question: string, activeMode: 'llm' | 'heuristic'): 
     { label: '读取 activePageContext', detail: '/reports/revenue-daily · 6 行 · 2 组对比汇总' },
     { label: '入模前自动脱敏', detail: '已剥离 route_query, user_phone, password_hash, api_key' },
     { label: '统计信号预计算', detail: 'z-score = +2.41 · 环比 +50.0% · Top1 占比 80.0%' },
-    { label: isLlm ? '调用 LLM 深度归因' : '离线规则引擎降级', detail: isLlm ? 'OpenAiCompatibleLlmProvider (strict JSON)' : '零 LLM 确定性启发式输出' },
+    { label: isLlm ? '调用 AI 大模型归因' : '本地规则自动分析', detail: isLlm ? '结合业务上下文生成深度归因与建议' : '无需外接大模型，本地自动完成波动与集中度排查' },
   ]
 
   if (question.includes('环比') || question.includes('增长') || question.includes('下跌') || question.includes('驱动')) {
@@ -131,7 +131,7 @@ function buildAssistantTurn(question: string, activeMode: 'llm' | 'heuristic'): 
     stepsOpen: false,
     headline: isLlm
       ? '检测到 2 项显著异常：总营收环比 +50.0%，且 AppStore 显著离群（z = +2.41）。'
-      : '「每日营收汇总」检测到 2 项显著波动信号（零 LLM 规则引擎）。',
+      : '「每日营收汇总」检测到 2 项显著波动信号（本地规则自动分析）。',
     text: '入模前已自动剔除手机号、密钥与 URL 参数，核心证据如下：',
     insights: [
       { dot: 'high', title: 'AppStore 营收离群（z = +2.41）', detail: '单渠道 $120,000，显著高于全渠道均值 $25,000。' },
@@ -251,7 +251,7 @@ function onKeydown(event: KeyboardEvent) {
         <div class="dc-agent-title">
           <span class="dc-spark">✦</span>
           <strong>DeckCore Copilot</strong>
-          <span class="dc-agent-tag">{{ mode === 'llm' ? 'LLM' : 'Heuristic' }}</span>
+          <span class="dc-agent-tag">{{ mode === 'llm' ? 'AI 大模型' : '本地规则' }}</span>
         </div>
         <button type="button" class="dc-icon-btn" title="新会话" @click="resetThread">
           ＋ 新会话
@@ -339,7 +339,7 @@ function onKeydown(event: KeyboardEvent) {
                 class="dc-mode-pill"
                 @click="mode = mode === 'llm' ? 'heuristic' : 'llm'"
               >
-                {{ mode === 'llm' ? '模型：LLM 深度 ▾' : '模型：零 LLM 启发式 ▾' }}
+                {{ mode === 'llm' ? '模式：AI 大模型深度分析 ▾' : '模式：本地规则分析（免模型）▾' }}
               </button>
             </div>
             <button
