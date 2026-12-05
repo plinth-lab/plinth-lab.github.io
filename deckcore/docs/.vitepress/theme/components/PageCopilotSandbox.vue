@@ -247,13 +247,21 @@ function onKeydown(event: KeyboardEvent) {
     </section>
 
     <aside class="dc-agent-sidebar">
+      <div class="dc-agent-notice" role="note">
+        离线模拟 · 正式环境支持 OpenAI / Ollama / vLLM
+      </div>
       <header class="dc-agent-bar">
         <div class="dc-agent-title">
           <span class="dc-spark">✦</span>
           <strong>DeckCore Copilot</strong>
           <span class="dc-agent-tag">{{ mode === 'llm' ? 'AI 大模型' : '本地规则' }}</span>
         </div>
-        <button type="button" class="dc-icon-btn" title="新会话" @click="resetThread">
+        <button
+          type="button"
+          class="dc-icon-btn"
+          title="新会话"
+          @click="resetThread"
+        >
           ＋ 新会话
         </button>
       </header>
@@ -536,6 +544,14 @@ function onKeydown(event: KeyboardEvent) {
   border-radius: 5px;
   background: var(--dc-surface-elevated);
   color: var(--dc-text);
+}
+
+.dc-agent-notice {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--dc-border);
+  color: var(--dc-text-muted);
+  font-size: 11px;
+  line-height: 1.6;
 }
 
 /* Right docked Antigravity / Codex desktop sidebar */

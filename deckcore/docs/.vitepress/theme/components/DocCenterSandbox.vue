@@ -7,7 +7,7 @@
  * - Direct live editing of title, callout block, rich body, and checklist items
  * - Version revision history snapshots on save
  */
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 interface DocTodo {
   id: string
@@ -60,6 +60,23 @@ const docs = ref<DocEntry[]>([
   },
 ])
 
+interface DocSnapshot {
+  doc: DocEntry
+  savedAt: string
+}
+
+const storageKey = 'deckcore-doc-sandbox-v1'
+const snapshots = ref<DocSnapshot[]>([])
+const selectedVersion = ref('')
+const comparing = ref(false)
+
+// Editors mutate drafts; saved copies must stay independent so history never changes underneath them.
+function cloneDoc(doc: DocEntry): DocEntry {
+  return { ...doc, todos: doc.todos.map((todo) => ({ ...todo })) }
+}
+
+const savedDocs = new Map(docs.value.map((doc) => [doc.id, cloneDoc(doc)]))
+
 const activeDocId = ref<string>('revenue-metric')
 const newTodoText = ref<string>('')
 const saveStatus = ref<string>('')
@@ -69,10 +86,78 @@ const activeDoc = computed(() => {
   return docs.value.find((item) => item.id === activeDocId.value) || docs.value[0]
 })
 
+const docSnapshots = computed(() => {
+  return snapshots.value.filter((snapshot) => snapshot.doc.id === activeDocId.value).slice().reverse()
+})
+
+const selectedSnapshot = computed(() => {
+  return docSnapshots.value.find((snapshot) => String(snapshot.doc.version) === selectedVersion.value)
+})
+
+function comparisonText(doc: DocEntry): string {
+  const todos = doc.todos.map((todo) => `${todo.done ? '[x]' : '[ ]'} ${todo.text}`)
+  return [doc.title, doc.callout, doc.body, todos.join('\n')].join('\n\n')
+}
+
+// Browser storage is untrusted and can contain an older or manually edited payload.
+function isDocEntry(value: unknown): value is DocEntry {
+  if (!value || typeof value !== 'object') return false
+  const doc = value as Record<string, unknown>
+  const textKeys = ['id', 'folder', 'title', 'owner', 'updatedAt', 'permission', 'callout', 'body']
+  return textKeys.every((key) => typeof doc[key] === 'string')
+    && Number.isSafeInteger(doc.version)
+    && (doc.version as number) > 0
+    && Array.isArray(doc.todos)
+    && doc.todos.every((todo: unknown) => {
+      if (!todo || typeof todo !== 'object') return false
+      const item = todo as Record<string, unknown>
+      return typeof item.id === 'string' && typeof item.text === 'string' && typeof item.done === 'boolean'
+    })
+}
+
+onMounted(() => {
+  try {
+    const stored = localStorage.getItem(storageKey)
+    if (!stored) return
+    const data = JSON.parse(stored)
+    if (!Array.isArray(data.docs) || data.docs.length === 0 || !data.docs.every(isDocEntry)
+      || new Set(data.docs.map((doc: DocEntry) => doc.id)).size !== data.docs.length
+      || !Array.isArray(data.snapshots) || !data.snapshots.every((item: DocSnapshot) => {
+        return item && isDocEntry(item.doc) && typeof item.savedAt === 'string'
+      })) {
+      throw new Error('Invalid document storage')
+    }
+    docs.value = data.docs
+    snapshots.value = data.snapshots
+    savedDocs.clear()
+    docs.value.forEach((doc) => savedDocs.set(doc.id, cloneDoc(doc)))
+    activeDocId.value = docs.value[0].id
+  } catch {
+    flash('无法读取浏览器存档，已使用演示初始内容；保存可重建本地存档。')
+  }
+})
+
+watch(activeDocId, () => {
+  selectedVersion.value = ''
+  comparing.value = false
+  saveStatus.value = ''
+  newTodoText.value = ''
+})
+
+watch(selectedVersion, () => {
+  comparing.value = false
+})
+
+onUnmounted(() => {
+  if (saveTimer) clearTimeout(saveTimer)
+})
+
 function flash(msg: string) {
   saveStatus.value = msg
   if (saveTimer) clearTimeout(saveTimer)
-  saveTimer = setTimeout(() => { saveStatus.value = '' }, 2200)
+  saveTimer = setTimeout(() => {
+    saveStatus.value = ''
+  }, 5000)
 }
 
 function createNewDoc() {
@@ -89,6 +174,7 @@ function createNewDoc() {
     body: '## 章节标题\n可以直接在此编辑正文，或点击上方工具栏插入代码块与待办项。',
     todos: [{ id: 'td-' + Date.now(), text: '补充关键指标口径说明', done: false }],
   })
+  savedDocs.set(id, cloneDoc(docs.value[0]))
   activeDocId.value = id
   flash('已新建文档')
 }
@@ -109,10 +195,51 @@ function removeTodo(id: string) {
   activeDoc.value.todos = activeDoc.value.todos.filter((t) => t.id !== id)
 }
 
+/** Save a new revision atomically; failed storage writes leave the draft and history untouched. */
+function saveRevision(source: DocEntry, preserveDraft = false) {
+  const draft = activeDoc.value
+  const previous = savedDocs.get(draft.id) || cloneDoc(draft)
+  const savedAt = new Date().toLocaleString('zh-CN')
+  const additions: DocSnapshot[] = [{ doc: cloneDoc(previous), savedAt }]
+  let nextVersion = previous.version + 1
+
+  // A restore also archives unsaved edits, allowing users to undo an accidental restoration.
+  if (preserveDraft && comparisonText(draft) !== comparisonText(previous)) {
+    additions.push({ doc: { ...cloneDoc(draft), version: nextVersion, updatedAt: savedAt }, savedAt })
+    nextVersion += 1
+  }
+
+  const next = { ...cloneDoc(source), version: nextVersion, updatedAt: savedAt }
+  const nextDocs = docs.value.map((doc) => {
+    return doc.id === next.id ? next : cloneDoc(savedDocs.get(doc.id) || doc)
+  })
+  const nextSnapshots = [...snapshots.value, ...additions]
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({ docs: nextDocs, snapshots: nextSnapshots }))
+  } catch {
+    flash('浏览器保存失败（存储被禁用或空间不足），当前编辑仍保留；请复制内容后重试。')
+    return false
+  }
+
+  const index = docs.value.findIndex((doc) => doc.id === next.id)
+  docs.value[index] = next
+  savedDocs.set(next.id, cloneDoc(next))
+  snapshots.value = nextSnapshots
+  flash(`已在当前浏览器保存 v${next.version}（正式环境同步写入审计日志）`)
+  return true
+}
+
 function triggerSave() {
-  activeDoc.value.version += 1
-  activeDoc.value.updatedAt = '刚刚'
-  flash(`已保存 v${activeDoc.value.version}（已同步写入审计日志）`)
+  saveRevision(activeDoc.value)
+}
+
+function restoreSnapshot() {
+  const snapshot = selectedSnapshot.value
+  if (!snapshot) return
+  if (saveRevision(snapshot.doc, true)) {
+    comparing.value = false
+    selectedVersion.value = ''
+  }
 }
 </script>
 
@@ -146,25 +273,89 @@ function triggerSave() {
           <span class="dc-doc-owner">v{{ activeDoc.version }} · {{ activeDoc.owner }} · {{ activeDoc.updatedAt }}</span>
         </div>
         <div class="dc-doc-actions">
-          <span v-if="saveStatus" class="dc-badge dc-badge--ok">{{ saveStatus }}</span>
+          <span class="dc-doc-save-status" role="status">{{ saveStatus }}</span>
           <button type="button" class="dc-btn dc-btn--primary" @click="triggerSave">保存新版本</button>
         </div>
       </div>
 
+      <div class="dc-doc-history">
+        <label>
+          历史版本快照
+          <select v-model="selectedVersion" aria-label="选择历史版本">
+            <option value="">{{ docSnapshots.length ? '选择历史版本…' : '保存后可查看历史版本' }}</option>
+            <option
+              v-for="snapshot in docSnapshots"
+              :key="snapshot.doc.version"
+              :value="String(snapshot.doc.version)"
+            >
+              v{{ snapshot.doc.version }} · {{ snapshot.savedAt }}
+            </option>
+          </select>
+        </label>
+        <button
+          type="button"
+          class="dc-btn"
+          :disabled="!selectedSnapshot"
+          :aria-expanded="comparing"
+          @click="comparing = !comparing"
+        >
+          {{ comparing ? '收起对比' : '对比当前编辑' }}
+        </button>
+        <button
+          type="button"
+          class="dc-btn"
+          :disabled="!selectedSnapshot"
+          @click="restoreSnapshot"
+        >
+          一键恢复
+        </button>
+        <small>恢复将另存为新版本，当前未保存的编辑也会保留为快照。</small>
+      </div>
+
+      <div v-if="comparing && selectedSnapshot" class="dc-doc-comparison">
+        <section>
+          <strong>历史快照 v{{ selectedSnapshot.doc.version }}</strong>
+          <pre>{{ comparisonText(selectedSnapshot.doc) }}</pre>
+        </section>
+        <section>
+          <strong>当前编辑 · v{{ activeDoc.version }}</strong>
+          <pre>{{ comparisonText(activeDoc) }}</pre>
+        </section>
+      </div>
+
       <div class="dc-doc-toolbar">
         <button type="button" class="dc-btn" @click="insertBlock('## 新小节标题\n在此输入说明...')">＋ 二级标题</button>
-        <button type="button" class="dc-btn" @click="insertBlock('```sql\nSELECT channel, SUM(amount) FROM orders GROUP BY channel;\n```')">＋ SQL 代码块</button>
+        <button
+          type="button"
+          class="dc-btn"
+          @click="insertBlock('```sql\nSELECT channel, SUM(amount) FROM orders GROUP BY channel;\n```')"
+        >＋ SQL 代码块</button>
         <button type="button" class="dc-btn" @click="insertBlock('> 业务口径提示：请确保筛选条件包含有效订单状态。')">＋ 引用提示</button>
       </div>
 
-      <input v-model="activeDoc.title" type="text" class="dc-doc-title-input" aria-label="文档标题">
+      <input
+        v-model="activeDoc.title"
+        type="text"
+        class="dc-doc-title-input"
+        aria-label="文档标题"
+      >
 
       <div class="dc-doc-callout">
         <strong>📌 重点提示块（可直接修改）：</strong>
-        <textarea v-model="activeDoc.callout" rows="2" class="dc-callout-input" aria-label="提示块内容" />
+        <textarea
+          v-model="activeDoc.callout"
+          rows="2"
+          class="dc-callout-input"
+          aria-label="提示块内容"
+        />
       </div>
 
-      <textarea v-model="activeDoc.body" rows="7" class="dc-doc-textarea" aria-label="文档正文" />
+      <textarea
+        v-model="activeDoc.body"
+        rows="7"
+        class="dc-doc-textarea"
+        aria-label="文档正文"
+      />
 
       <div class="dc-doc-checklist">
         <div class="dc-doc-check-title">协同待办清单（可实时勾选、编辑或新增）</div>
@@ -179,7 +370,12 @@ function triggerSave() {
           <button type="button" class="dc-btn" @click="removeTodo(todo.id)">删</button>
         </div>
         <form class="dc-todo-add" @submit.prevent="addTodo">
-          <input v-model="newTodoText" type="text" class="dc-todo-new" placeholder="输入新的待办事项，按回车添加...">
+          <input
+            v-model="newTodoText"
+            type="text"
+            class="dc-todo-new"
+            placeholder="输入新的待办事项，按回车添加..."
+          >
           <button type="submit" class="dc-btn">添加待办</button>
         </form>
       </div>
@@ -291,6 +487,77 @@ function triggerSave() {
   gap: 8px;
 }
 
+.dc-doc-save-status {
+  max-width: 100%;
+  color: var(--dc-text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dc-doc-history {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--dc-border);
+  border-radius: 10px;
+  background: var(--dc-surface-muted);
+  color: var(--dc-text);
+  font-size: 12px;
+}
+
+.dc-doc-history label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dc-doc-history select {
+  max-width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--dc-border-strong);
+  border-radius: 6px;
+  background: var(--dc-surface);
+  color: var(--dc-text);
+}
+
+.dc-doc-history small {
+  flex-basis: 100%;
+  color: var(--dc-text-muted);
+}
+
+.dc-doc-history button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dc-doc-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  color: var(--dc-text);
+  font-size: 12px;
+}
+
+.dc-doc-comparison section {
+  min-width: 0;
+}
+
+.dc-doc-comparison pre {
+  max-height: 280px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px;
+  border: 1px solid var(--dc-border);
+  border-radius: 8px;
+  background: var(--dc-surface-muted);
+  font-family: inherit;
+}
+
 .dc-doc-owner {
   font-size: 12px;
   color: var(--dc-text-muted);
@@ -383,6 +650,10 @@ function triggerSave() {
 
 @media (max-width: 820px) {
   .dc-doc-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .dc-doc-comparison {
     grid-template-columns: 1fr;
   }
 

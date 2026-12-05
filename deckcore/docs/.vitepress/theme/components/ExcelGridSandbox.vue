@@ -9,7 +9,7 @@
  * - Click-to-copy cell & TSV range copy (paste directly into Excel)
  * - Image thumbnail column (lightbox preview) & Video column (preview modal)
  */
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 
 interface GridRow {
   id: number
@@ -202,7 +202,96 @@ const focusCell = ref<{ rowPos: number; colIdx: number } | null>({ rowPos: 4, co
 const showChart = ref<boolean>(false)
 const chartType = ref<'bar' | 'line'>('bar')
 const chartMetricOverride = ref<NumericColKey | null>(null)
-const mediaPreview = ref<{ type: 'image' | 'video'; row: GridRow } | null>(null)
+/** Own the offline media clock and dialog lifecycle without coupling them to grid sorting. */
+function useMediaPreview() {
+  const mediaPreview = ref<{ type: 'image' | 'video'; row: GridRow } | null>(null)
+  const mediaDialog = ref<HTMLElement | null>(null)
+  const videoPlaying = ref(false)
+  const videoTime = ref(0)
+  let previousFocus: HTMLElement | null = null
+  let timer: ReturnType<typeof setInterval> | null = null
+  const videoDuration = computed(() => {
+    const parts = (mediaPreview.value?.row.videoDuration || '00:00').split(':').map(Number)
+    return parts[0] * 60 + parts[1]
+  })
+  const videoProgress = computed(() => videoDuration.value ? videoTime.value / videoDuration.value * 100 : 0)
+  const videoClock = computed(() => {
+    const seconds = Math.floor(videoTime.value)
+    return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
+  })
+
+  function stopClock() {
+    if (timer !== null) clearInterval(timer)
+    timer = null
+  }
+
+  function closeMedia() {
+    videoPlaying.value = false
+    stopClock()
+    mediaPreview.value = null
+  }
+
+  function toggleVideo() {
+    if (videoTime.value >= videoDuration.value) videoTime.value = 0
+    videoPlaying.value = !videoPlaying.value
+  }
+
+  function seekVideo(event: Event) {
+    videoTime.value = Number((event.target as HTMLInputElement).value)
+    if (videoTime.value >= videoDuration.value) videoPlaying.value = false
+  }
+
+  function trapMediaFocus(event: KeyboardEvent) {
+    if (event.key !== 'Tab') return
+    const controls = mediaDialog.value?.querySelectorAll<HTMLElement>('button, input')
+    if (!controls?.length) return
+    const first = controls[0]
+    const last = controls[controls.length - 1]
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === mediaDialog.value)) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
+
+  watch(mediaPreview, (preview) => {
+    stopClock()
+    videoPlaying.value = false
+    videoTime.value = 0
+    if (preview) {
+      previousFocus = document.activeElement as HTMLElement | null
+      mediaDialog.value?.focus()
+    } else {
+      previousFocus?.focus()
+    }
+  }, { flush: 'post' })
+
+  watch(videoPlaying, (playing) => {
+    stopClock()
+    if (!playing) return
+    // Measure elapsed time instead of counting ticks so background-tab throttling does not slow playback.
+    let previousTick = performance.now()
+    timer = setInterval(() => {
+      const now = performance.now()
+      videoTime.value = Math.min(videoDuration.value, videoTime.value + (now - previousTick) / 1000)
+      previousTick = now
+      if (videoTime.value >= videoDuration.value) videoPlaying.value = false
+    }, 100)
+  }, { flush: 'sync' })
+
+  onUnmounted(stopClock)
+  return {
+    mediaPreview, mediaDialog, videoPlaying, videoTime, videoProgress, videoClock,
+    videoDuration, closeMedia, toggleVideo, seekVideo, trapMediaFocus,
+  }
+}
+
+const {
+  mediaPreview, mediaDialog, videoPlaying, videoTime, videoProgress, videoClock,
+  videoDuration, closeMedia, toggleVideo, seekVideo, trapMediaFocus,
+} = useMediaPreview()
 
 function handleMouseUp() {
   isDragging.value = false
@@ -549,7 +638,12 @@ function formatMetricVal(val: number, key: NumericColKey): string {
           </div>
         </div>
 
-        <select v-model="selectedRegion" class="dc-select-mini" aria-label="一级大区联动" @change="onRegionChange">
+        <select
+          v-model="selectedRegion"
+          class="dc-select-mini"
+          aria-label="一级大区联动"
+          @change="onRegionChange"
+        >
           <option value="ALL">① 全部大区</option>
           <option v-for="reg in regions" :key="reg" :value="reg">① {{ reg }}</option>
         </select>
@@ -727,8 +821,18 @@ function formatMetricVal(val: number, key: NumericColKey): string {
             </button>
           </div>
           <div class="dc-scale-pills">
-            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': chartType === 'bar' }" @click="chartType = 'bar'">柱状图</button>
-            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': chartType === 'line' }" @click="chartType = 'line'">折线图</button>
+            <button
+              type="button"
+              class="dc-btn"
+              :class="{ 'dc-btn--active': chartType === 'bar' }"
+              @click="chartType = 'bar'"
+            >柱状图</button>
+            <button
+              type="button"
+              class="dc-btn"
+              :class="{ 'dc-btn--active': chartType === 'line' }"
+              @click="chartType = 'line'"
+            >折线图</button>
           </div>
         </div>
 
@@ -744,11 +848,35 @@ function formatMetricVal(val: number, key: NumericColKey): string {
 
         <div v-else class="dc-line-wrap">
           <svg viewBox="0 0 500 195" class="dc-line-svg">
-            <line x1="28" y1="165" x2="478" y2="165" stroke="currentColor" stroke-opacity="0.2" />
-            <polyline :points="linePolyline" fill="none" stroke="#d97706" stroke-width="2.5" />
+            <line
+              x1="28"
+              y1="165"
+              x2="478"
+              y2="165"
+              stroke="currentColor"
+              stroke-opacity="0.2"
+            />
+            <polyline
+              :points="linePolyline"
+              fill="none"
+              stroke="#d97706"
+              stroke-width="2.5"
+            />
             <g v-for="pt in chartPoints" :key="'pt-' + pt.id">
-              <circle :cx="pt.x" :cy="pt.y" r="4.5" fill="#d97706" />
-              <text :x="pt.x" y="184" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">
+              <circle
+                :cx="pt.x"
+                :cy="pt.y"
+                r="4.5"
+                fill="#d97706"
+              />
+              <text
+                :x="pt.x"
+                y="184"
+                text-anchor="middle"
+                font-size="10"
+                fill="currentColor"
+                opacity="0.7"
+              >
                 {{ pt.shortLabel }}
               </text>
             </g>
@@ -757,25 +885,200 @@ function formatMetricVal(val: number, key: NumericColKey): string {
       </div>
     </div>
 
-    <div v-if="mediaPreview" class="dc-modal-mask" @click.self="mediaPreview = null">
-      <div class="dc-modal-box">
+    <div v-if="mediaPreview" class="dc-modal-mask" @click.self="closeMedia">
+      <div
+        ref="mediaDialog"
+        class="dc-modal-box dc-media-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="素材预览"
+        tabindex="-1"
+        @keydown.esc.stop="closeMedia"
+        @keydown="trapMediaFocus"
+      >
         <div class="dc-modal-head">
           <strong>
-            {{ mediaPreview.type === 'image' ? '🖼️ 图片素材灯箱预览' : '🎬 视频列在线预览' }} · {{ mediaPreview.row.orderNo }}
+            {{ mediaPreview.type === 'image' ? '图片素材 · 海报预览' : '视频素材 · 离线模拟播放器' }}
           </strong>
-          <button type="button" class="dc-btn" @click="mediaPreview = null">关闭</button>
+          <button type="button" class="dc-btn" @click="closeMedia">关闭</button>
         </div>
-        <div
-          class="dc-modal-stage"
-          :style="{ background: `linear-gradient(135deg, ${mediaPreview.row.thumbColorA}, ${mediaPreview.row.thumbColorB})` }"
+        <figure
+          class="dc-media-art"
+          :class="{ 'dc-media-art--playing': videoPlaying }"
+          :style="{ '--frame-shift': `${videoProgress * 0.18}px` }"
         >
-          <div class="dc-modal-badge">
-            {{ mediaPreview.type === 'image' ? '高清图片原图预览' : `▶ 视频播放中 · 时长 ${mediaPreview.row.videoDuration}` }}
-          </div>
-          <div class="dc-modal-title">{{ mediaPreview.row.creativeTitle }}</div>
-          <div class="dc-modal-meta">
-            渠道：{{ mediaPreview.row.channel }} · 区域：{{ mediaPreview.row.region }} · 营收：${{ mediaPreview.row.revenue.toLocaleString('en-US') }}
-          </div>
+          <svg
+            viewBox="0 0 1200 628"
+            width="1200"
+            height="628"
+            role="img"
+            :aria-label="`${mediaPreview.row.creativeTitle}广告海报，转化率 ${mediaPreview.row.conversion}%`"
+          >
+            <rect width="1200" height="628" fill="#f6f0e4" />
+            <path d="M680 0H1200V628H900L620 240Z" :fill="mediaPreview.row.thumbColorB" />
+            <path d="M0 596H1200V628H0Z" fill="#172b28" />
+            <text
+              x="64"
+              y="76"
+              fill="#172b28"
+              font-size="22"
+              font-weight="700"
+            >PLINTH / CREATIVE STUDIO</text>
+            <path d="M64 103H268" stroke="#172b28" stroke-width="3" />
+            <text
+              x="64"
+              y="166"
+              fill="#425952"
+              font-size="20"
+              letter-spacing="5"
+            >年度特别企划 / SEASON 12</text>
+            <text
+              x="60"
+              y="256"
+              fill="#172b28"
+              font-size="76"
+              font-weight="900"
+            >让每一份热爱</text>
+            <text
+              x="60"
+              y="348"
+              fill="#172b28"
+              font-size="76"
+              font-weight="900"
+            >都有回响。</text>
+            <text
+              x="64"
+              y="404"
+              fill="#425952"
+              font-size="24"
+            >{{ mediaPreview.row.creativeTitle }} · 限时活动现已开启</text>
+            <rect
+              x="64"
+              y="450"
+              width="252"
+              height="70"
+              rx="35"
+              fill="#172b28"
+            />
+            <text
+              x="100"
+              y="494"
+              fill="#ffffff"
+              font-size="25"
+              font-weight="700"
+            >即刻探索  ↗</text>
+            <text
+              x="64"
+              y="560"
+              fill="#425952"
+              font-size="18"
+            >{{ mediaPreview.row.channel }} / {{ mediaPreview.row.region }} · 演示创意素材</text>
+            <g class="dc-art-orbit">
+              <circle
+                cx="916"
+                cy="315"
+                r="198"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="1"
+                opacity="0.4"
+              />
+              <ellipse
+                cx="916"
+                cy="315"
+                rx="248"
+                ry="100"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="2"
+                transform="rotate(-32 916 315)"
+              />
+              <circle
+                cx="1075"
+                cy="166"
+                r="18"
+                fill="#e9ee98"
+              />
+              <circle
+                cx="755"
+                cy="470"
+                r="10"
+                fill="#ffffff"
+              />
+            </g>
+            <g class="dc-art-sculpture">
+              <path d="M790 290L914 219L1054 291L928 369Z" fill="#ffffff" />
+              <path d="M790 290V400L928 482V369Z" fill="#d9e8db" />
+              <path d="M928 369L1054 291V400L928 482Z" :fill="mediaPreview.row.thumbColorA" />
+              <path d="M818 201L914 145L1024 202L927 262Z" fill="#eff2a9" />
+              <path d="M818 201V250L927 315V262Z" fill="#c9d776" />
+              <path d="M927 262L1024 202V251L927 315Z" fill="#9daf4d" />
+              <path d="M851 154L916 116L990 155L924 195Z" fill="#ffffff" />
+              <path d="M851 154V170L924 214V195Z" fill="#d9e8db" />
+              <path d="M924 195L990 155V171L924 214Z" fill="#b6d2bf" />
+            </g>
+            <rect
+              x="967"
+              y="42"
+              width="188"
+              height="92"
+              rx="14"
+              fill="#172b28"
+            />
+            <text
+              x="988"
+              y="75"
+              fill="#d9e8db"
+              font-size="16"
+            >样本转化率 / CVR</text>
+            <text
+              x="988"
+              y="113"
+              fill="#eff2a9"
+              font-size="34"
+              font-weight="800"
+            >{{ mediaPreview.row.conversion }}%</text>
+            <text
+              x="1136"
+              y="570"
+              fill="#ffffff"
+              font-size="16"
+              text-anchor="end"
+            >DECKCORE · CAMPAIGN 2026</text>
+          </svg>
+          <figcaption v-if="mediaPreview.type === 'video'" class="dc-video-caption">
+            <span>创意短片 · 模拟画面</span>
+            <strong>{{ videoTime < videoDuration / 2 ? '每一份热爱，即刻启程' : '让灵感发生，让热爱回响' }}</strong>
+          </figcaption>
+        </figure>
+        <div v-if="mediaPreview.type === 'video'" class="dc-video-controls">
+          <button
+            type="button"
+            class="dc-btn dc-btn--primary"
+            :aria-label="videoPlaying ? '暂停视频' : '播放视频'"
+            :aria-pressed="videoPlaying"
+            @click="toggleVideo"
+          >
+            {{ videoPlaying ? 'Ⅱ 暂停' : videoTime >= videoDuration ? '↻ 重播' : '▶ 播放' }}
+          </button>
+          <input
+            class="dc-video-seek"
+            type="range"
+            min="0"
+            :max="videoDuration"
+            step="0.1"
+            :value="videoTime"
+            aria-label="视频播放进度"
+            :aria-valuetext="`${videoClock} / ${mediaPreview.row.videoDuration}`"
+            @input="seekVideo"
+          >
+          <span class="dc-video-clock">{{ videoClock }} / {{ mediaPreview.row.videoDuration }}</span>
+        </div>
+        <div class="dc-media-details">
+          <strong>{{ mediaPreview.row.creativeTitle }} · {{ mediaPreview.row.orderNo }}</strong>
+          <span v-if="mediaPreview.type === 'image'">1200×628 PNG · 高清广告位规格 · 当前以 SVG 矢量呈现</span>
+          <span v-else>本地动画与计时交互演示 · 无音轨 · 未加载真实视频文件</span>
+          <span>渠道：{{ mediaPreview.row.channel }} · 区域：{{ mediaPreview.row.region }}</span>
         </div>
       </div>
     </div>
@@ -1104,33 +1407,104 @@ function formatMetricVal(val: number, key: NumericColKey): string {
   color: var(--dc-text);
 }
 
-.dc-modal-stage {
+.dc-media-modal {
+  max-width: 860px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+
+.dc-media-art {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
   border-radius: 10px;
-  padding: 36px 20px;
-  color: #ffffff;
+  background: #172b28;
+}
+
+.dc-media-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.dc-art-sculpture {
+  transform: translateY(var(--frame-shift, 0px));
+}
+
+.dc-art-orbit {
+  transform-origin: 916px 315px;
+  animation: dc-orbit-turn 12s linear infinite;
+  animation-play-state: paused;
+}
+
+.dc-media-art--playing .dc-art-orbit {
+  animation-play-state: running;
+}
+
+.dc-video-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 16px;
+  background: rgba(10, 29, 25, 0.92);
+  color: #ffffff;
+  font-size: clamp(10px, 1.8vw, 14px);
+}
+
+.dc-video-controls {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  text-align: center;
   gap: 10px;
 }
 
-.dc-modal-badge {
+.dc-video-seek {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--dc-accent);
+  cursor: pointer;
+}
+
+.dc-video-clock {
+  color: var(--dc-text);
   font-size: 12px;
-  font-weight: 700;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.45);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.dc-modal-title {
-  font-size: 20px;
-  font-weight: 800;
+.dc-media-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--dc-text-muted);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-.dc-modal-meta {
-  font-size: 12.5px;
-  opacity: 0.92;
+.dc-media-details strong {
+  color: var(--dc-text);
+}
+
+@keyframes dc-orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-art-orbit {
+    animation: none;
+  }
+
+  .dc-art-sculpture {
+    transform: none;
+  }
 }
 
 .dc-vselect-wrap {

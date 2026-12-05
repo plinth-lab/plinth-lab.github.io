@@ -55,6 +55,12 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
 
 <template>
   <div class="vp-raw dc-workbench-page">
+    <div class="dc-wb-notice" role="note">
+      <span>
+        纯静态浏览器交互沙盒：10 万行表格、框选、排序、表单与文档均在前端真实运行；AI 与导数进度为流程模拟。
+      </span>
+      <a href="/guide/quick-start">体验真数据库与登录，请前往快速开始 →</a>
+    </div>
     <header class="dc-wb-hero">
       <div class="dc-wb-hero-copy">
         <span class="dc-eyebrow">Interactive Product Tour · 5 大旗舰模块真交互</span>
@@ -104,6 +110,24 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.dc-wb-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 0 4px 12px;
+  border-bottom: 1px solid var(--dc-border);
+  color: var(--dc-text-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.dc-wb-notice a {
+  color: var(--dc-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .dc-wb-hero {

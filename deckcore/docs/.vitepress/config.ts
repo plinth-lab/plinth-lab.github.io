@@ -23,6 +23,7 @@ export default defineConfig({
       { text: '互动演示台', link: '/demo' },
       { text: '上手文档', link: '/guide/quick-start' },
       { text: 'AI 辅助分析', link: '/guide/ai-copilot-bi' },
+      { text: '版本与定价', link: '/pricing' },
       { text: '商业授权', link: '/guide/license-commercial' },
     ],
     sidebar: {
@@ -30,7 +31,8 @@ export default defineConfig({
         {
           text: '一、入门与多框架接入',
           items: [
-            { text: '15 分钟快速上手与 CLI 闭环', link: '/guide/quick-start' },
+            { text: '3 分钟演示 / 15 分钟正式接入', link: '/guide/quick-start' },
+            { text: '能力交付矩阵（已内置 / 接入 / 规划）', link: '/guide/capabilities-matrix' },
             { text: 'Laravel / ThinkPHP / PSR-7 接入', link: '/guide/frameworks' },
             { text: '架构全景与多库迁移（001~008）', link: '/guide/architecture' },
           ],

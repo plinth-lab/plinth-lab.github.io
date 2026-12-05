@@ -5,7 +5,7 @@
  * natural-language request -> knowledge-pack matching -> read-only SQL guard +
  * automatic DataScope injection -> sample preview -> async taskd streaming CSV export.
  */
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 
 interface ExportPreset {
   id: string
@@ -72,10 +72,19 @@ const activeId = ref<string>('high-value')
 const customPrompt = ref<string>('')
 const exportState = ref<'idle' | 'running' | 'done'>('idle')
 const progress = ref<number>(0)
+const exportTimers = new Set<ReturnType<typeof setTimeout>>()
+
+function clearExportTimers() {
+  exportTimers.forEach((timer) => clearTimeout(timer))
+  exportTimers.clear()
+}
+
+onUnmounted(clearExportTimers)
 
 const current = computed(() => presets.find((p) => p.id === activeId.value) || presets[0])
 
 function switchPreset(id: string) {
+  clearExportTimers()
   activeId.value = id
   exportState.value = 'idle'
   progress.value = 0
@@ -94,12 +103,14 @@ function runAsyncExport() {
   progress.value = 18
   const steps = [42, 74, 100]
   steps.forEach((val, idx) => {
-    setTimeout(() => {
+    const timer = setTimeout(() => {
+      exportTimers.delete(timer)
       progress.value = val
       if (val === 100) {
         exportState.value = 'done'
       }
     }, (idx + 1) * 320)
+    exportTimers.add(timer)
   })
 }
 
@@ -121,6 +132,10 @@ function downloadSampleCsv() {
 
 <template>
   <div class="vp-raw dc-export-shell">
+    <div class="dc-export-notice" role="note">
+      <strong>浏览器离线模拟沙盒（流程演示）</strong>
+      <span>SQL、任务进度与通知均为模拟；下载仅包含下方 4 条样本。</span>
+    </div>
     <div class="dc-export-left">
       <div class="dc-ex-head">
         <strong>① 运营用自然语言提导数需求</strong>
@@ -156,7 +171,12 @@ function downloadSampleCsv() {
       </div>
 
       <form class="dc-ex-form" @submit.prevent="submitCustomPrompt">
-        <input v-model="customPrompt" type="text" class="dc-ex-input" placeholder="输入其他导数需求，如：汇总近 30 天各渠道退款率...">
+        <input
+          v-model="customPrompt"
+          type="text"
+          class="dc-ex-input"
+          placeholder="输入其他导数需求，如：汇总近 30 天各渠道退款率..."
+        >
         <button type="submit" class="dc-btn">重新生成 SQL</button>
       </form>
     </div>
@@ -192,7 +212,7 @@ function downloadSampleCsv() {
         <div class="dc-taskd-head">
           <strong>Go taskd 异步导出任务状态</strong>
           <span class="dc-badge" :class="exportState === 'done' ? 'dc-badge--ok' : 'dc-badge--accent'">
-            {{ exportState === 'idle' ? '待提交' : exportState === 'running' ? `流式写入中 ${progress}%` : '已完成 · 已发飞书通知' }}
+            {{ exportState === 'idle' ? '待提交' : exportState === 'running' ? `流式写入中 ${progress}%` : '模拟完成 · 飞书通知流程演示' }}
           </span>
         </div>
         <div class="dc-progress-track">
@@ -200,8 +220,13 @@ function downloadSampleCsv() {
         </div>
         <div class="dc-taskd-foot">
           <span>不阻塞 PHP-FPM · 支持百万行流式写 XLSX/CSV · 随时取消</span>
-          <button v-if="exportState === 'done'" type="button" class="dc-btn dc-btn--primary" @click="downloadSampleCsv">
-            ⬇ 下载导出文件 (CSV)
+          <button
+            v-if="exportState === 'done'"
+            type="button"
+            class="dc-btn dc-btn--primary"
+            @click="downloadSampleCsv"
+          >
+            ⬇ 下载 4 条样本 CSV（演示版）
           </button>
         </div>
       </div>
@@ -214,6 +239,25 @@ function downloadSampleCsv() {
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: 16px;
+}
+
+.dc-export-notice {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--dc-border);
+  border-radius: 10px;
+  background: var(--dc-accent-soft);
+  color: var(--dc-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dc-export-notice span {
+  color: var(--dc-text-muted);
 }
 
 .dc-export-left,
