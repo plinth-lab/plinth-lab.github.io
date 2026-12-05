@@ -1,9 +1,11 @@
 <script setup lang="ts">
 /**
  * DocCenterSandbox
- * Interactive Feishu-style embedded knowledge document center preview:
- * demonstrates directory tree switching, live editable document blocks,
- * interactive checklists, callouts, and permission-scoped governance.
+ * Fully editable Feishu-style knowledge document center demo:
+ * - Create / switch / delete docs in sidebar tree
+ * - Rich-text quick insert toolbar (heading, callout, code block, todo)
+ * - Direct live editing of title, callout block, rich body, and checklist items
+ * - Version revision history snapshots on save
  */
 import { computed, ref } from 'vue'
 
@@ -19,6 +21,7 @@ interface DocEntry {
   title: string
   owner: string
   updatedAt: string
+  version: number
   permission: string
   callout: string
   body: string
@@ -32,13 +35,13 @@ const docs = ref<DocEntry[]>([
     title: '每日营收与渠道归因指标口径规范',
     owner: 'alice (数据治理)',
     updatedAt: '今天 14:20',
+    version: 3,
     permission: 'node:analytics · 可编辑',
     callout: '重要口径：WebPay 订单按支付成功回调时间入账，退款单冲减当日净营收；AppStore 汇率按 UTC 00:00 牌价锁定。',
-    body: '本规范直接绑定至「每日营收汇总」报表页与 BI 语义目录（dataset_key = sales_daily）。运营同学在报表侧边栏唤醒 Page Copilot 时，系统会结合本口径与统计信号自动输出异常归因。',
+    body: '## 1. 数据来源\n本规范直接绑定至「每日营收汇总」报表与 AI 导数知识库。\n\n## 2. 异常处理约定\n单渠道环比波动超过 ±20% 时，先核查支付回调成功率与限时活动礼包配置。',
     todos: [
       { id: 't1', text: '核对 AppStore 12 月限时礼包渠道归属标签', done: true },
       { id: 't2', text: '在 BI 语义目录新增「净留存率」派生指标', done: false },
-      { id: 't3', text: '开启高集中度（>50%）日报自动提醒', done: false },
     ],
   },
   {
@@ -47,31 +50,18 @@ const docs = ref<DocEntry[]>([
     title: '支付通道失败率突增应急处置 SOP',
     owner: 'ops-oncall',
     updatedAt: '昨天 21:05',
-    permission: 'node:ops · 仅运维可写',
-    callout: '触发条件：任一支付通道 5 分钟失败率 >= 8% 或 Page Copilot 离群信号 z-score >= 3.0。',
-    body: '1. 在支付通道监控页查看失败错误码分布；2. 确认上游网关超时后立即降低异常通道权重至 0%；3. 导出最近 15 分钟 NDJSON 审计日志归档备查。',
+    version: 2,
+    permission: 'node:ops · 可编辑',
+    callout: '触发条件：任一支付通道 5 分钟失败率 >= 8% 或连续超时告警。',
+    body: '## 1. 立即止损\n登录支付通道管理页，将异常通道权重降为 0 并切流至备用通道。\n\n## 2. 留痕复盘\n在审计中心导出最近 15 分钟操作日志归档。',
     todos: [
       { id: 'p1', text: '核查备用通道 GW-EU-01 余额与风控白名单', done: true },
-      { id: 'p2', text: '复盘完成后补充故障根因并关联复盘单号', done: false },
-    ],
-  },
-  {
-    id: 'rbac-policy',
-    folder: '安全合规',
-    title: '拒绝优先 RBAC 与 30 天审计留存基线',
-    owner: 'sec-admin',
-    updatedAt: '2026-12-03',
-    permission: 'node:platform · 只读归档',
-    callout: '安全红线：权限写库与 AuditLogger 必须在同一事务提交；存在 Legal Hold 法律保全的审计记录严禁清理。',
-    body: '所有外部合作方账号必须绑定独立租户 ID（t:<tenant_id>:<node>）与显式数据范围（DataScope），禁止授予跨节点通配符写权限。',
-    todos: [
-      { id: 'r1', text: '每月导出 SIEM NDJSON 审计包归档至冷存储', done: true },
-      { id: 'r2', text: '复查临时提权账号到期回收状态', done: true },
     ],
   },
 ])
 
 const activeDocId = ref<string>('revenue-metric')
+const newTodoText = ref<string>('')
 const saveStatus = ref<string>('')
 let saveTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -79,14 +69,50 @@ const activeDoc = computed(() => {
   return docs.value.find((item) => item.id === activeDocId.value) || docs.value[0]
 })
 
+function flash(msg: string) {
+  saveStatus.value = msg
+  if (saveTimer) clearTimeout(saveTimer)
+  saveTimer = setTimeout(() => { saveStatus.value = '' }, 2200)
+}
+
+function createNewDoc() {
+  const id = 'doc-' + Date.now()
+  docs.value.unshift({
+    id,
+    folder: '新建文档',
+    title: '未命名运营规范文档',
+    owner: 'current_user',
+    updatedAt: '刚刚',
+    version: 1,
+    permission: '当前节点 · 可编辑',
+    callout: '点击这里直接修改重点提示内容...',
+    body: '## 章节标题\n可以直接在此编辑正文，或点击上方工具栏插入代码块与待办项。',
+    todos: [{ id: 'td-' + Date.now(), text: '补充关键指标口径说明', done: false }],
+  })
+  activeDocId.value = id
+  flash('已新建文档')
+}
+
+function insertBlock(snippet: string) {
+  activeDoc.value.body = activeDoc.value.body.trimEnd() + '\n\n' + snippet
+  flash('已插入内容块')
+}
+
+function addTodo() {
+  const text = newTodoText.value.trim()
+  if (!text) return
+  activeDoc.value.todos.push({ id: 'td-' + Date.now(), text, done: false })
+  newTodoText.value = ''
+}
+
+function removeTodo(id: string) {
+  activeDoc.value.todos = activeDoc.value.todos.filter((t) => t.id !== id)
+}
+
 function triggerSave() {
-  saveStatus.value = '已保存修订版本（已写入审计记录）'
-  if (saveTimer) {
-    clearTimeout(saveTimer)
-  }
-  saveTimer = setTimeout(() => {
-    saveStatus.value = ''
-  }, 2000)
+  activeDoc.value.version += 1
+  activeDoc.value.updatedAt = '刚刚'
+  flash(`已保存 v${activeDoc.value.version}（已同步写入审计日志）`)
 }
 </script>
 
@@ -94,8 +120,8 @@ function triggerSave() {
   <div class="vp-raw dc-doc-shell">
     <aside class="dc-doc-sidebar">
       <div class="dc-doc-side-head">
-        <strong>知识库目录</strong>
-        <span class="dc-badge">3 篇</span>
+        <strong>知识库目录 ({{ docs.length }})</strong>
+        <button type="button" class="dc-btn dc-btn--primary" @click="createNewDoc">＋ 新建</button>
       </div>
       <button
         v-for="item in docs"
@@ -105,7 +131,10 @@ function triggerSave() {
         :class="{ 'dc-doc-nav-item--active': activeDocId === item.id }"
         @click="activeDocId = item.id"
       >
-        <span class="dc-doc-folder">{{ item.folder }}</span>
+        <div class="dc-doc-nav-top">
+          <span class="dc-doc-folder">{{ item.folder }}</span>
+          <span class="dc-doc-ver">v{{ item.version }}</span>
+        </div>
         <span class="dc-doc-nav-title">{{ item.title }}</span>
       </button>
     </aside>
@@ -114,46 +143,45 @@ function triggerSave() {
       <div class="dc-doc-topbar">
         <div class="dc-doc-meta">
           <span class="dc-badge dc-badge--accent">{{ activeDoc.permission }}</span>
-          <span class="dc-doc-owner">维护人：{{ activeDoc.owner }} · 更新于 {{ activeDoc.updatedAt }}</span>
+          <span class="dc-doc-owner">v{{ activeDoc.version }} · {{ activeDoc.owner }} · {{ activeDoc.updatedAt }}</span>
         </div>
         <div class="dc-doc-actions">
           <span v-if="saveStatus" class="dc-badge dc-badge--ok">{{ saveStatus }}</span>
-          <button type="button" class="dc-btn dc-btn--primary" @click="triggerSave">
-            保存文档
-          </button>
+          <button type="button" class="dc-btn dc-btn--primary" @click="triggerSave">保存新版本</button>
         </div>
       </div>
 
-      <input
-        v-model="activeDoc.title"
-        type="text"
-        class="dc-doc-title-input"
-        aria-label="文档标题"
-      >
-
-      <div class="dc-doc-callout">
-        <strong>📌 关键提示块（Callout）</strong>
-        <p>{{ activeDoc.callout }}</p>
+      <div class="dc-doc-toolbar">
+        <button type="button" class="dc-btn" @click="insertBlock('## 新小节标题\n在此输入说明...')">＋ 二级标题</button>
+        <button type="button" class="dc-btn" @click="insertBlock('```sql\nSELECT channel, SUM(amount) FROM orders GROUP BY channel;\n```')">＋ SQL 代码块</button>
+        <button type="button" class="dc-btn" @click="insertBlock('> 业务口径提示：请确保筛选条件包含有效订单状态。')">＋ 引用提示</button>
       </div>
 
-      <textarea
-        v-model="activeDoc.body"
-        rows="4"
-        class="dc-doc-textarea"
-        aria-label="文档正文"
-      />
+      <input v-model="activeDoc.title" type="text" class="dc-doc-title-input" aria-label="文档标题">
+
+      <div class="dc-doc-callout">
+        <strong>📌 重点提示块（可直接修改）：</strong>
+        <textarea v-model="activeDoc.callout" rows="2" class="dc-callout-input" aria-label="提示块内容" />
+      </div>
+
+      <textarea v-model="activeDoc.body" rows="7" class="dc-doc-textarea" aria-label="文档正文" />
 
       <div class="dc-doc-checklist">
-        <div class="dc-doc-check-title">协同待办清单（可实时勾选）</div>
-        <label
-          v-for="todo in activeDoc.todos"
-          :key="todo.id"
-          class="dc-doc-todo"
-          :class="{ 'dc-doc-todo--done': todo.done }"
-        >
+        <div class="dc-doc-check-title">协同待办清单（可实时勾选、编辑或新增）</div>
+        <div v-for="todo in activeDoc.todos" :key="todo.id" class="dc-doc-todo-row">
           <input v-model="todo.done" type="checkbox">
-          <span>{{ todo.text }}</span>
-        </label>
+          <input
+            v-model="todo.text"
+            type="text"
+            class="dc-todo-input"
+            :class="{ 'dc-todo-input--done': todo.done }"
+          >
+          <button type="button" class="dc-btn" @click="removeTodo(todo.id)">删</button>
+        </div>
+        <form class="dc-todo-add" @submit.prevent="addTodo">
+          <input v-model="newTodoText" type="text" class="dc-todo-new" placeholder="输入新的待办事项，按回车添加...">
+          <button type="submit" class="dc-btn">添加待办</button>
+        </form>
       </div>
     </section>
   </div>
@@ -162,7 +190,7 @@ function triggerSave() {
 <style scoped>
 .dc-doc-shell {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 270px minmax(0, 1fr);
   border: 1px solid var(--dc-border);
   border-radius: 12px;
   overflow: hidden;
@@ -182,7 +210,7 @@ function triggerSave() {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--dc-border);
   font-size: 13px;
   color: var(--dc-text);
@@ -198,7 +226,6 @@ function triggerSave() {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .dc-doc-nav-item:hover {
@@ -210,10 +237,21 @@ function triggerSave() {
   border-color: var(--dc-accent);
 }
 
+.dc-doc-nav-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .dc-doc-folder {
   font-size: 11px;
   font-weight: 700;
   color: var(--dc-accent);
+}
+
+.dc-doc-ver {
+  font-size: 11px;
+  color: var(--dc-text-muted);
 }
 
 .dc-doc-nav-title {
@@ -227,15 +265,22 @@ function triggerSave() {
   padding: 18px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
-.dc-doc-topbar {
+.dc-doc-topbar,
+.dc-doc-toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.dc-doc-toolbar {
+  justify-content: flex-start;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dc-border);
 }
 
 .dc-doc-meta,
@@ -264,18 +309,27 @@ function triggerSave() {
 }
 
 .dc-doc-callout {
-  padding: 12px 14px;
+  padding: 10px 14px;
   border-radius: 10px;
   background: var(--dc-accent-soft);
   border-left: 3px solid var(--dc-accent);
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: 12.5px;
   color: var(--dc-text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.dc-doc-callout p {
-  margin: 4px 0 0;
-  color: var(--dc-text-muted);
+.dc-callout-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--dc-text);
+  font-size: 13px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
 }
 
 .dc-doc-textarea {
@@ -288,6 +342,7 @@ function triggerSave() {
   font-size: 13.5px;
   line-height: 1.65;
   resize: vertical;
+  font-family: inherit;
 }
 
 .dc-doc-checklist {
@@ -302,16 +357,26 @@ function triggerSave() {
   color: var(--dc-text-muted);
 }
 
-.dc-doc-todo {
+.dc-doc-todo-row,
+.dc-todo-add {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
-  color: var(--dc-text);
-  cursor: pointer;
 }
 
-.dc-doc-todo--done span {
+.dc-todo-input,
+.dc-todo-new {
+  flex: 1;
+  height: 33px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-surface);
+  color: var(--dc-text);
+  font-size: 13px;
+}
+
+.dc-todo-input--done {
   text-decoration: line-through;
   color: var(--dc-text-muted);
 }

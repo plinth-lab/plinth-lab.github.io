@@ -3,6 +3,8 @@ import type { Theme } from 'vitepress'
 import DeckCoreHomeShowcase from './components/DeckCoreHomeShowcase.vue'
 import DemoWorkbench from './components/DemoWorkbench.vue'
 import ExcelGridSandbox from './components/ExcelGridSandbox.vue'
+import CrudExtensionSandbox from './components/CrudExtensionSandbox.vue'
+import AiDataExportSandbox from './components/AiDataExportSandbox.vue'
 import ThemePreviewSandbox from './components/ThemePreviewSandbox.vue'
 import PageCopilotSandbox from './components/PageCopilotSandbox.vue'
 import DocCenterSandbox from './components/DocCenterSandbox.vue'
@@ -18,6 +20,8 @@ const theme: Theme = {
     app.component('DeckCoreHomeShowcase', DeckCoreHomeShowcase)
     app.component('DemoWorkbench', DemoWorkbench)
     app.component('ExcelGridSandbox', ExcelGridSandbox)
+    app.component('CrudExtensionSandbox', CrudExtensionSandbox)
+    app.component('AiDataExportSandbox', AiDataExportSandbox)
     app.component('ThemePreviewSandbox', ThemePreviewSandbox)
     app.component('PageCopilotSandbox', PageCopilotSandbox)
     app.component('DocCenterSandbox', DocCenterSandbox)

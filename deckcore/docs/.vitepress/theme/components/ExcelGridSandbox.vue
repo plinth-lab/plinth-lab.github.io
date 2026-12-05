@@ -85,11 +85,75 @@ function buildDataset(total: number) {
   return { rows, revArr, ordArr, convArr }
 }
 
+const regionChannelMap: Record<string, string[]> = {
+  ALL: channels,
+  '华东': ['AppStore', 'WebPay', 'TapTap'],
+  '华南': ['WebPay', 'TapTap', 'Direct'],
+  '华北': ['AppStore', 'WebPay', 'Steam'],
+  '北美': ['AppStore', 'GooglePlay', 'Steam'],
+  '日韩': ['AppStore', 'GooglePlay', 'Direct'],
+  '欧洲': ['GooglePlay', 'Steam', 'Direct'],
+}
+
+// 10,000-option virtual dropdown dataset (simulating huge channel/account/game lists)
+const hugeOptions = Array.from({ length: 10000 }, (_, i) => ({
+  id: `OPT-${String(i + 1).padStart(5, '0')}`,
+  label: `${channels[i % channels.length]} · ${regions[(i * 7) % regions.length]} · 投放账号 #${i + 1}`,
+  channel: channels[i % channels.length],
+  region: regions[(i * 7) % regions.length],
+}))
+
 const fullDataset = buildDataset(100000)
 const rowScale = ref<30000 | 100000>(100000)
+const selectedRegion = ref<string>('ALL')
 const selectedChannel = ref<string>('ALL')
 const keyword = ref<string>('')
 const multiSortMode = ref<boolean>(true)
+
+// Virtual 10k selector state
+const vSelectOpen = ref<boolean>(false)
+const vSelectQuery = ref<string>('')
+const vSelectSelected = ref<string>('')
+const pinnedOptIds = ref<string[]>(['OPT-00001', 'OPT-00002'])
+
+const availableChannels = computed(() => regionChannelMap[selectedRegion.value] || channels)
+
+function onRegionChange() {
+  if (selectedChannel.value !== 'ALL' && !availableChannels.value.includes(selectedChannel.value)) {
+    selectedChannel.value = 'ALL'
+  }
+}
+
+const filteredHugeOptions = computed(() => {
+  const q = vSelectQuery.value.trim().toLowerCase()
+  const matched: typeof hugeOptions = []
+  for (let i = 0; i < hugeOptions.length && matched.length < 80; i++) {
+    const item = hugeOptions[i]
+    if (!q || item.label.toLowerCase().includes(q) || item.id.toLowerCase().includes(q)) {
+      matched.push(item)
+    }
+  }
+  // Surface pinned options first
+  return matched.sort((a, b) => {
+    const ap = pinnedOptIds.value.includes(a.id) ? 0 : 1
+    const bp = pinnedOptIds.value.includes(b.id) ? 0 : 1
+    return ap - bp
+  })
+})
+
+function togglePinOpt(id: string) {
+  const idx = pinnedOptIds.value.indexOf(id)
+  if (idx === -1) pinnedOptIds.value.push(id)
+  else pinnedOptIds.value.splice(idx, 1)
+}
+
+function pickHugeOption(opt: { id: string; label: string; channel: string; region: string }) {
+  vSelectSelected.value = opt.label
+  selectedRegion.value = opt.region
+  selectedChannel.value = opt.channel
+  vSelectOpen.value = false
+  showToast(`已联动筛选：${opt.region} → ${opt.channel}`)
+}
 const sortRules = ref<SortRule[]>([
   { key: 'revenue', dir: 'desc' },
   { key: 'orders', dir: 'desc' },
@@ -108,6 +172,8 @@ const focusCell = ref<{ rowPos: number; colIdx: number } | null>({ rowPos: 4, co
 
 // Chart & media preview modals
 const showChart = ref<boolean>(false)
+const chartType = ref<'bar' | 'line'>('bar')
+const chartMetricOverride = ref<NumericColKey | null>(null)
 const mediaPreview = ref<{ type: 'image' | 'video'; row: GridRow } | null>(null)
 
 function handleMouseUp() {
@@ -126,12 +192,16 @@ onUnmounted(() => {
 const sortResult = computed(() => {
   const start = isMounted.value && typeof performance !== 'undefined' ? performance.now() : 0
   const limit = rowScale.value
+  const reg = selectedRegion.value
   const ch = selectedChannel.value
   const kw = keyword.value.trim().toLowerCase()
 
   const indices: number[] = []
   for (let i = 0; i < limit; i++) {
     const row = fullDataset.rows[i]
+    if (reg !== 'ALL' && row.region !== reg) {
+      continue
+    }
     if (ch !== 'ALL' && row.channel !== ch) {
       continue
     }
@@ -334,10 +404,49 @@ function copySelectedRange() {
   copyValue(lines.join('\n'), `已复制 ${b.r2 - b.r1 + 1} 行 × ${b.c2 - b.c1 + 1} 列（可直接粘贴进 Excel）`)
 }
 
-const maxChartRev = computed(() => {
-  const list = rangeSummary.value?.chartRows || []
-  return Math.max(1, ...list.map((r) => r.revenue))
+const numericColLabels: Record<NumericColKey, string> = {
+  revenue: '营收 (USD)',
+  orders: '订单数',
+  conversion: '转化率 (%)',
+}
+
+const selectedMetricKeys = computed<NumericColKey[]>(() => {
+  const b = selectionBounds.value
+  if (!b) return ['revenue']
+  return numericCols.slice(b.c1, b.c2 + 1)
 })
+
+const activeChartMetric = computed<NumericColKey>(() => {
+  const keys = selectedMetricKeys.value
+  if (chartMetricOverride.value && keys.includes(chartMetricOverride.value)) {
+    return chartMetricOverride.value
+  }
+  return keys[0]
+})
+
+const chartPoints = computed(() => {
+  const rows = rangeSummary.value?.chartRows || []
+  const key = activeChartMetric.value
+  const vals = rows.map((r) => r[key])
+  const maxVal = Math.max(1, ...vals)
+  return rows.map((r, idx) => ({
+    id: r.id,
+    label: `${r.orderNo} (${r.channel})`,
+    shortLabel: r.orderNo.slice(-4),
+    value: r[key],
+    pct: Math.max(4, Math.round((r[key] / maxVal) * 100)),
+    x: rows.length > 1 ? 36 + (idx * 428) / (rows.length - 1) : 250,
+    y: 165 - Math.round((r[key] / maxVal) * 135),
+  }))
+})
+
+const linePolyline = computed(() => chartPoints.value.map((p) => `${p.x},${p.y}`).join(' '))
+
+function formatMetricVal(val: number, key: NumericColKey): string {
+  if (key === 'revenue') return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2 })
+  if (key === 'conversion') return val + '%'
+  return val.toLocaleString('en-US')
+}
 </script>
 
 <template>
@@ -369,17 +478,53 @@ const maxChartRev = computed(() => {
       </div>
 
       <div class="dc-excel-controls">
+        <div class="dc-vselect-wrap">
+          <button type="button" class="dc-btn" @click="vSelectOpen = !vSelectOpen">
+            🔎 {{ vSelectSelected ? vSelectSelected.slice(0, 18) + '…' : '10,000 项虚拟下拉搜索 ▾' }}
+          </button>
+          <div v-if="vSelectOpen" class="dc-vselect-pop">
+            <input
+              v-model="vSelectQuery"
+              type="text"
+              class="dc-input-mini dc-input-full"
+              placeholder="从 10,000 个账号中秒搜（支持置顶）..."
+            >
+            <div class="dc-vselect-list">
+              <div v-for="opt in filteredHugeOptions" :key="opt.id" class="dc-vselect-item">
+                <button type="button" class="dc-vselect-pick" @click="pickHugeOption(opt)">
+                  {{ opt.label }}
+                </button>
+                <button
+                  type="button"
+                  class="dc-pin-mini"
+                  :class="{ 'dc-pin-mini--on': pinnedOptIds.includes(opt.id) }"
+                  title="置顶常用项"
+                  @click.stop="togglePinOpt(opt.id)"
+                >
+                  📌
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <select v-model="selectedRegion" class="dc-select-mini" aria-label="一级大区联动" @change="onRegionChange">
+          <option value="ALL">① 全部大区</option>
+          <option v-for="reg in regions" :key="reg" :value="reg">① {{ reg }}</option>
+        </select>
+
+        <select v-model="selectedChannel" class="dc-select-mini" aria-label="二级渠道联动">
+          <option value="ALL">② 全部渠道 ({{ availableChannels.length }})</option>
+          <option v-for="ch in availableChannels" :key="ch" :value="ch">② {{ ch }}</option>
+        </select>
+
         <input
           v-model="keyword"
           type="text"
           class="dc-input-mini"
-          placeholder="搜索单号 / 区域 / 素材..."
+          placeholder="搜索单号 / 素材..."
           aria-label="搜索"
         >
-        <select v-model="selectedChannel" class="dc-select-mini" aria-label="渠道筛选">
-          <option value="ALL">全部渠道</option>
-          <option v-for="ch in channels" :key="ch" :value="ch">{{ ch }}</option>
-        </select>
         <button
           type="button"
           class="dc-btn"
@@ -520,21 +665,53 @@ const maxChartRev = computed(() => {
       </div>
     </div>
 
-    <div v-if="showChart && rangeSummary" class="dc-chart-panel">
-      <div class="dc-chart-head">
-        <strong>选区前 {{ rangeSummary.chartRows.length }} 行营收对比图（由当前框选数据实时生成）</strong>
-        <button type="button" class="dc-btn" @click="showChart = false">关闭</button>
-      </div>
-      <div class="dc-bars">
-        <div v-for="r in rangeSummary.chartRows" :key="'bar-' + r.id" class="dc-bar-row">
-          <span class="dc-bar-label">{{ r.orderNo }} ({{ r.channel }})</span>
-          <div class="dc-bar-track">
-            <div
-              class="dc-bar-fill"
-              :style="{ width: Math.max(4, Math.round((r.revenue / maxChartRev) * 100)) + '%' }"
-            />
+    <div v-if="showChart && rangeSummary" class="dc-modal-mask" @click.self="showChart = false">
+      <div class="dc-modal-box dc-chart-modal">
+        <div class="dc-modal-head">
+          <strong>📊 框选数据实时图表（共读取 {{ rangeSummary.chartRows.length }} 行 · {{ numericColLabels[activeChartMetric] }}）</strong>
+          <button type="button" class="dc-btn" @click="showChart = false">关闭</button>
+        </div>
+
+        <div class="dc-chart-controls">
+          <div class="dc-scale-pills">
+            <button
+              v-for="mKey in selectedMetricKeys"
+              :key="mKey"
+              type="button"
+              class="dc-btn"
+              :class="{ 'dc-btn--active': activeChartMetric === mKey }"
+              @click="chartMetricOverride = mKey"
+            >
+              {{ numericColLabels[mKey] }}
+            </button>
           </div>
-          <span class="dc-bar-val">${{ r.revenue.toLocaleString('en-US') }}</span>
+          <div class="dc-scale-pills">
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': chartType === 'bar' }" @click="chartType = 'bar'">柱状图</button>
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': chartType === 'line' }" @click="chartType = 'line'">折线图</button>
+          </div>
+        </div>
+
+        <div v-if="chartType === 'bar'" class="dc-bars">
+          <div v-for="pt in chartPoints" :key="'bar-' + pt.id" class="dc-bar-row">
+            <span class="dc-bar-label">{{ pt.label }}</span>
+            <div class="dc-bar-track">
+              <div class="dc-bar-fill" :style="{ width: pt.pct + '%' }" />
+            </div>
+            <span class="dc-bar-val">{{ formatMetricVal(pt.value, activeChartMetric) }}</span>
+          </div>
+        </div>
+
+        <div v-else class="dc-line-wrap">
+          <svg viewBox="0 0 500 195" class="dc-line-svg">
+            <line x1="28" y1="165" x2="478" y2="165" stroke="currentColor" stroke-opacity="0.2" />
+            <polyline :points="linePolyline" fill="none" stroke="#d97706" stroke-width="2.5" />
+            <g v-for="pt in chartPoints" :key="'pt-' + pt.id">
+              <circle :cx="pt.x" :cy="pt.y" r="4.5" fill="#d97706" />
+              <text :x="pt.x" y="184" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">
+                {{ pt.shortLabel }}
+              </text>
+            </g>
+          </svg>
         </div>
       </div>
     </div>
@@ -912,5 +1089,94 @@ const maxChartRev = computed(() => {
 .dc-modal-meta {
   font-size: 12.5px;
   opacity: 0.92;
+}
+
+.dc-vselect-wrap {
+  position: relative;
+}
+
+.dc-vselect-pop {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  z-index: 30;
+  width: 310px;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--dc-surface);
+  border: 1px solid var(--dc-border-strong);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dc-input-full {
+  width: 100%;
+}
+
+.dc-vselect-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dc-vselect-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dc-vselect-pick {
+  flex: 1;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--dc-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dc-vselect-pick:hover {
+  background: var(--dc-surface-elevated);
+}
+
+.dc-pin-mini {
+  border: none;
+  background: transparent;
+  opacity: 0.35;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.dc-pin-mini--on {
+  opacity: 1;
+}
+
+.dc-chart-modal {
+  max-width: 640px;
+}
+
+.dc-chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.dc-line-wrap {
+  padding: 8px 4px;
+  color: var(--dc-text);
+}
+
+.dc-line-svg {
+  width: 100%;
+  height: 210px;
+  display: block;
 }
 </style>

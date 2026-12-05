@@ -1,36 +1,54 @@
 <script setup lang="ts">
 /**
  * DemoWorkbench
- * Full-width interactive console shell focused on DeckCore's 3 highest-impact
- * interactive capabilities: 100k-row Excel grid, Page Copilot, and Feishu-style Docs.
+ * Full-width interactive console shell showcasing all 5 flagship DeckCore modules:
+ * 1. 100k-row Excel Grid + 10k virtual selector + cascade + real range-chart modal
+ * 2. Schema CRUD + Dynamic Extension Form (0-code JSON fields) + Structured Row sub-table
+ * 3. AI Self-Service Data Export (knowledge hit -> read-only SQL -> taskd async export)
+ * 4. Page Copilot Desktop Sidebar (Antigravity / Codex docked layout)
+ * 5. Editable Feishu-style Knowledge Doc Center
  */
 import { ref } from 'vue'
 import ExcelGridSandbox from './ExcelGridSandbox.vue'
+import CrudExtensionSandbox from './CrudExtensionSandbox.vue'
+import AiDataExportSandbox from './AiDataExportSandbox.vue'
 import PageCopilotSandbox from './PageCopilotSandbox.vue'
 import DocCenterSandbox from './DocCenterSandbox.vue'
 
-type TabId = 'excel' | 'copilot' | 'docs'
+type TabId = 'excel' | 'crud' | 'export' | 'copilot' | 'docs'
 
 const activeTab = ref<TabId>('excel')
 
 const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }> = [
   {
     id: 'excel',
-    title: '10 万行类 Excel 超级数据表',
-    subtitle: '多列组合排序 · 拖拽框选合计与一键制图 · 图片/视频列预览 · 复制直贴 Excel',
+    title: '10 万行大表与万级联动',
+    subtitle: '10k 虚拟搜索 · 大区→渠道联动 · 多列排序 · 真框选图表弹窗 · 图片/视频列',
     badge: '100K 行',
   },
   {
+    id: 'crud',
+    title: 'CRUD 与动态扩展表单',
+    subtitle: '在线 0 代码加扩展字段 · 结构化明细子表 · 行内开关与批量操作',
+    badge: '扩展表单',
+  },
+  {
+    id: 'export',
+    title: 'AI 自助数据导出',
+    subtitle: '自然语言提需求 · 知识库口径命中 · 只读 SQL 预览 · taskd 异步流式导出',
+    badge: 'AI 导数',
+  },
+  {
     id: 'copilot',
-    title: 'AI 辅助分析（Page Copilot）',
-    subtitle: '桌面侧边栏多轮对话 · 敏感字段自动脱敏 · 支持大模型与自定义本地业务规则',
-    badge: 'AI 副驾驶',
+    title: 'AI 副驾驶侧边栏',
+    subtitle: '桌面侧边栏多轮对话 · 敏感字段自动脱敏 · 支持大模型与自定义本地规则',
+    badge: 'Copilot',
   },
   {
     id: 'docs',
-    title: '类飞书内嵌知识文档中心',
-    subtitle: '数据口径、操作手册与故障 SOP 直接写在后台 · 实时编辑与权限体系打通',
-    badge: '知识库',
+    title: '类飞书知识文档中心',
+    subtitle: '支持新建、实时编辑标题/提示块/正文/待办 · 版本留痕与权限打通',
+    badge: '可编辑',
   },
 ]
 </script>
@@ -39,10 +57,10 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
   <div class="vp-raw dc-workbench-page">
     <header class="dc-wb-hero">
       <div class="dc-wb-hero-copy">
-        <span class="dc-eyebrow">Interactive Product Tour · 零后端真交互</span>
-        <h1>磐台 DeckCore 核心能力互动演示台</h1>
+        <span class="dc-eyebrow">Interactive Product Tour · 5 大旗舰模块真交互</span>
+        <h1>磐台 DeckCore 全功能互动演示台</h1>
         <p>
-          无需安装数据库，直接在浏览器里体验 10 万行高密度数据表（多列排序、框选合计与制图、图片/视频列预览）、带隐私脱敏的 AI 副驾驶侧边栏，以及类飞书内嵌知识文档中心。
+          无需安装数据库，直接在浏览器内上手体验：10 万行大表与真实框选制图、0 代码动态扩展表单、AI 自助导数 + taskd 异步流式下载、桌面级 AI 副驾驶侧边栏，以及实时可编辑的类飞书知识库。
         </p>
       </div>
       <div class="dc-wb-hero-actions">
@@ -70,6 +88,8 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
 
     <main class="dc-wb-stage">
       <ExcelGridSandbox v-if="activeTab === 'excel'" />
+      <CrudExtensionSandbox v-else-if="activeTab === 'crud'" />
+      <AiDataExportSandbox v-else-if="activeTab === 'export'" />
       <PageCopilotSandbox v-else-if="activeTab === 'copilot'" />
       <DocCenterSandbox v-else />
     </main>
@@ -78,12 +98,12 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
 
 <style scoped>
 .dc-workbench-page {
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 28px 24px 64px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .dc-wb-hero {
@@ -92,19 +112,19 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  padding: 24px;
+  padding: 22px 24px;
   border-radius: 16px;
   background: var(--dc-surface);
   border: 1px solid var(--dc-border);
 }
 
 .dc-wb-hero-copy {
-  max-width: 760px;
+  max-width: 780px;
 }
 
 .dc-wb-hero-copy h1 {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1.25;
   color: var(--dc-text);
@@ -112,7 +132,7 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
 
 .dc-wb-hero-copy p {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: var(--dc-text-muted);
 }
@@ -125,20 +145,20 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
 
 .dc-wb-tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .dc-wb-tab {
   text-align: left;
-  padding: 15px 18px;
+  padding: 12px 14px;
   border-radius: 12px;
   border: 1px solid var(--dc-border);
   background: var(--dc-surface);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -156,26 +176,32 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .dc-wb-tab strong {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--dc-text);
 }
 
 .dc-wb-tab > span {
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 11.5px;
+  line-height: 1.45;
   color: var(--dc-text-muted);
 }
 
 .dc-wb-stage {
-  min-height: 460px;
+  min-height: 480px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
+  .dc-wb-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
   .dc-wb-tabs {
     grid-template-columns: 1fr;
   }
