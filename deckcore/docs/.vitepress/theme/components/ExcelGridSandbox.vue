@@ -95,10 +95,11 @@ const regionChannelMap: Record<string, string[]> = {
   '欧洲': ['GooglePlay', 'Steam', 'Direct'],
 }
 
-// 10,000-option virtual dropdown dataset (simulating huge channel/account/game lists)
-const hugeOptions = Array.from({ length: 10000 }, (_, i) => ({
-  id: `OPT-${String(i + 1).padStart(5, '0')}`,
+// 100,000-option true virtualized dropdown dataset (pinned favorites always surfaced first)
+const hugeOptions = Array.from({ length: 100000 }, (_, i) => ({
+  id: `OPT-${String(i + 1).padStart(6, '0')}`,
   label: `${channels[i % channels.length]} · ${regions[(i * 7) % regions.length]} · 投放账号 #${i + 1}`,
+  lowerLabel: `${channels[i % channels.length]} · ${regions[(i * 7) % regions.length]} · 投放账号 #${i + 1} opt-${String(i + 1).padStart(6, '0')}`.toLowerCase(),
   channel: channels[i % channels.length],
   region: regions[(i * 7) % regions.length],
 }))
@@ -110,11 +111,14 @@ const selectedChannel = ref<string>('ALL')
 const keyword = ref<string>('')
 const multiSortMode = ref<boolean>(true)
 
-// Virtual 10k selector state
+// Virtual 100k selector state
+const vSelectRowHeight = 34
+const vSelectViewportHeight = 238
 const vSelectOpen = ref<boolean>(false)
 const vSelectQuery = ref<string>('')
+const vSelectScrollTop = ref<number>(0)
 const vSelectSelected = ref<string>('')
-const pinnedOptIds = ref<string[]>(['OPT-00001', 'OPT-00002'])
+const pinnedOptIds = ref<string[]>(['OPT-000001', 'OPT-000002'])
 
 const availableChannels = computed(() => regionChannelMap[selectedRegion.value] || channels)
 
@@ -126,20 +130,44 @@ function onRegionChange() {
 
 const filteredHugeOptions = computed(() => {
   const q = vSelectQuery.value.trim().toLowerCase()
-  const matched: typeof hugeOptions = []
-  for (let i = 0; i < hugeOptions.length && matched.length < 80; i++) {
+  const pinSet = new Set(pinnedOptIds.value)
+  const pinned: typeof hugeOptions = []
+  const normal: typeof hugeOptions = []
+  for (let i = 0; i < hugeOptions.length; i++) {
     const item = hugeOptions[i]
-    if (!q || item.label.toLowerCase().includes(q) || item.id.toLowerCase().includes(q)) {
-      matched.push(item)
+    if (q && !item.lowerLabel.includes(q)) {
+      continue
+    }
+    if (pinSet.has(item.id)) {
+      pinned.push(item)
+    } else {
+      normal.push(item)
     }
   }
-  // Surface pinned options first
-  return matched.sort((a, b) => {
-    const ap = pinnedOptIds.value.includes(a.id) ? 0 : 1
-    const bp = pinnedOptIds.value.includes(b.id) ? 0 : 1
-    return ap - bp
-  })
+  return pinned.concat(normal)
 })
+
+const vSelectTotalHeight = computed(() => filteredHugeOptions.value.length * vSelectRowHeight)
+
+const vSelectVisibleSlice = computed(() => {
+  const list = filteredHugeOptions.value
+  const start = Math.max(0, Math.floor(vSelectScrollTop.value / vSelectRowHeight) - 2)
+  const count = Math.ceil(vSelectViewportHeight / vSelectRowHeight) + 6
+  const end = Math.min(list.length, start + count)
+  return {
+    offsetY: start * vSelectRowHeight,
+    items: list.slice(start, end),
+  }
+})
+
+function onVSelectScroll(event: Event) {
+  const target = event.target as HTMLElement
+  vSelectScrollTop.value = target.scrollTop
+}
+
+function onVSelectQueryInput() {
+  vSelectScrollTop.value = 0
+}
 
 function togglePinOpt(id: string) {
   const idx = pinnedOptIds.value.indexOf(id)
@@ -480,29 +508,42 @@ function formatMetricVal(val: number, key: NumericColKey): string {
       <div class="dc-excel-controls">
         <div class="dc-vselect-wrap">
           <button type="button" class="dc-btn" @click="vSelectOpen = !vSelectOpen">
-            🔎 {{ vSelectSelected ? vSelectSelected.slice(0, 18) + '…' : '10,000 项虚拟下拉搜索 ▾' }}
+            🔎 {{ vSelectSelected ? vSelectSelected.slice(0, 18) + '…' : '100,000 项虚拟下拉搜索 ▾' }}
           </button>
-          <div v-if="vSelectOpen" class="dc-vselect-pop">
+          <div v-if="vSelectOpen" class="dc-vselect-pop" @wheel.stop>
             <input
               v-model="vSelectQuery"
               type="text"
               class="dc-input-mini dc-input-full"
-              placeholder="从 10,000 个账号中秒搜（支持置顶）..."
+              placeholder="从 100,000 个账号中秒搜（支持置顶）..."
+              @input="onVSelectQueryInput"
             >
-            <div class="dc-vselect-list">
-              <div v-for="opt in filteredHugeOptions" :key="opt.id" class="dc-vselect-item">
-                <button type="button" class="dc-vselect-pick" @click="pickHugeOption(opt)">
-                  {{ opt.label }}
-                </button>
-                <button
-                  type="button"
-                  class="dc-pin-mini"
-                  :class="{ 'dc-pin-mini--on': pinnedOptIds.includes(opt.id) }"
-                  title="置顶常用项"
-                  @click.stop="togglePinOpt(opt.id)"
-                >
-                  📌
-                </button>
+            <div class="dc-vselect-meta">
+              <span>真实虚拟滚动：共 <strong>{{ filteredHugeOptions.length.toLocaleString() }}</strong> 项</span>
+              <button type="button" class="dc-link-close" @click="vSelectOpen = false">关闭</button>
+            </div>
+            <div
+              class="dc-vselect-list"
+              :style="{ height: vSelectViewportHeight + 'px' }"
+              @scroll="onVSelectScroll"
+            >
+              <div class="dc-vselect-spacer" :style="{ height: vSelectTotalHeight + 'px' }">
+                <div class="dc-vselect-slice" :style="{ transform: `translateY(${vSelectVisibleSlice.offsetY}px)` }">
+                  <div v-for="opt in vSelectVisibleSlice.items" :key="opt.id" class="dc-vselect-item">
+                    <button type="button" class="dc-vselect-pick" @click="pickHugeOption(opt)">
+                      {{ opt.label }}
+                    </button>
+                    <button
+                      type="button"
+                      class="dc-pin-mini"
+                      :class="{ 'dc-pin-mini--on': pinnedOptIds.includes(opt.id) }"
+                      title="置顶常用项"
+                      @click.stop="togglePinOpt(opt.id)"
+                    >
+                      📌
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -782,6 +823,7 @@ function formatMetricVal(val: number, key: NumericColKey): string {
 
 .dc-excel-viewport {
   overflow: auto;
+  overscroll-behavior: contain;
   border: 1px solid var(--dc-border-strong);
   border-radius: 10px;
   background: var(--dc-surface);
@@ -1115,15 +1157,43 @@ function formatMetricVal(val: number, key: NumericColKey): string {
   width: 100%;
 }
 
-.dc-vselect-list {
-  max-height: 220px;
-  overflow-y: auto;
+.dc-vselect-meta {
   display: flex;
-  flex-direction: column;
-  gap: 3px;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: var(--dc-text-muted);
+}
+
+.dc-link-close {
+  border: none;
+  background: transparent;
+  color: var(--dc-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dc-vselect-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  position: relative;
+}
+
+.dc-vselect-spacer {
+  position: relative;
+  width: 100%;
+}
+
+.dc-vselect-slice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
 }
 
 .dc-vselect-item {
+  height: 34px;
   display: flex;
   align-items: center;
   gap: 4px;
