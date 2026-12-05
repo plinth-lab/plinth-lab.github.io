@@ -1,12 +1,13 @@
 <script setup lang="ts">
 /**
  * DeckCoreHomeShowcase
- * Clear, outcome-first commercial landing showcase for Plinth DeckCore:
- * 1. Plain-language value strip
- * 2. Live interactive preview right on the homepage
- * 3. Six flagship differentiators (highlighting painless legacy upgrade + AI migration)
- * 4. Full baseline capabilities checklist (everyday admin essentials included out of the box)
- * 5. Clear comparison vs Filament / low-code / custom build & dual delivery editions
+ * Pain-point and outcome-driven homepage for Plinth DeckCore:
+ * 1. Value metrics strip
+ * 2. Live interactive preview (100k-row Excel grid & Page Copilot sidebar)
+ * 3. Team-size value section: Small teams / Growing multi-app teams / Enterprise & ISV
+ * 4. Six concrete capabilities (what DeckCore actually achieves for your business)
+ * 5. Full everyday admin foundation checklist (with themes mentioned concisely)
+ * 6. Clear comparison & quick-start CTA
  */
 import { ref } from 'vue'
 import PageCopilotSandbox from './PageCopilotSandbox.vue'
@@ -16,157 +17,160 @@ const previewTab = ref<'excel' | 'copilot'>('excel')
 
 const metrics = [
   {
-    value: '平滑直升新框架',
-    label: '多框架多版本原生兼容',
-    detail: 'PHP 7.2 ~ 8.5 · ThinkPHP 5/8 · Laravel 10–12 · 原生 PHP 通用一套底座',
+    value: '纯后端开箱即用',
+    label: '小团队不用养专职前端',
+    detail: '海量内置组件 + 配置化页面，后端写接口就能交付专业运营后台',
   },
   {
-    value: '100,000 行秒开秒排',
-    label: '像 Excel 一样用后台大表',
-    detail: '多列排序、框选实时合计与一键制图、图片/视频列预览、单元格复制直贴 Excel',
+    value: '老项目直升新框架',
+    label: '多框架多版本平滑升级',
+    detail: 'PHP 7.2~8.5 · TP5/TP8 · Laravel 10–12 通用，AI 改完业务即可直升新版',
   },
   {
-    value: '自带 AI 副驾驶',
-    label: '一键看懂数据涨跌原因',
-    detail: '敏感字段自动脱敏；支持接大模型，也支持按公司业务定制本地分析规则',
+    value: '10 万行类 Excel 大表',
+    label: '框选合计、制图与素材预览',
+    detail: '多列排序、框选统计/制图、图片/视频列预览、复制直贴 Excel',
   },
   {
-    value: '直接用 / 全栈二开',
-    label: '两种交付形态自由切换',
-    detail: '3 分钟私有部署直接投入使用，也可作为完整开发底座深度二次开发',
+    value: '政企合规与私有交付',
+    label: '多后台统一权限 + 多租户',
+    detail: '打通飞书/钉钉/企微与海外 OIDC，防篡改审计与纯内网离线授权',
+  },
+]
+
+const teamScenarios = [
+  {
+    badge: '小团队 / 初创业务（1–5 人）',
+    title: '没有专职前端，纯后端也能 3 天搭出高颜值专业后台',
+    pain: '痛点：业务急着上线，没时间从零写登录、权限、表单、表格和导出，也没预算专门招前端维护后台。',
+    outcomes: [
+      '只需后端输出配置与接口，开箱即得列表、筛选、弹窗表单、行内编辑、批量操作与导入导出',
+      '内置海量高完成度企业组件（虚拟下拉、日期范围、图片灯箱、视频列、图表、富文本），告别丑陋简陋后台',
+      '支持 3 分钟私有部署直接用，也支持自定义数据库表前缀，绝不强占业务表名',
+    ],
+  },
+  {
+    badge: '中等团队 / 多业务线（10–50 人）',
+    title: '多后台统一权限收口 + 老项目零推倒直升最新框架',
+    pain: '痛点：3～5 个新老后台各自一套账号权限、离职容易漏回收；老 ThinkPHP 5 / 旧 Laravel 不敢升级；运营天天导表核数据。',
+    outcomes: [
+      '一套账号（飞书/钉钉/企微/Google/Microsoft）统一登录并精细管控所有子后台菜单、按钮、字段与行级数据',
+      '老项目先原位接入解耦底层，后续只需用 AI 辅助改造纯业务代码，即可直升最新 PHP 与框架版本并持续跟进升级',
+      '10 万行大表直接框选合计与一键制图 + 内置类飞书知识库 + 右侧 AI 副驾驶排查数据涨跌，运营效率倍增',
+    ],
+  },
+  {
+    badge: '大型企业 / 集团 / 软件外包与 ISV',
+    title: '直接过安全审计，支持多租户隔离与纯内网商业化交付',
+    pain: '痛点：政企/大客户要求操作全留痕防篡改、子公司/租户数据严禁串库、纯内网无法联网校验、外包交付难防盗版。',
+    outcomes: [
+      '权限变更与敏感导出全程不可篡改留痕，支持 30 天最小留存、法律保全与对接企业 SIEM 安全平台',
+      'SaaS 多租户强隔离（含配额管理与高并发协程隔离），不同客户/子公司数据天然隔离',
+      '内置纯离线 Ed25519 商业授权（按版本、域名、席位、模块控制），一套底座支撑内部治理与对外商业交付',
+    ],
   },
 ]
 
 const highlights = [
   {
-    tag: '核心亮点 01 · 老项目救星',
-    title: '老项目零推倒渐进迁移，配合 AI 轻松直升最新框架',
-    summary: '很多企业卡在 PHP 7.2 / ThinkPHP 5 或旧版 Laravel 上不敢升级。接入磐台后，登录、权限、菜单、表格、审计、导出全部由统一底座接管，彻底与旧框架解耦。',
-    bullets: [
-      '同一套底座同时支持 PHP 7.2 ~ 8.5 及 ThinkPHP 5/8、Laravel 10–12、PSR-7',
-      '老项目先原位接入即可拥有现代化后台，无需停机重写',
-      '后续只需改造纯业务代码（AI 编程助手完全可以胜任），即可直升最新框架与 PHP 版本，并持续跟随官方底座升级',
-    ],
+    tag: '老项目升级',
+    title: '多框架多版本通用，配合 AI 轻松直升最新框架',
+    summary: '先原位接入把登录、权限、表格、审计、导出从旧框架里彻底剥离；之后只需把业务代码交给 AI 迁移，即可零推倒直升最新框架并跟随官方持续升级。',
   },
   {
-    tag: '核心亮点 02 · 运营效率翻倍',
-    title: '10 万行类 Excel 超级数据表，框选合计、制图与素材预览一步到位',
-    summary: '运营、投放和财务最痛恨“翻页找数据、每次都要导 Excel、图片视频还要单独打开”。磐台把全套高频数据操作直接做到网页表格里。',
-    bullets: [
-      '100,000 行丝滑虚拟滚动与多列组合排序（支持 1↓ / 2↑ 优先级叠加）',
-      '鼠标拖拽框选数值区域，底部实时显示求和/均值/最值，并支持选区一键制图与复制直贴 Excel',
-      '原生支持图片列（点击灯箱放大）、视频列（缩略图与在线播放）、首列图钉冻结与大表流式导出',
-    ],
+    tag: '10 万行超级数据表',
+    title: '多列排序、框选合计制图、图片视频列一次配齐',
+    summary: '10 万行数据丝滑滚动与多列组合排序；鼠标拖选即可实时求和/均值、一键出图、复制直贴 Excel；原生支持图片灯箱与视频在线预览。',
   },
   {
-    tag: '核心亮点 03 · AI 真正能落地',
-    title: '每个报表页自带 AI 副驾驶，脱敏安全且支持本地业务规则定制',
-    summary: '告别把整个数据库裸奔给 AI 的风险。在任意表格右侧唤醒桌面级 Copilot 侧边栏，帮运营和老板直接读懂当前数据。',
-    bullets: [
-      '一键排查异常波动、拆解环比涨跌原因、给出优先级行动建议',
-      '发送给 AI 前自动隐藏手机号、密码、密钥与 URL 参数，不泄密',
-      '支持接任意 OpenAI 兼容大模型，同时支持按公司自身业务口径定制本地分析规则（断网/免模型也能跑）',
-    ],
+    tag: '受控 AI 副驾驶',
+    title: '自动脱敏 + 支持按公司业务定制本地规则',
+    summary: '任意报表右侧一键唤醒桌面级 AI 侧边栏，自动隐藏手机号/密钥后输出涨跌归因与建议；同时支持按企业自身业务口径定制本地规则，免模型/断网也能跑。',
   },
   {
-    tag: '核心亮点 04 · 业务与知识合一',
-    title: '后台内置类飞书知识文档中心，口径手册不再到处找',
-    summary: '数据口径、操作手册、故障应急 SOP 直接沉淀在后台内部，和业务菜单、人员权限天然打通。',
-    bullets: [
-      '熟悉顺手的类飞书富文档编辑体验，支持目录树、提示块与待办清单',
-      '文档权限直接复用后台角色体系，离职自动回收权限',
-      '报表旁边就能看口径说明，新人上手成本大幅降低',
-    ],
+    tag: '业务与知识合一',
+    title: '后台内置类飞书知识库，口径手册不再失散',
+    summary: '指标口径、操作指南、故障应急方案直接写在后台里，复用同一套角色权限，离职自动回收，新人看报表顺手就能查口径。',
   },
   {
-    tag: '核心亮点 05 · 国内外办公生态通吃',
-    title: '多个业务后台合为一个工作台，一套账号打通海内外办公体系',
-    summary: '公司有多个历史后台、或者有出海/跨国团队？磐台通过标准 OIDC/OAuth2 与联邦换票，把多套系统和海内外企业身份统一起来。',
-    bullets: [
-      '国内原生适配飞书、钉钉、企业微信，以及本地密码与外接身份系统',
-      '海外无缝对接 Google Workspace、Microsoft Entra ID (Azure AD)、Okta / Auth0',
-      '支持 SaaS 多租户强隔离与自定义表前缀（默认 deckcore_），安装绝不强占客户库名',
-    ],
+    tag: '海内外统一身份',
+    title: '一套账号打通飞书/钉钉/企微与海外办公体系',
+    summary: '国内适配飞书、钉钉、企业微信及本地密码；海外通过标准 OIDC 无缝对接 Google Workspace、Microsoft Entra ID (Azure AD) 与 Okta。',
   },
   {
-    tag: '核心亮点 06 · 政企合规与商业交付',
-    title: '开箱过安全验收，支持纯内网离线授权与私有化交付',
-    summary: '所有安全与合规能力默认内置，不用项目交付前临时补洞；支持外包、ISV 与企业内部直接商业化交付。',
-    bullets: [
-      '谁改了权限、谁导出了数据全程防篡改留痕，支持 30 天留存与日志导出',
-      '内置跨站攻击防护、拒绝优先精细权限与只读取数护栏',
-      '内置纯离线商业授权（无需连外网），按版本档位、域名、席位灵活控制',
-    ],
+    tag: '安全合规与商业授权',
+    title: '防篡改审计、多租户隔离与纯内网离线授权',
+    summary: '跨站攻击防护、拒绝优先权限、全链路操作审计默认开启；内置零外网依赖的离线 License Key，方便政企交付与商业化变现。',
   },
 ]
 
 const baselineGroups = [
   {
-    title: '增删改查与高效页面',
+    title: '增删改查与海量组件',
     items: [
-      '配置化列表页与多条件组合筛选',
-      '弹窗 / 抽屉表单、行内快捷编辑与批量操作',
-      '多标签页切换（KeepAlive 状态保持不丢失）',
-      '常用筛选视图保存、列显示偏好记忆',
-      '文件 / 图片上传与大图预览灯箱',
+      '配置化列表、高级组合筛选与常用视图保存',
+      '弹窗 / 抽屉表单、行内编辑、批量操作与导入',
+      '虚拟下拉 / 树选择 / Cron / 筛选器 / 代码查看等海量组件',
+      '多标签页缓存（切换不丢筛选与输入状态）',
+      '亮暗多套主题预设，支持按品牌自定义扩展',
     ],
   },
   {
     title: '账号、组织与精细权限',
     items: [
-      '飞书 / 钉钉 / 企业微信 / Google / Microsoft / Okta 统一登录',
-      '角色管理与拒绝优先（显式禁用永不被覆盖）',
-      '菜单级、按钮级、字段级与行级数据范围控制',
-      '权限诊断工具（一眼查清某人为何有/无权限）',
-      '多租户空间、成员管理与资源配额控制',
+      '飞书 / 钉钉 / 企微 / Google / Microsoft / Okta 统一登录',
+      '多后台单点换票与统一菜单工作台',
+      '菜单级、按钮级、字段级与行级数据范围权限',
+      '拒绝优先策略与权限诊断（一眼查清权限来源）',
+      '多租户独立空间、成员管理与资源配额',
     ],
   },
   {
     title: '报表、导出与日常运维',
     items: [
-      '内置 ECharts 图表联动与嵌入式 BI 看板',
-      '大表流式导出 Excel / CSV 与查询一键取消',
-      '异步任务中心（长耗时任务进度追踪与下载）',
-      '站内消息通知中心与全局错误一键复制上报',
-      '多套商业亮暗主题、三档信息密度与品牌定制',
+      '10 万行虚拟大表、框选合计与选区一键制图',
+      '图片灯箱、视频预览与单元格一键复制',
+      '大表流式导出 Excel / CSV 与慢查询一键取消',
+      '异步任务中心（长任务进度追踪与下载）',
+      '站内消息通知中心与全局报错一键复制',
     ],
   },
   {
-    title: '工程接入与稳定部署',
+    title: '工程接入与灵活部署',
     items: [
-      'MySQL 5.6+ / PostgreSQL 11+ / SQLite 3 全兼容',
+      'PHP 7.2 ~ 8.5 · MySQL 5.6+ / PostgreSQL / SQLite 全兼容',
       'CLI 四步安装器（迁移 / 建超管 / 发资源 / 体检）',
-      '官方提供 Laravel 11 & ThinkPHP 8 可运行示例',
-      '前端独立 UI 组件库（可单独引入任意 Vue 3 项目）',
-      '支持 Docker 一键私有部署与完整源码二次开发',
+      '自定义数据库表前缀（默认 deckcore_，不强占库名）',
+      'Laravel 11 & ThinkPHP 8 官方完整可运行示例',
+      '独立 Vue 3 组件库包，可单独引入任意项目',
     ],
   },
 ]
 
 const comparisons = [
   {
-    dim: '能解决什么核心问题',
-    deckcore: '一站式提供“常规后台全家桶 + 老项目升级 + 万行 Excel 表格 + 飞书文档 + 受控 AI 分析”',
-    filament: '绑定单一新版 Laravel，仅覆盖常规 CRUD 后台',
-    lowcode: '独立拖拽工具，难与自有代码、复杂权限深度融合',
+    dim: '小团队纯后端搭建速度',
+    deckcore: '纯后端写配置即可出完整后台，内置海量组件，无需专职前端',
+    filament: '需深度绑定新版 Laravel + Livewire 生态',
+    lowcode: '拖拽上手快，但一到复杂逻辑和权限就捉襟见肘',
   },
   {
-    dim: '老项目升级与迁移成本',
-    deckcore: '先原位接入解耦底座，再由 AI 辅助改造业务代码即可直升最新框架并持续升级',
-    filament: '老 ThinkPHP / 旧版项目只能推倒重写',
-    lowcode: '需额外维护双套账号、双套权限与接口同步',
+    dim: '老项目升级与多后台治理',
+    deckcore: '多后台统一权限；老项目原位接入后配合 AI 改业务即可直升新框架',
+    filament: '老 ThinkPHP / 旧版本项目只能推倒重写',
+    lowcode: '需维护双套账号权限，难以收敛存量后台',
   },
   {
-    dim: '大数据表格与运营体验',
-    deckcore: '3 万行毫秒排序、首列冻结、点击复制、导出与流式取消，运营不离后台',
-    filament: '传统服务端分页，大表核对仍需频繁导 Excel',
-    lowcode: '大数据集渲染易卡顿，深度交互定制困难',
+    dim: '高频数据核对与媒体列',
+    deckcore: '10 万行多列排序、框选合计与制图、图片/视频列、复制直贴 Excel',
+    filament: '传统服务端分页表，大表分析仍依赖导 Excel',
+    lowcode: '大表渲染易卡顿，缺乏类 Excel 框选与媒体交互',
   },
   {
-    dim: 'AI 能力与数据安全',
-    deckcore: '自动隐藏敏感字段，支持接大模型也支持免模型本地规则分析，全链路审计',
-    filament: '无内置页面级 AI 辅助分析与脱敏护栏',
-    lowcode: '多为开放式问答，缺少行级数据权限强制约束',
+    dim: 'AI 辅助分析与政企合规',
+    deckcore: '敏感字段自动脱敏、支持大模型与本地规则定制、防篡改审计与离线授权',
+    filament: '无内置页面级 AI 副驾驶与离线商业授权底座',
+    lowcode: '缺少行级数据权限硬隔离与纯内网二开掌控力',
   },
 ]
 </script>
@@ -184,12 +188,36 @@ const comparisons = [
     </section>
 
     <section class="dc-section">
+      <div class="dc-section-head">
+        <span class="dc-eyebrow">Built For Every Stage · 不同规模团队怎么用</span>
+        <h2 class="dc-section-title">从小团队极速建后台，到中大企业统一治理与商业交付</h2>
+        <p class="dc-section-desc">
+          不管你是 2 个后端急着搭运营台，还是管着 5 个老系统的技术负责人，磐台都有直接落地的解决路径。
+        </p>
+      </div>
+
+      <div class="dc-team-grid">
+        <article v-for="team in teamScenarios" :key="team.badge" class="dc-card dc-team-card">
+          <span class="dc-badge dc-badge--accent">{{ team.badge }}</span>
+          <h3>{{ team.title }}</h3>
+          <p class="dc-team-pain">{{ team.pain }}</p>
+          <ul>
+            <li v-for="point in team.outcomes" :key="point">
+              <span class="dc-check">✓</span>
+              <span>{{ point }}</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="dc-section">
       <div class="dc-section-head dc-live-head">
         <div>
           <span class="dc-eyebrow">Live Preview · 直接动手试</span>
           <h2 class="dc-section-title">先看实际体验：10 万行超级大表 &amp; AI 副驾驶侧边栏</h2>
           <p class="dc-section-desc">
-            下方均为真实可操作演示：试试拖拽框选营收/订单列看实时合计与一键制图、点击图片/视频列预览、或向右侧 AI 副驾驶提问。
+            试试按住鼠标拖拽框选营收/订单列看实时合计与一键制图、点击图片/视频列预览、或向右侧 AI 副驾驶提问。
           </p>
         </div>
         <div class="dc-live-switch">
@@ -209,7 +237,7 @@ const comparisons = [
           >
             ✨ AI 副驾驶侧边栏
           </button>
-          <a class="dc-btn dc-btn--primary" href="/demo">打开完整 4 模块演示台 →</a>
+          <a class="dc-btn dc-btn--primary" href="/demo">打开完整互动演示台 →</a>
         </div>
       </div>
 
@@ -220,20 +248,14 @@ const comparisons = [
     <section class="dc-section">
       <div class="dc-section-head">
         <span class="dc-eyebrow">Six Highlights · 六大核心亮点</span>
-        <h2 class="dc-section-title">不止能做后台，更帮你解决老系统升级与运营提效难题</h2>
-        <p class="dc-section-desc">
-          用业务视角看磐台能为你带来什么：少走 1 年重复造轮子弯路，老项目也能低成本迈入现代化与 AI 时代。
-        </p>
+        <h2 class="dc-section-title">直击真实痛点，一眼看清磐台能做到什么</h2>
       </div>
 
       <div class="dc-pillars-grid">
         <article v-for="item in highlights" :key="item.title" class="dc-card dc-pillar-card">
-          <span class="dc-badge dc-badge--accent">{{ item.tag }}</span>
+          <span class="dc-badge">{{ item.tag }}</span>
           <h3>{{ item.title }}</h3>
           <p>{{ item.summary }}</p>
-          <ul>
-            <li v-for="point in item.bullets" :key="point">{{ point }}</li>
-          </ul>
         </article>
       </div>
     </section>
@@ -243,7 +265,7 @@ const comparisons = [
         <span class="dc-eyebrow">Full Admin Foundation · 常规底座标配</span>
         <h2 class="dc-section-title">亮点之外，日常中后台需要的基础能力全部开箱即用</h2>
         <p class="dc-section-desc">
-          不是只有几个炫技组件——磐台是一套完整、经过生产验证的企业级中后台底座，常见功能开箱配齐，直接写业务即可。
+          不是只有几个单点组件——磐台是一套完整、经过生产验证的企业级中后台底座，常见功能开箱配齐，直接写业务即可。
         </p>
       </div>
 
@@ -290,7 +312,7 @@ const comparisons = [
         </div>
         <div class="dc-cta-actions">
           <a class="dc-btn dc-btn--primary" href="/guide/quick-start">阅读 15 分钟上手手册</a>
-          <a class="dc-btn" href="/demo">进入 4 模块互动演示台</a>
+          <a class="dc-btn" href="/demo">进入互动演示台</a>
         </div>
       </div>
     </section>
@@ -337,6 +359,57 @@ const comparisons = [
   color: var(--dc-text-muted);
 }
 
+.dc-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dc-team-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-team-card h3 {
+  margin: 0;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--dc-text);
+}
+
+.dc-team-pain {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--dc-surface-muted);
+  border: 1px solid var(--dc-border);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--dc-text-muted);
+}
+
+.dc-team-card ul,
+.dc-baseline-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dc-text);
+}
+
+.dc-team-card li,
+.dc-baseline-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
 .dc-live-head {
   display: flex;
   flex-wrap: wrap;
@@ -379,17 +452,6 @@ const comparisons = [
   color: var(--dc-text-muted);
 }
 
-.dc-pillar-card ul {
-  margin: 0;
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--dc-text);
-}
-
 .dc-baseline-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -400,24 +462,6 @@ const comparisons = [
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.dc-baseline-card ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--dc-text);
-}
-
-.dc-baseline-card li {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
 }
 
 .dc-check {
@@ -512,6 +556,7 @@ const comparisons = [
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .dc-team-grid,
   .dc-pillars-grid {
     grid-template-columns: 1fr;
   }
