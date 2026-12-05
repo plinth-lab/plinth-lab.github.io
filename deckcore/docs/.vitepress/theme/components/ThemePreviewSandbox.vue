@@ -74,6 +74,19 @@ const presets: ThemePreset[] = [
     accent: '#10b981',
     accentSoft: 'rgba(16, 185, 129, 0.18)',
   },
+  {
+    id: 'robin-feather',
+    name: '🕊️ 知更鸟·羽白星紫',
+    tag: '星穹特调',
+    bg: '#faf8ff',
+    panel: '#ffffff',
+    panelAlt: '#f3efff',
+    border: '#dfd5fb',
+    text: '#1e1b4b',
+    muted: '#5b5478',
+    accent: '#7c3aed',
+    accentSoft: 'rgba(124, 58, 237, 0.14)',
+  },
 ]
 
 type DensityMode = 'compact' | 'comfortable' | 'spacious'
