@@ -33,8 +33,8 @@ npm run build:ui   # 构建独立组件库 @plinth-lab/deckcore-ui（含 .d.ts�
 `bin/deckcore` 提供 `migrate`、`publish-assets`、`bootstrap-admin`、`doctor` 与一键 `install` 命令：
 
 ```bash
-# 示例采用 SQLite；生产环境可替换为 MySQL / PostgreSQL DSN，并设置 FLOWDESK_USER / FLOWDESK_PASS
-export FLOWDESK_DSN="sqlite:/absolute/path/to/storage/deckcore.sqlite"
+# 示例采用 SQLite；生产环境可替换为 MySQL / PostgreSQL DSN，并设置 DECKCORE_USER / DECKCORE_PASS
+export DECKCORE_DSN="sqlite:/absolute/path/to/storage/deckcore.sqlite"
 
 # ① 预览迁移 SQL 计划（不写库）
 php packages/php/bin/deckcore migrate --dry-run
@@ -48,10 +48,10 @@ php packages/php/bin/deckcore publish-assets \
   --assets-dest=/absolute/path/to/public/static/deckcore
 
 # ④ 通过环境变量安全传入初始超管密码（避免密码进入 ps 进程参数）
-read -s FLOWDESK_ADMIN_PASS
-export FLOWDESK_ADMIN_PASS
+read -s DECKCORE_ADMIN_PASS
+export DECKCORE_ADMIN_PASS
 php packages/php/bin/deckcore bootstrap-admin --admin-user=admin
-unset FLOWDESK_ADMIN_PASS
+unset DECKCORE_ADMIN_PASS
 
 # ⑤ 运行生产级环境自检（PHP / PDO / 方言 / 8 项迁移 / 静态入口 / 登录策略）
 php packages/php/bin/deckcore doctor --assets-dest=/absolute/path/to/public/static/deckcore
@@ -60,20 +60,21 @@ php packages/php/bin/deckcore doctor --assets-dest=/absolute/path/to/public/stat
 ### 一键安装命令
 
 ```bash
-export FLOWDESK_DSN="mysql:host=127.0.0.1;port=3306;dbname=deckcore;charset=utf8mb4"
-export FLOWDESK_USER="root"
-export FLOWDESK_PASS="your-db-password"
-export FLOWDESK_ADMIN_PASS="StrongAdmin#2026"
+export DECKCORE_DSN="mysql:host=127.0.0.1;port=3306;dbname=deckcore;charset=utf8mb4"
+export DECKCORE_USER="root"
+export DECKCORE_PASS="your-db-password"
+export DECKCORE_ADMIN_PASS="StrongAdmin#2026"
 
 php packages/php/bin/deckcore install \
   --assets-src=/absolute/path/to/frontend-dist \
   --assets-dest=/absolute/path/to/public/static/deckcore
 ```
 
-::: tip 安全与幂等说明
+::: tip 安全、幂等与历史兼容说明
 - 初始密码长度要求 **6–72 字节**，重复执行 `bootstrap-admin` 不会覆盖已有账号密码；
 - 若存在 SSO 登录策略，可通过 `--config=/path/to/trusted-doctor.php` 将运行时 `loginPolicy` 传入 `doctor` 检查；
-- 目标目录已有历史资产时需审核版本后显式传入 `--overwrite`。
+- 目标目录已有历史资产时需审核版本后显式传入 `--overwrite`；
+- 历史内部代号 `FLOWDESK_*` 环境变量与 `/api/flowdesk/*` 路由前缀仅保留向后兼容，新项目请统一使用 `DECKCORE_*` 与 `/api/deckcore/*`。
 :::
 
 ## 3. 内置 8 组多库迁移清单
