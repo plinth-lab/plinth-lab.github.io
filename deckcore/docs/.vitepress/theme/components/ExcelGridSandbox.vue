@@ -10,6 +10,7 @@
  * - Image thumbnail column (lightbox preview) & Video column (preview modal)
  */
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import GridFilterDropdowns from './GridFilterDropdowns.vue'
 
 interface GridRow {
   id: number
@@ -108,6 +109,7 @@ const fullDataset = buildDataset(100000)
 const rowScale = ref<30000 | 100000>(100000)
 const selectedRegion = ref<string>('ALL')
 const selectedChannel = ref<string>('ALL')
+const selectedGroupPairs = ref<string[]>([])
 const keyword = ref<string>('')
 const multiSortMode = ref<boolean>(true)
 
@@ -127,6 +129,8 @@ function onRegionChange() {
     selectedChannel.value = 'ALL'
   }
 }
+
+watch(selectedRegion, onRegionChange)
 
 const filteredHugeOptions = computed(() => {
   const q = vSelectQuery.value.trim().toLowerCase()
@@ -179,6 +183,7 @@ function pickHugeOption(opt: { id: string; label: string; channel: string; regio
   vSelectSelected.value = opt.label
   selectedRegion.value = opt.region
   selectedChannel.value = opt.channel
+  selectedGroupPairs.value = []
   vSelectOpen.value = false
   showToast(`已联动筛选：${opt.region} → ${opt.channel}`)
 }
@@ -311,6 +316,7 @@ const sortResult = computed(() => {
   const limit = rowScale.value
   const reg = selectedRegion.value
   const ch = selectedChannel.value
+  const groupPairSet = selectedGroupPairs.value.length > 0 ? new Set(selectedGroupPairs.value) : null
   const kw = keyword.value.trim().toLowerCase()
 
   const indices: number[] = []
@@ -320,6 +326,9 @@ const sortResult = computed(() => {
       continue
     }
     if (ch !== 'ALL' && row.channel !== ch) {
+      continue
+    }
+    if (groupPairSet !== null && !groupPairSet.has(`${row.region}::${row.channel}`)) {
       continue
     }
     if (kw !== '' && !row.orderNo.toLowerCase().includes(kw)
@@ -638,20 +647,15 @@ function formatMetricVal(val: number, key: NumericColKey): string {
           </div>
         </div>
 
-        <select
-          v-model="selectedRegion"
-          class="dc-select-mini"
-          aria-label="一级大区联动"
-          @change="onRegionChange"
-        >
-          <option value="ALL">① 全部大区</option>
-          <option v-for="reg in regions" :key="reg" :value="reg">① {{ reg }}</option>
-        </select>
-
-        <select v-model="selectedChannel" class="dc-select-mini" aria-label="二级渠道联动">
-          <option value="ALL">② 全部渠道 ({{ availableChannels.length }})</option>
-          <option v-for="ch in availableChannels" :key="ch" :value="ch">② {{ ch }}</option>
-        </select>
+        <GridFilterDropdowns
+          v-model:selected-region="selectedRegion"
+          v-model:selected-channel="selectedChannel"
+          v-model:selected-group-pairs="selectedGroupPairs"
+          :regions="regions"
+          :available-channels="availableChannels"
+          :region-channel-map="regionChannelMap"
+          @notify="showToast"
+        />
 
         <input
           v-model="keyword"
