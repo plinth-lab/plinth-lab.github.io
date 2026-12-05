@@ -94,7 +94,7 @@ export default defineConfig({
       },
     },
     footer: {
-      message: '磐石工坊（Plinth Lab）· 企业级多框架中后台统一底座',
+      message: '磐石工坊（Plinth Lab）· QQ 交流群：1134554599 · 商务与 PoC 邮箱：<a href="mailto:contact@plinth-lab.com">contact@plinth-lab.com</a>',
       copyright: 'Copyright © 2026 Plinth Lab. All rights reserved.',
     },
   },

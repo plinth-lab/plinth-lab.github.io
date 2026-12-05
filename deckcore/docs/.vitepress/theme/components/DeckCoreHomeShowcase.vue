@@ -308,7 +308,11 @@ const comparisons = [
       <div class="dc-cta-bar">
         <div>
           <h3>既可以 3 分钟部署直接用，也可以接入老项目全栈二开</h3>
-          <p>查看 15 分钟上手手册，了解 CLI 一键安装、自定义表前缀、多框架接入与 AI 辅助分析配置。</p>
+          <p>
+            查看 15 分钟上手手册，了解 CLI 一键安装、自定义表前缀、多框架接入与 AI 辅助分析配置；技术交流与试用授权可加 QQ 群
+            <strong>1134554599</strong>，或发邮件至
+            <a href="mailto:contact@plinth-lab.com?subject=DeckCore%20%E5%92%A8%E8%AF%A2">contact@plinth-lab.com</a>。
+          </p>
         </div>
         <div class="dc-cta-actions">
           <a class="dc-btn dc-btn--primary" href="/guide/quick-start">阅读 15 分钟上手手册</a>

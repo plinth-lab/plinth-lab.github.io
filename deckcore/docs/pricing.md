@@ -23,12 +23,15 @@ title: 版本与定价、获取方式及商业授权 FAQ
 
 ## 获取方式与 PoC 申请
 
+- **技术交流与快速咨询（QQ 群）**：`1134554599`（加群直接沟通架构选型、试用包获取与商业授权细节）
+- **正式 PoC / 商务邮箱**：[contact@plinth-lab.com](mailto:contact@plinth-lab.com?subject=DeckCore%20PoC%20%E7%94%B3%E8%AF%B7)
+
 1. **先体验**：[互动演示台](/demo)用于了解界面与交互；[快速上手](/guide/quick-start)提供本地 SQLite / Docker 演示步骤。上游仓库与商业分发源有访问控制，不承诺匿名下载私有包。
-2. **申请 PoC**：发送邮件至 [contact@plinth-lab.com](mailto:contact@plinth-lab.com?subject=DeckCore%20PoC%20申请)，注明公司 / 团队、联系人、部署环境（是否断网）、框架与数据库、预计实例数、所需模块及验收目标。无需提供生产数据或密钥。
+2. **申请 PoC**：加 QQ 群 `1134554599` 或发送邮件至 [contact@plinth-lab.com](mailto:contact@plinth-lab.com?subject=DeckCore%20PoC%20%E7%94%B3%E8%AF%B7)，注明公司 / 团队、联系人、部署环境（是否断网）、框架与数据库、预计实例数、所需模块及验收目标。无需提供生产数据或密钥。
 3. **确认试用范围**：双方确认后提供试用包或仓库访问方式、离线 License、试用期限和部署说明。试用时长、是否免费、可用模块与支持窗口以书面确认为准；邮件申请不代表自动开通。
 4. **完成验收再采购**：用脱敏数据验证登录、权限、导出、内网模型与到期降级，形成交付清单，再确认实例订阅、源码授权或 Enterprise 合同。
 
-技术问题和报价咨询也可通过同一[联系邮箱](mailto:contact@plinth-lab.com?subject=DeckCore%20咨询)提交。已有私有仓库权限的客户可通过约定的仓库协作渠道反馈；不依赖尚未确认开放的 GitHub Discussions 入口。
+技术问题和报价咨询也可通过 QQ 群 `1134554599` 或[联系邮箱](mailto:contact@plinth-lab.com?subject=DeckCore%20%E5%92%A8%E8%AF%A2)提交。已有私有仓库权限的客户可通过约定的仓库协作渠道反馈；不依赖尚未确认开放的 GitHub Discussions 入口。
 
 ## 商业授权 FAQ
 
