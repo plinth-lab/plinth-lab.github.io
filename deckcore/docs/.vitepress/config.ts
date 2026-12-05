@@ -11,12 +11,14 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: false,
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0f172a"/><path d="M8 10h16v4H8zm0 6h12v4H8zm0 6h8v4H8z" fill="#f59e0b"/></svg>') }],
+    ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/logo.png' }],
     ['meta', { name: 'theme-color', content: '#d97706' }],
     ['meta', { property: 'og:site_name', content: '磐石工坊 · 磐台 Plinth DeckCore' }],
     ['meta', { property: 'og:type', content: 'website' }],
   ],
   themeConfig: {
+    logo: '/logo.png',
     siteTitle: '磐台 DeckCore',
     nav: [
       { text: '首页', link: '/' },
