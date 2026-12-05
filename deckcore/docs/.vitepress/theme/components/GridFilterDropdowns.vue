@@ -1,9 +1,10 @@
 <script setup lang="ts">
 /**
  * GridFilterDropdowns
- * Replaces browser-native <select> controls in ExcelGridSandbox with custom
- * DeckCore-styled popovers and adds a 3-level grouped multi-select tree
- * (Region Group -> Region -> Channel) with tri-state checkboxes and search.
+ * Framework-styled custom filter controls matching FlowDeskFormDialog.virtual-tree.css:
+ * - Custom popover Region -> Channel cascade (zero native <select>)
+ * - Horizontal 3-column cascading tree multi-select (树状横栏: 大类 | 大区 | 渠道)
+ *   with tri-state checkboxes, hover column navigation, and keyword search.
  */
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
@@ -35,8 +36,8 @@ const emit = defineEmits<{
 const rootRef = ref<HTMLElement | null>(null)
 const activePanel = ref<'region' | 'channel' | 'tree' | null>(null)
 const treeQuery = ref<string>('')
-const expandedGroups = ref<string[]>(['domestic', 'overseas'])
-const expandedRegions = ref<string[]>(['华东', '北美'])
+const activeGroupId = ref<string>('domestic')
+const activeRegionName = ref<string>('华东')
 
 const groupTree = computed<RegionGroupNode[]>(() => [
   {
@@ -71,38 +72,41 @@ const allLeafKeys = computed<string[]>(() => {
 
 const selectedSet = computed(() => new Set(props.selectedGroupPairs))
 
-const filteredTree = computed<RegionGroupNode[]>(() => {
+const activeGroupNode = computed(() => {
+  return groupTree.value.find((g) => g.id === activeGroupId.value) || groupTree.value[0]
+})
+
+const activeRegionNode = computed(() => {
+  const list = activeGroupNode.value?.regions || []
+  return list.find((r) => r.region === activeRegionName.value) || list[0]
+})
+
+const searchMatches = computed(() => {
   const q = treeQuery.value.trim().toLowerCase()
   if (!q) {
-    return groupTree.value
+    return []
   }
-  const result: RegionGroupNode[] = []
+  const hits: Array<{ key: string; path: string }> = []
   for (const g of groupTree.value) {
-    const groupHit = g.label.toLowerCase().includes(q)
-    const matchedRegions: RegionGroupNode['regions'] = []
     for (const r of g.regions) {
-      const regionHit = r.region.toLowerCase().includes(q)
-      const matchedChannels = groupHit || regionHit
-        ? r.channels
-        : r.channels.filter((ch) => ch.toLowerCase().includes(q))
-      if (matchedChannels.length > 0) {
-        matchedRegions.push({ region: r.region, channels: matchedChannels })
+      for (const ch of r.channels) {
+        const path = `${g.label} / ${r.region} / ${ch}`
+        if (path.toLowerCase().includes(q)) {
+          hits.push({ key: `${r.region}::${ch}`, path })
+        }
       }
     }
-    if (matchedRegions.length > 0) {
-      result.push({ id: g.id, label: g.label, regions: matchedRegions })
-    }
   }
-  return result
+  return hits
 })
 
 const treeButtonSummary = computed(() => {
   const list = props.selectedGroupPairs
   if (list.length === 0) {
-    return '多级分组多选（大类 / 大区 / 渠道）'
+    return '多级分组多选'
   }
   if (list.length === allLeafKeys.value.length) {
-    return `多级分组：全选 (${list.length})`
+    return `多级分组：全部 (${list.length})`
   }
   const first = list[0].replace('::', '·')
   if (list.length === 1) {
@@ -123,6 +127,13 @@ function selectRegion(value: string) {
 function selectChannel(value: string) {
   emit('update:selectedChannel', value)
   activePanel.value = null
+}
+
+function focusGroup(group: RegionGroupNode) {
+  activeGroupId.value = group.id
+  if (group.regions.length > 0 && !group.regions.some((r) => r.region === activeRegionName.value)) {
+    activeRegionName.value = group.regions[0].region
+  }
 }
 
 function groupLeafKeys(group: RegionGroupNode): string[] {
@@ -158,6 +169,16 @@ function checkState(keys: string[]): 'all' | 'partial' | 'none' {
   return 'partial'
 }
 
+function selectedCount(keys: string[]): number {
+  let count = 0
+  for (const k of keys) {
+    if (selectedSet.value.has(k)) {
+      count++
+    }
+  }
+  return count
+}
+
 function toggleKeys(keys: string[]) {
   const next = new Set(props.selectedGroupPairs)
   const allSelected = keys.every((k) => next.has(k))
@@ -171,32 +192,6 @@ function toggleKeys(keys: string[]) {
     }
   }
   emit('update:selectedGroupPairs', Array.from(next))
-}
-
-function toggleGroupExpand(id: string) {
-  const idx = expandedGroups.value.indexOf(id)
-  if (idx === -1) {
-    expandedGroups.value.push(id)
-  } else {
-    expandedGroups.value.splice(idx, 1)
-  }
-}
-
-function toggleRegionExpand(region: string) {
-  const idx = expandedRegions.value.indexOf(region)
-  if (idx === -1) {
-    expandedRegions.value.push(region)
-  } else {
-    expandedRegions.value.splice(idx, 1)
-  }
-}
-
-function isGroupExpanded(id: string): boolean {
-  return treeQuery.value.trim() !== '' || expandedGroups.value.includes(id)
-}
-
-function isRegionExpanded(region: string): boolean {
-  return treeQuery.value.trim() !== '' || expandedRegions.value.includes(region)
 }
 
 function selectAllTree() {
@@ -258,7 +253,7 @@ onUnmounted(() => {
 
       <div v-if="activePanel === 'region'" class="dc-pop-menu dc-pop-menu--compact" @wheel.stop>
         <div class="dc-pop-head">
-          <span>一级大区筛选</span>
+          <span>一级大区</span>
           <button
             v-if="selectedRegion !== 'ALL'"
             type="button"
@@ -277,7 +272,7 @@ onUnmounted(() => {
           >
             <span class="dc-pop-check">{{ selectedRegion === 'ALL' ? '✓' : '' }}</span>
             <span class="dc-pop-label">全部大区</span>
-            <span class="dc-pop-count">{{ regions.length }} 区</span>
+            <span class="dc-pop-count">{{ regions.length }}</span>
           </button>
           <button
             v-for="reg in regions"
@@ -289,7 +284,7 @@ onUnmounted(() => {
           >
             <span class="dc-pop-check">{{ selectedRegion === reg ? '✓' : '' }}</span>
             <span class="dc-pop-label">{{ reg }}</span>
-            <span class="dc-pop-count">{{ (regionChannelMap[reg] || []).length }} 渠道</span>
+            <span class="dc-pop-count">{{ (regionChannelMap[reg] || []).length }}</span>
           </button>
         </div>
       </div>
@@ -348,7 +343,7 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- ③ 多级分组多选（大类 -> 大区 -> 渠道） -->
+    <!-- ③ 树状横栏多级分组多选（大类 | 大区 | 渠道 三栏级联） -->
     <div class="dc-pop-wrap">
       <button
         type="button"
@@ -369,110 +364,155 @@ onUnmounted(() => {
         <span class="dc-caret">▾</span>
       </button>
 
-      <div v-if="activePanel === 'tree'" class="dc-pop-menu dc-pop-menu--tree" @wheel.stop>
-        <div class="dc-tree-search-wrap">
+      <div v-if="activePanel === 'tree'" class="dc-pop-menu dc-pop-menu--cascader" @wheel.stop>
+        <div class="dc-cascader-top">
           <input
             v-model="treeQuery"
             type="text"
-            class="dc-tree-search"
+            class="dc-cascader-search"
             placeholder="搜大类 / 大区 / 渠道（如 海外、北美、Steam）..."
           >
         </div>
 
-        <div class="dc-tree-body">
-          <div v-if="filteredTree.length === 0" class="dc-tree-empty">
-            未匹配到分组或渠道
+        <!-- 搜索命中平铺列表 -->
+        <div v-if="treeQuery.trim() !== ''" class="dc-cascader-hits">
+          <div v-if="searchMatches.length === 0" class="dc-cascader-empty">
+            未找到匹配的分组或渠道
+          </div>
+          <button
+            v-for="hit in searchMatches"
+            :key="hit.key"
+            type="button"
+            class="dc-cas-item"
+            :class="{ 'dc-cas-item--on': selectedSet.has(hit.key) }"
+            @click="toggleKeys([hit.key])"
+          >
+            <span
+              class="dc-chk"
+              :class="selectedSet.has(hit.key) ? 'dc-chk--all' : 'dc-chk--none'"
+            >
+              {{ selectedSet.has(hit.key) ? '✓' : '' }}
+            </span>
+            <span class="dc-cas-label">{{ hit.path }}</span>
+          </button>
+        </div>
+
+        <!-- 三栏横排树状级联（大类 | 大区 | 渠道） -->
+        <div v-else class="dc-cascader-cols">
+          <!-- 第 1 栏：大类 -->
+          <div class="dc-cas-col">
+            <div class="dc-cas-col-head">一级大类</div>
+            <div class="dc-cas-col-body">
+              <div
+                v-for="group in groupTree"
+                :key="group.id"
+                class="dc-cas-row"
+                :class="{ 'dc-cas-row--active': activeGroupId === group.id }"
+                @mouseenter="focusGroup(group)"
+                @click="focusGroup(group)"
+              >
+                <button
+                  type="button"
+                  class="dc-chk-hit"
+                  :aria-label="`勾选 ${group.label}`"
+                  @click.stop="toggleKeys(groupLeafKeys(group))"
+                >
+                  <span
+                    class="dc-chk"
+                    :class="`dc-chk--${checkState(groupLeafKeys(group))}`"
+                  >
+                    {{
+                      checkState(groupLeafKeys(group)) === 'all'
+                        ? '✓'
+                        : checkState(groupLeafKeys(group)) === 'partial'
+                          ? '−'
+                          : ''
+                    }}
+                  </span>
+                </button>
+                <span class="dc-cas-label">{{ group.label }}</span>
+                <span v-if="selectedCount(groupLeafKeys(group)) > 0" class="dc-cas-badge">
+                  {{ selectedCount(groupLeafKeys(group)) }}
+                </span>
+                <span class="dc-cas-arrow">›</span>
+              </div>
+            </div>
           </div>
 
-          <div v-for="group in filteredTree" :key="group.id" class="dc-tree-group">
-            <div class="dc-tree-row dc-tree-row--lvl1">
-              <button
-                type="button"
-                class="dc-tree-expand"
-                :aria-label="isGroupExpanded(group.id) ? '折叠分组' : '展开分组'"
-                @click="toggleGroupExpand(group.id)"
+          <!-- 第 2 栏：大区 -->
+          <div class="dc-cas-col">
+            <div class="dc-cas-col-head">二级大区</div>
+            <div class="dc-cas-col-body">
+              <div
+                v-for="regNode in activeGroupNode.regions"
+                :key="regNode.region"
+                class="dc-cas-row"
+                :class="{ 'dc-cas-row--active': activeRegionNode?.region === regNode.region }"
+                @mouseenter="activeRegionName = regNode.region"
+                @click="activeRegionName = regNode.region"
               >
-                {{ isGroupExpanded(group.id) ? '▾' : '▸' }}
-              </button>
+                <button
+                  type="button"
+                  class="dc-chk-hit"
+                  :aria-label="`勾选 ${regNode.region}`"
+                  @click.stop="toggleKeys(regionLeafKeys(regNode.region, regNode.channels))"
+                >
+                  <span
+                    class="dc-chk"
+                    :class="`dc-chk--${checkState(regionLeafKeys(regNode.region, regNode.channels))}`"
+                  >
+                    {{
+                      checkState(regionLeafKeys(regNode.region, regNode.channels)) === 'all'
+                        ? '✓'
+                        : checkState(regionLeafKeys(regNode.region, regNode.channels)) === 'partial'
+                          ? '−'
+                          : ''
+                    }}
+                  </span>
+                </button>
+                <span class="dc-cas-label">{{ regNode.region }}</span>
+                <span
+                  v-if="selectedCount(regionLeafKeys(regNode.region, regNode.channels)) > 0"
+                  class="dc-cas-badge"
+                >
+                  {{ selectedCount(regionLeafKeys(regNode.region, regNode.channels)) }}
+                </span>
+                <span class="dc-cas-arrow">›</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 第 3 栏：渠道叶子 -->
+          <div class="dc-cas-col">
+            <div class="dc-cas-col-head">三级渠道</div>
+            <div class="dc-cas-col-body">
               <button
+                v-for="ch in activeRegionNode?.channels || []"
+                :key="`${activeRegionNode.region}::${ch}`"
                 type="button"
-                class="dc-tree-check-btn"
-                @click="toggleKeys(groupLeafKeys(group))"
+                class="dc-cas-item"
+                :class="{ 'dc-cas-item--on': selectedSet.has(`${activeRegionNode.region}::${ch}`) }"
+                @click="toggleKeys([`${activeRegionNode.region}::${ch}`])"
               >
                 <span
                   class="dc-chk"
-                  :class="`dc-chk--${checkState(groupLeafKeys(group))}`"
+                  :class="selectedSet.has(`${activeRegionNode.region}::${ch}`) ? 'dc-chk--all' : 'dc-chk--none'"
                 >
-                  {{ checkState(groupLeafKeys(group)) === 'all' ? '✓' : checkState(groupLeafKeys(group)) === 'partial' ? '−' : '' }}
+                  {{ selectedSet.has(`${activeRegionNode.region}::${ch}`) ? '✓' : '' }}
                 </span>
-                <span class="dc-tree-title">{{ group.label }}</span>
-                <span class="dc-pop-count">{{ groupLeafKeys(group).length }} 组合</span>
+                <span class="dc-cas-label">{{ ch }}</span>
               </button>
-            </div>
-
-            <div v-if="isGroupExpanded(group.id)" class="dc-tree-children">
-              <div v-for="regNode in group.regions" :key="regNode.region" class="dc-tree-region">
-                <div class="dc-tree-row dc-tree-row--lvl2">
-                  <button
-                    type="button"
-                    class="dc-tree-expand"
-                    :aria-label="isRegionExpanded(regNode.region) ? '折叠大区' : '展开大区'"
-                    @click="toggleRegionExpand(regNode.region)"
-                  >
-                    {{ isRegionExpanded(regNode.region) ? '▾' : '▸' }}
-                  </button>
-                  <button
-                    type="button"
-                    class="dc-tree-check-btn"
-                    @click="toggleKeys(regionLeafKeys(regNode.region, regNode.channels))"
-                  >
-                    <span
-                      class="dc-chk"
-                      :class="`dc-chk--${checkState(regionLeafKeys(regNode.region, regNode.channels))}`"
-                    >
-                      {{
-                        checkState(regionLeafKeys(regNode.region, regNode.channels)) === 'all'
-                          ? '✓'
-                          : checkState(regionLeafKeys(regNode.region, regNode.channels)) === 'partial'
-                            ? '−'
-                            : ''
-                      }}
-                    </span>
-                    <span class="dc-tree-subtitle">{{ regNode.region }}</span>
-                    <span class="dc-pop-count">{{ regNode.channels.length }}</span>
-                  </button>
-                </div>
-
-                <div v-if="isRegionExpanded(regNode.region)" class="dc-tree-leaves">
-                  <button
-                    v-for="ch in regNode.channels"
-                    :key="`${regNode.region}::${ch}`"
-                    type="button"
-                    class="dc-tree-leaf"
-                    :class="{ 'dc-tree-leaf--on': selectedSet.has(`${regNode.region}::${ch}`) }"
-                    @click="toggleKeys([`${regNode.region}::${ch}`])"
-                  >
-                    <span
-                      class="dc-chk"
-                      :class="selectedSet.has(`${regNode.region}::${ch}`) ? 'dc-chk--all' : 'dc-chk--none'"
-                    >
-                      {{ selectedSet.has(`${regNode.region}::${ch}`) ? '✓' : '' }}
-                    </span>
-                    <span>{{ ch }}</span>
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
         </div>
 
-        <div class="dc-tree-footer">
-          <div class="dc-tree-quick">
+        <div class="dc-cascader-footer">
+          <div class="dc-cascader-quick">
             <button type="button" class="dc-pop-clear" @click="selectAllTree">全选</button>
             <button type="button" class="dc-pop-clear" @click="selectOverseasOnly">仅选海外</button>
             <button type="button" class="dc-pop-clear" @click="clearTreeSelection">清空</button>
           </div>
-          <button type="button" class="dc-tree-done" @click="activePanel = null">
+          <button type="button" class="dc-cascader-done" @click="activePanel = null">
             确定 ({{ selectedGroupPairs.length }})
           </button>
         </div>
@@ -526,10 +566,10 @@ onUnmounted(() => {
 
 .dc-pop-menu {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 5px);
   left: 0;
   z-index: 30;
-  border-radius: 12px;
+  border-radius: 6px;
   border: 1px solid var(--dc-border-strong);
   background: var(--dc-surface);
   box-shadow: var(--dc-shadow-md);
@@ -537,25 +577,25 @@ onUnmounted(() => {
 }
 
 .dc-pop-menu--compact {
-  width: 210px;
-  padding: 8px;
+  width: 196px;
+  padding: 6px;
 }
 
-.dc-pop-menu--tree {
-  width: 320px;
-  padding: 10px;
+.dc-pop-menu--cascader {
+  width: 516px;
+  overflow: hidden;
 }
 
 .dc-pop-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 6px 8px;
+  padding: 3px 8px 6px;
   font-size: 11.5px;
   font-weight: 600;
   color: var(--dc-text-muted);
   border-bottom: 1px solid var(--dc-border);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .dc-pop-clear {
@@ -565,17 +605,18 @@ onUnmounted(() => {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
 }
 
 .dc-pop-clear:hover {
-  text-decoration: underline;
+  background: var(--dc-accent-soft);
 }
 
 .dc-pop-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
   max-height: 240px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -586,9 +627,9 @@ onUnmounted(() => {
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 7px 8px;
+  padding: 6px 8px;
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
   color: var(--dc-text);
   font-size: 13px;
@@ -618,133 +659,152 @@ onUnmounted(() => {
 }
 
 .dc-pop-count {
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--dc-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.dc-tree-search-wrap {
-  margin-bottom: 8px;
+.dc-cascader-top {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--dc-border);
+  background: var(--dc-surface-muted);
 }
 
-.dc-tree-search {
+.dc-cascader-search {
   width: 100%;
-  height: 32px;
+  height: 30px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: 5px;
   border: 1px solid var(--dc-border-strong);
-  background: var(--dc-surface-muted);
+  background: var(--dc-surface);
   color: var(--dc-text);
   font-size: 12.5px;
+  outline: none;
 }
 
-.dc-tree-body {
-  max-height: 270px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+.dc-cascader-search:focus {
+  border-color: var(--dc-accent);
+}
+
+.dc-cascader-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: 210px;
+}
+
+.dc-cas-col {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-right: 2px;
+  min-width: 0;
+  border-right: 1px solid var(--dc-border);
 }
 
-.dc-tree-empty {
-  padding: 20px 0;
-  text-align: center;
-  font-size: 12.5px;
-  color: var(--dc-text-muted);
+.dc-cas-col:last-child {
+  border-right: none;
 }
 
-.dc-tree-group {
-  border: 1px solid var(--dc-border);
-  border-radius: 8px;
-  padding: 4px 6px;
-  background: var(--dc-surface-muted);
-}
-
-.dc-tree-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.dc-tree-expand {
-  width: 20px;
-  height: 24px;
-  border: none;
-  background: transparent;
-  color: var(--dc-text-muted);
+.dc-cas-col-head {
+  padding: 6px 10px;
   font-size: 11px;
-  cursor: pointer;
-  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--dc-text-muted);
+  background: var(--dc-surface-muted);
+  border-bottom: 1px solid var(--dc-border);
 }
 
-.dc-tree-check-btn {
+.dc-cas-col-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dc-cas-row,
+.dc-cas-item {
   display: flex;
   align-items: center;
   gap: 7px;
-  flex: 1;
-  padding: 4px 4px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
   border: none;
-  border-radius: 6px;
+  border-radius: 4px;
   background: transparent;
   color: var(--dc-text);
-  font-size: 12.5px;
+  font-size: 13px;
   text-align: left;
   cursor: pointer;
+  user-select: none;
 }
 
-.dc-tree-check-btn:hover {
-  background: var(--dc-surface);
+.dc-cas-row:hover,
+.dc-cas-item:hover {
+  background: var(--dc-surface-muted);
 }
 
-.dc-tree-title {
-  flex: 1;
-  font-weight: 700;
-}
-
-.dc-tree-subtitle {
-  flex: 1;
-  font-weight: 600;
-}
-
-.dc-tree-children {
-  margin-top: 2px;
-  padding-left: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.dc-tree-leaves {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 4px 4px 6px 24px;
-}
-
-.dc-tree-leaf {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--dc-border-strong);
-  background: var(--dc-surface);
-  color: var(--dc-text);
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.dc-tree-leaf:hover {
-  border-color: var(--dc-accent);
-}
-
-.dc-tree-leaf--on {
-  border-color: var(--dc-accent);
+.dc-cas-row--active {
   background: var(--dc-accent-soft);
   color: var(--dc-accent);
   font-weight: 600;
+}
+
+.dc-cas-item--on {
+  background: var(--dc-accent-soft);
+  color: var(--dc-accent);
+  font-weight: 600;
+}
+
+.dc-chk-hit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dc-cas-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dc-cas-badge {
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--dc-accent-soft);
+  color: var(--dc-accent);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-cas-arrow {
+  font-size: 15px;
+  line-height: 1;
+  color: var(--dc-text-muted);
+}
+
+.dc-cascader-hits {
+  height: 210px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dc-cascader-empty {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--dc-text-muted);
 }
 
 .dc-chk {
@@ -753,7 +813,7 @@ onUnmounted(() => {
   justify-content: center;
   width: 15px;
   height: 15px;
-  border-radius: 4px;
+  border-radius: 3px;
   border: 1.5px solid var(--dc-border-strong);
   background: var(--dc-surface);
   font-size: 11px;
@@ -769,29 +829,33 @@ onUnmounted(() => {
   color: #ffffff;
 }
 
-.dc-tree-footer {
+.dc-cascader-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 8px;
-  padding-top: 8px;
+  padding: 7px 10px;
   border-top: 1px solid var(--dc-border);
+  background: var(--dc-surface-muted);
 }
 
-.dc-tree-quick {
+.dc-cascader-quick {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
-.dc-tree-done {
-  padding: 4px 12px;
-  border-radius: 7px;
+.dc-cascader-done {
+  padding: 4px 14px;
+  border-radius: 5px;
   border: none;
   background: var(--dc-accent);
   color: #ffffff;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.dc-cascader-done:hover {
+  opacity: 0.9;
 }
 </style>

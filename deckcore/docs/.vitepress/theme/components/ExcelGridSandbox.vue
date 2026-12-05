@@ -192,6 +192,69 @@ const sortRules = ref<SortRule[]>([
   { key: 'orders', dir: 'desc' },
 ])
 const pinOrderCol = ref<boolean>(true)
+const frozenColCount = ref<number>(1)
+const colWidths = [130, 190, 115, 145, 145, 105, 105] as const
+const headerMenu = ref<{
+  x: number
+  y: number
+  colIdx: number
+  label: string
+  sortKey: SortKey | null
+} | null>(null)
+
+function colPinStyle(colIdx: number): Record<string, string> | undefined {
+  if (colIdx >= frozenColCount.value) {
+    return undefined
+  }
+  let left = 0
+  for (let i = 0; i < colIdx; i++) {
+    left += colWidths[i]
+  }
+  return { left: `${left}px` }
+}
+
+function colPinClass(colIdx: number) {
+  return {
+    'dc-cell--pin': colIdx < frozenColCount.value,
+    'dc-cell--pin-edge': colIdx === frozenColCount.value - 1 && frozenColCount.value > 0,
+  }
+}
+
+function openHeaderMenu(colIdx: number, label: string, sortKey: SortKey | null, event: MouseEvent) {
+  headerMenu.value = {
+    x: Math.min(event.clientX, window.innerWidth - 230),
+    y: Math.min(event.clientY, window.innerHeight - 200),
+    colIdx,
+    label,
+    sortKey,
+  }
+}
+
+function setFrozenCount(count: number) {
+  const clamped = Math.max(0, Math.min(4, count))
+  frozenColCount.value = clamped
+  pinOrderCol.value = clamped > 0
+  headerMenu.value = null
+  showToast(clamped === 0 ? '已取消全部冻结列' : `已冻结左侧前 ${clamped} 列`)
+}
+
+function applyHeaderSort(key: SortKey, dir: 'asc' | 'desc') {
+  sortRules.value = [{ key, dir }]
+  headerMenu.value = null
+  showToast(`已按 ${key === 'revenue' ? '营收' : key === 'orders' ? '订单数' : '转化率'} ${dir === 'asc' ? '升序' : '降序'}`)
+}
+
+function togglePinToolbar() {
+  if (frozenColCount.value > 0) {
+    setFrozenCount(0)
+  } else {
+    setFrozenCount(1)
+  }
+}
+
+function closeHeaderMenu() {
+  headerMenu.value = null
+}
 const scrollTop = ref<number>(0)
 const isMounted = ref<boolean>(false)
 const copyToast = ref<string>('')
@@ -305,10 +368,12 @@ function handleMouseUp() {
 onMounted(() => {
   isMounted.value = true
   window.addEventListener('mouseup', handleMouseUp)
+  window.addEventListener('click', closeHeaderMenu)
 })
 
 onUnmounted(() => {
   window.removeEventListener('mouseup', handleMouseUp)
+  window.removeEventListener('click', closeHeaderMenu)
 })
 
 const sortResult = computed(() => {
@@ -676,10 +741,11 @@ function formatMetricVal(val: number, key: NumericColKey): string {
         <button
           type="button"
           class="dc-btn"
-          :class="{ 'dc-btn--active': pinOrderCol }"
-          @click="pinOrderCol = !pinOrderCol"
+          :class="{ 'dc-btn--active': frozenColCount > 0 }"
+          title="右键点击任意表头可自定义冻结前 1~4 列或取消冻结"
+          @click="togglePinToolbar"
         >
-          {{ pinOrderCol ? '📌 已冻结首列' : '📌 冻结首列' }}
+          {{ frozenColCount > 0 ? `📌 已冻结前 ${frozenColCount} 列（右键表头可改）` : '📌 冻结列（右键表头）' }}
         </button>
       </div>
     </div>
@@ -687,28 +753,66 @@ function formatMetricVal(val: number, key: NumericColKey): string {
     <div class="dc-excel-viewport" :style="{ height: viewportHeight + 'px' }" @scroll="onScroll">
       <div class="dc-excel-canvas">
         <div class="dc-excel-header">
-          <div class="dc-cell dc-cell--head" :class="{ 'dc-cell--pin': pinOrderCol }">单号 (点击复制)</div>
-          <div class="dc-cell dc-cell--head">图片列 (点击放大)</div>
-          <div class="dc-cell dc-cell--head">视频列 (点击播放)</div>
-          <div class="dc-cell dc-cell--head">渠道 / 区域</div>
+          <div
+            class="dc-cell dc-cell--head"
+            :class="colPinClass(0)"
+            :style="colPinStyle(0)"
+            title="右键自定义冻结"
+            @contextmenu.prevent="openHeaderMenu(0, '单号', null, $event)"
+          >
+            单号 (点击复制)
+          </div>
+          <div
+            class="dc-cell dc-cell--head"
+            :class="colPinClass(1)"
+            :style="colPinStyle(1)"
+            title="右键自定义冻结"
+            @contextmenu.prevent="openHeaderMenu(1, '图片列', null, $event)"
+          >
+            图片列 (点击放大)
+          </div>
+          <div
+            class="dc-cell dc-cell--head"
+            :class="colPinClass(2)"
+            :style="colPinStyle(2)"
+            title="右键自定义冻结"
+            @contextmenu.prevent="openHeaderMenu(2, '视频列', null, $event)"
+          >
+            视频列 (点击播放)
+          </div>
+          <div
+            class="dc-cell dc-cell--head"
+            :class="colPinClass(3)"
+            :style="colPinStyle(3)"
+            title="右键自定义冻结"
+            @contextmenu.prevent="openHeaderMenu(3, '渠道 / 区域', null, $event)"
+          >
+            渠道 / 区域
+          </div>
           <button
             type="button"
             class="dc-cell dc-cell--head dc-cell--sort dc-cell--num"
+            title="左键排序，右键打开列菜单"
             @click="toggleSort('revenue', $event)"
+            @contextmenu.prevent="openHeaderMenu(4, '营收 (USD)', 'revenue', $event)"
           >
             营收 (USD) <span class="dc-sort-tag">{{ sortBadge('revenue') }}</span>
           </button>
           <button
             type="button"
             class="dc-cell dc-cell--head dc-cell--sort dc-cell--num"
+            title="左键排序，右键打开列菜单"
             @click="toggleSort('orders', $event)"
+            @contextmenu.prevent="openHeaderMenu(5, '订单数', 'orders', $event)"
           >
             订单数 <span class="dc-sort-tag">{{ sortBadge('orders') }}</span>
           </button>
           <button
             type="button"
             class="dc-cell dc-cell--head dc-cell--sort dc-cell--num"
+            title="左键排序，右键打开列菜单"
             @click="toggleSort('conversion', $event)"
+            @contextmenu.prevent="openHeaderMenu(6, '转化率', 'conversion', $event)"
           >
             转化率 <span class="dc-sort-tag">{{ sortBadge('conversion') }}</span>
           </button>
@@ -719,14 +823,15 @@ function formatMetricVal(val: number, key: NumericColKey): string {
             <div v-for="entry in visibleSlice.items" :key="entry.row.id" class="dc-excel-row">
               <div
                 class="dc-cell dc-cell--mono dc-cell--copy"
-                :class="{ 'dc-cell--pin': pinOrderCol }"
+                :class="colPinClass(0)"
+                :style="colPinStyle(0)"
                 title="点击一键复制单号"
                 @click="copyValue(entry.row.orderNo)"
               >
                 {{ entry.row.orderNo }}
               </div>
 
-              <div class="dc-cell">
+              <div class="dc-cell" :class="colPinClass(1)" :style="colPinStyle(1)">
                 <button
                   type="button"
                   class="dc-media-thumb"
@@ -739,7 +844,7 @@ function formatMetricVal(val: number, key: NumericColKey): string {
                 <span class="dc-media-label">{{ entry.row.creativeTitle }}</span>
               </div>
 
-              <div class="dc-cell">
+              <div class="dc-cell" :class="colPinClass(2)" :style="colPinStyle(2)">
                 <button
                   type="button"
                   class="dc-video-chip"
@@ -750,7 +855,9 @@ function formatMetricVal(val: number, key: NumericColKey): string {
                 </button>
               </div>
 
-              <div class="dc-cell">{{ entry.row.channel }} · {{ entry.row.region }}</div>
+              <div class="dc-cell" :class="colPinClass(3)" :style="colPinStyle(3)">
+                {{ entry.row.channel }} · {{ entry.row.region }}
+              </div>
 
               <div
                 class="dc-cell dc-cell--num dc-cell--strong dc-cell--selectable"
@@ -802,6 +909,49 @@ function formatMetricVal(val: number, key: NumericColKey): string {
           {{ showChart ? '收起选区图表' : '📊 选区一键制图' }}
         </button>
       </div>
+    </div>
+
+    <!-- 表头右键自定义冻结菜单 -->
+    <div
+      v-if="headerMenu"
+      class="dc-ctx-menu"
+      :style="{ left: `${headerMenu.x}px`, top: `${headerMenu.y}px` }"
+      @click.stop
+    >
+      <div class="dc-ctx-title">列操作：{{ headerMenu.label }}</div>
+      <button
+        v-if="headerMenu.colIdx <= 3"
+        type="button"
+        class="dc-ctx-item"
+        @click="setFrozenCount(headerMenu.colIdx + 1)"
+      >
+        📌 冻结至当前列（前 {{ headerMenu.colIdx + 1 }} 列）
+      </button>
+      <button
+        v-if="frozenColCount > 0"
+        type="button"
+        class="dc-ctx-item"
+        @click="setFrozenCount(0)"
+      >
+        🔓 取消全部冻结
+      </button>
+      <button
+        v-if="frozenColCount !== 1"
+        type="button"
+        class="dc-ctx-item"
+        @click="setFrozenCount(1)"
+      >
+        ↩️ 恢复默认冻结（仅首列）
+      </button>
+      <template v-if="headerMenu.sortKey">
+        <div class="dc-ctx-divider" />
+        <button type="button" class="dc-ctx-item" @click="applyHeaderSort(headerMenu.sortKey, 'asc')">
+          ⬆️ 按此列升序排序
+        </button>
+        <button type="button" class="dc-ctx-item" @click="applyHeaderSort(headerMenu.sortKey, 'desc')">
+          ⬇️ 按此列降序排序
+        </button>
+      </template>
     </div>
 
     <div v-if="showChart && rangeSummary" class="dc-modal-mask" @click.self="showChart = false">
@@ -1132,7 +1282,7 @@ function formatMetricVal(val: number, key: NumericColKey): string {
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--dc-border-strong);
-  border-radius: 10px;
+  border-radius: 6px;
   background: var(--dc-surface);
   position: relative;
   user-select: none;
@@ -1190,6 +1340,61 @@ function formatMetricVal(val: number, key: NumericColKey): string {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  border-right: 1px solid var(--dc-border);
+}
+
+.dc-cell:last-child {
+  border-right: none;
+}
+
+.dc-cell--pin-edge {
+  box-shadow: 4px 0 10px -2px rgba(15, 23, 42, 0.12);
+}
+
+.dc-ctx-menu {
+  position: fixed;
+  z-index: 90;
+  min-width: 215px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid var(--dc-border-strong);
+  background: var(--dc-surface);
+  box-shadow: var(--dc-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dc-ctx-title {
+  padding: 4px 8px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dc-text-muted);
+  border-bottom: 1px solid var(--dc-border);
+  margin-bottom: 2px;
+}
+
+.dc-ctx-item {
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--dc-text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dc-ctx-item:hover {
+  background: var(--dc-accent-soft);
+  color: var(--dc-accent);
+}
+
+.dc-ctx-divider {
+  height: 1px;
+  background: var(--dc-border);
+  margin: 3px 0;
 }
 
 .dc-cell--head {

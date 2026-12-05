@@ -16,13 +16,14 @@ import PageCopilotSandbox from './PageCopilotSandbox.vue'
 import DocCenterSandbox from './DocCenterSandbox.vue'
 
 type TabId = 'excel' | 'crud' | 'export' | 'copilot' | 'docs'
-type WorkbenchSkin = 'default' | 'robin-light' | 'robin-night'
+type WorkbenchSkin = 'default' | 'celadon' | 'robin-light' | 'robin-night'
 
 const activeTab = ref<TabId>('excel')
 const activeSkin = ref<WorkbenchSkin>('default')
 
 const skins: Array<{ id: WorkbenchSkin; label: string }> = [
   { id: 'default', label: '🪨 磐石琥珀' },
+  { id: 'celadon', label: '🌿 清雅青瓷（框架默认）' },
   { id: 'robin-light', label: '🕊️ 知更鸟 · 羽白星紫' },
   { id: 'robin-night', label: '🌌 知更鸟 · 夜幕星穹' },
 ]
@@ -33,7 +34,7 @@ onMounted(() => {
   }
   const params = new URLSearchParams(window.location.search)
   const skinParam = params.get('skin')
-  if (skinParam === 'robin-light' || skinParam === 'robin-night' || skinParam === 'default') {
+  if (skinParam === 'robin-light' || skinParam === 'robin-night' || skinParam === 'celadon' || skinParam === 'default') {
     activeSkin.value = skinParam
   }
   const tabParam = params.get('tab')
@@ -149,6 +150,22 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
   transition: background 0.25s ease, color 0.25s ease;
 }
 
+/* 框架内置默认主题：清雅青瓷（同步 packages/vue-runtime/src/theme/themePresets.ts light） */
+.dc-skin--celadon {
+  --dc-surface: #ffffff;
+  --dc-surface-muted: #f2f5f5;
+  --dc-border: #dce4e4;
+  --dc-border-strong: #c2d0d0;
+  --dc-text: #1f2937;
+  --dc-text-muted: #52606d;
+  --dc-accent: #0f766e;
+  --dc-accent-soft: rgba(15, 118, 110, 0.12);
+  --dc-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+  background: #f2f5f5;
+  color: var(--dc-text);
+  border: 1px solid #dce4e4;
+}
+
 /* 知更鸟 · 羽白星紫金（灵感：羽白珍珠 + 柔雾丁香紫 + 星穹天蓝 + 香槟鎏金） */
 .dc-skin--robin-light {
   --dc-surface: #ffffff;
@@ -215,6 +232,13 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
   border-color: var(--dc-accent);
   background: var(--dc-accent);
   color: #ffffff;
+}
+
+.dc-skin-pill--on:hover {
+  border-color: var(--dc-accent);
+  background: var(--dc-accent);
+  color: #ffffff;
+  opacity: 0.9;
 }
 
 .dc-wb-notice {
