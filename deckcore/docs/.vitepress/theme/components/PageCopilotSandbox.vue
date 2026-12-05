@@ -1,344 +1,437 @@
 <script setup lang="ts">
 /**
  * PageCopilotSandbox
- * Zero-backend interactive preview of DeckCore's Page Copilot contract:
- * demonstrates activePageContext PII redaction, deterministic statistical signals,
- * and structured anomaly / driver / recommendation outputs across business scenarios.
+ * Split-pane interactive preview of DeckCore Page Copilot:
+ * left pane displays the active operational table (with sensitive columns clearly
+ * marked for pre-LLM redaction); right pane acts as the Copilot drawer supporting
+ * one-click intents, custom questions, and LLM vs offline heuristic mode switching.
  */
 import { computed, ref } from 'vue'
 
-interface CopilotScenario {
-  id: string
-  label: string
-  pageTitle: string
-  routeRaw: string
-  routeSanitized: string
-  redactedFields: string[]
-  mode: 'llm' | 'heuristic'
-  headline: string
-  summary: string
-  anomalies: Array<{ metric: string; severity: 'high' | 'medium' | 'low'; finding: string; evidence: string }>
-  drivers: Array<{ factor: string; impact: string; evidence: string }>
-  recommendations: Array<{ title: string; priority: 'high' | 'medium' | 'low'; action: string }>
+interface PageRow {
+  channel: string
+  revenue: number
+  prevRevenue: number
+  orders: number
+  phone: string
 }
 
-const scenarios: CopilotScenario[] = [
-  {
-    id: 'revenue',
-    label: '每日营收渠道波动',
-    pageTitle: '每日营收汇总',
-    routeRaw: '/reports/revenue-daily?access_token=sk-live-***&email=ops@acme.com',
-    routeSanitized: '/reports/revenue-daily',
-    redactedFields: ['route_query', 'user_phone', 'password_hash', 'api_key'],
-    mode: 'llm',
-    headline: 'AppStore 驱动整体营收环比上涨 +50%，但头部渠道集中度达 80%',
-    summary: '当前筛选区间总营收 150,000（上期 100,000），统计信号检测到显著正向环比波动与单项集中风险，敏感字段已在入模前完成脱敏。',
-    anomalies: [
-      {
-        metric: 'revenue',
-        severity: 'high',
-        finding: '总营收较对比周期上升 50.0%',
-        evidence: '当前 150,000 vs 上期 100,000',
-      },
-      {
-        metric: 'revenue',
-        severity: 'high',
-        finding: 'AppStore 数值显著偏离均值（z = +2.41）',
-        evidence: '单渠道 120,000（均值 25,000）',
-      },
-    ],
-    drivers: [
-      {
-        factor: 'AppStore（revenue）',
-        impact: '单项贡献占比达 80.0%',
-        evidence: '120,000 / 150,000',
-      },
-      {
-        factor: 'WebPay 稳定承接',
-        impact: '订单转化保持平稳，未出现异常跌落',
-        evidence: '260 笔订单 / 7,500 营收',
-      },
-    ],
-    recommendations: [
-      {
-        title: '拆解 AppStore 增量礼包与复购留存',
-        priority: 'high',
-        action: '按商品档位下钻 AppStore 明细，确认增量是否来自单一限时活动。',
-      },
-      {
-        title: '持续监控单渠道集中度风险',
-        priority: 'medium',
-        action: '为 WebPay 与 GooglePlay 设定环比预警阈值，分散单一渠道结算风险。',
-      },
-    ],
-  },
-  {
-    id: 'payment',
-    label: '支付失败率突增（离线启发式）',
-    pageTitle: '支付通道健康监控',
-    routeRaw: '/ops/payment-gateway?session_id=sess_9912',
-    routeSanitized: '/ops/payment-gateway',
-    redactedFields: ['route_query', 'bank_card', 'credential'],
-    mode: 'heuristic',
-    headline: '「支付通道健康监控」检测到 2 项显著波动信号（规则引擎离线模式）',
-    summary: '未配置外部 LLM 时自动降级为确定性规则引擎：基于 z-score 离群算法与对比周期汇总，直接给出可复核的异常定位。',
-    anomalies: [
-      {
-        metric: 'fail_rate',
-        severity: 'high',
-        finding: '通道 GW-EU-02 失败率显著偏高（z = +3.18）',
-        evidence: '当前 14.6%（全通道均值 1.9%）',
-      },
-      {
-        metric: 'avg_latency_ms',
-        severity: 'medium',
-        finding: '平均响应耗时较对比周期上升 38.5%',
-        evidence: '当前 612 ms vs 上期 442 ms',
-      },
-    ],
-    drivers: [
-      {
-        factor: 'GW-EU-02（failed_orders）',
-        impact: '单通道贡献 71.4% 失败订单',
-        evidence: '450 / 630 笔',
-      },
-    ],
-    recommendations: [
-      {
-        title: '立即切流 GW-EU-02 至备用通道',
-        priority: 'high',
-        action: '结合审计日志核查最近 15 分钟上游网关超时错误码并执行权重降级。',
-      },
-      {
-        title: '可选接入内部兼容模型增强归因',
-        priority: 'low',
-        action: '配置私有 OpenAI 兼容模型后可结合故障知识库自动匹配历史处置手册。',
-      },
-    ],
-  },
+const rows: PageRow[] = [
+  { channel: 'AppStore', revenue: 120000, prevRevenue: 68000, orders: 2100, phone: '138****8000' },
+  { channel: 'GooglePlay', revenue: 8000, prevRevenue: 8400, orders: 280, phone: '139****8001' },
+  { channel: 'WebPay', revenue: 7500, prevRevenue: 7100, orders: 260, phone: '136****8002' },
+  { channel: 'Steam', revenue: 5200, prevRevenue: 5400, orders: 210, phone: '137****8003' },
+  { channel: 'TapTap', revenue: 4800, prevRevenue: 6200, orders: 190, phone: '135****8004' },
+  { channel: 'Direct', revenue: 4500, prevRevenue: 4900, orders: 160, phone: '131****8005' },
 ]
 
-const activeId = ref<string>('revenue')
-const activeScenario = computed(() => {
-  return scenarios.find((item) => item.id === activeId.value) || scenarios[0]
+type IntentKey = 'anomaly' | 'trend' | 'concentration' | 'actions'
+
+const mode = ref<'llm' | 'heuristic'>('llm')
+const activeIntent = ref<IntentKey>('anomaly')
+const customQuery = ref<string>('')
+const lastAsked = ref<string>('请排查当前页面数据中的异常波动并说明证据。')
+
+const presets: Array<{ key: IntentKey; label: string; question: string }> = [
+  { key: 'anomaly', label: '排查异常波动', question: '请排查当前页面数据中的异常波动并说明证据。' },
+  { key: 'trend', label: '解读环比驱动', question: '对比上期营收，拆解本期增长与下跌最明显的渠道。' },
+  { key: 'concentration', label: '头部集中度评估', question: '评估当前渠道营收集中度风险并列出前三大贡献项。' },
+  { key: 'actions', label: '生成行动建议', question: '基于当前数据表现，给出按优先级排序的运营与风控动作。' },
+]
+
+const analysis = computed(() => {
+  const isLlm = mode.value === 'llm'
+  if (activeIntent.value === 'trend') {
+    return {
+      headline: isLlm
+        ? '本期总营收 $150,000（环比 +50.0%），增量几乎全部由 AppStore 贡献'
+        : '环比波动显著：revenue 较对比周期上升 50.0%（规则引擎分析）',
+      summary: 'AppStore 较上期暴涨 +76.5%（+$52,000），而 TapTap 环比下滑 -22.6%，其余渠道维持平稳。',
+      cards: [
+        { tag: 'HIGH · 环比上升', title: 'AppStore 环比 +76.5%', detail: '$120,000 vs 上期 $68,000（净增 $52,000）' },
+        { tag: 'MEDIUM · 环比下跌', title: 'TapTap 环比 -22.6%', detail: '$4,800 vs 上期 $6,200，建议核查投放或版本审核状态' },
+        { tag: 'ACTION · 优先动作', title: '拆解 AppStore 商品档位与复购', detail: '下钻确认增量来自限时活动包还是自然留存提升' },
+      ],
+    }
+  }
+  if (activeIntent.value === 'concentration') {
+    return {
+      headline: isLlm
+        ? '高集中度预警：AppStore 单渠道占总营收 80.0%，存在单点结算依赖'
+        : '检测到头部集中度风险：AppStore 单项占比 80.0%（阈值 50%）',
+      summary: 'Top 1 渠道占比高达 80%，Top 3（AppStore + GooglePlay + WebPay）合计占比 90.3%。',
+      cards: [
+        { tag: 'HIGH · 集中度风险', title: 'Top 1 渠道占比 80.0%', detail: 'AppStore $120,000 / 总营收 $150,000' },
+        { tag: 'MEDIUM · 渠道结构', title: 'WebPay 直充占比仅 5.0%', detail: '高毛利官网直充仍有较大引导转化空间' },
+        { tag: 'ACTION · 优先动作', title: '提升 WebPay 官网活动导流', detail: '通过 WebPay 专属返利降低单一应用商店抽成与结算风险' },
+      ],
+    }
+  }
+  if (activeIntent.value === 'actions') {
+    return {
+      headline: isLlm
+        ? '建议按 P0–P2 分层推进：稳住 AppStore 复购、排查 TapTap 下滑、拉升 WebPay'
+        : '已基于 2 项异常与 1 项集中度信号生成 3 条行动建议',
+      summary: '所有结论均已绑定当前表格可复核数值，并记录脱敏后的 copilot.analyze 审计事件。',
+      cards: [
+        { tag: 'P0 · 立即核查', title: '定位 TapTap -22.6% 下跌原因', detail: '核查近 7 日广告素材、支付回调失败率与评论区反馈' },
+        { tag: 'P1 · 增长放大', title: '复盘 AppStore 爆量活动礼包', detail: '评估高 ARPU 用户 7 日留存并制定次月续费触达策略' },
+        { tag: 'P2 · 结构优化', title: '配置集中度与环比自动告警', detail: '在 BI 看板固化周度追踪卡片并授权业务负责人只读分享' },
+      ],
+    }
+  }
+  return {
+    headline: isLlm
+      ? '检测到 2 项高显著异常：总营收环比 +50% 且 AppStore 离群（z = +2.41）'
+      : '「每日营收汇总」检测到 2 项显著波动信号（零 LLM 规则引擎模式）',
+    summary: '入模前已自动剥离 user_phone、api_key 与 route_query，统计信号验证 AppStore 为核心异常驱动。',
+    cards: [
+      { tag: 'HIGH · 离群信号', title: 'AppStore 数值显著偏高（z = +2.41）', detail: '单渠道 $120,000，全渠道均值 $25,000' },
+      { tag: 'HIGH · 环比异常', title: '总营收较对比周期上升 50.0%', detail: '当前 $150,000 vs 对比周期 $100,000' },
+      { tag: 'ACTION · 下一步', title: '按商品档位与地区下钻核对明细', detail: '点击左侧表格即可进一步筛选或一键导出复核' },
+    ],
+  }
 })
+
+function askPreset(preset: { key: IntentKey; question: string }) {
+  activeIntent.value = preset.key
+  lastAsked.value = preset.question
+}
+
+function submitCustom() {
+  const q = customQuery.value.trim()
+  if (!q) {
+    return
+  }
+  lastAsked.value = q
+  if (q.includes('环比') || q.includes('增长') || q.includes('下跌')) {
+    activeIntent.value = 'trend'
+  } else if (q.includes('集中') || q.includes('占比')) {
+    activeIntent.value = 'concentration'
+  } else if (q.includes('建议') || q.includes('怎么') || q.includes('优化')) {
+    activeIntent.value = 'actions'
+  } else {
+    activeIntent.value = 'anomaly'
+  }
+  customQuery.value = ''
+}
 </script>
 
 <template>
-  <div class="dc-card dc-copilot-sandbox">
-    <div class="dc-copilot-top">
-      <div class="dc-copilot-tabs">
+  <div class="vp-raw dc-copilot-layout">
+    <div class="dc-copilot-left">
+      <div class="dc-pane-head">
+        <div>
+          <strong>当前激活页面：每日营收汇总</strong>
+          <span class="dc-pane-sub">route: <code>/reports/revenue-daily</code>（已剥离 ?access_token=...）</span>
+        </div>
+        <span class="dc-badge dc-badge--warn">已自动脱敏 4 项敏感字段</span>
+      </div>
+
+      <div class="dc-kpi-strip">
+        <div class="dc-kpi-box">
+          <span>本期总营收</span>
+          <strong>$150,000</strong>
+          <em>环比 +50.0%</em>
+        </div>
+        <div class="dc-kpi-box">
+          <span>对比期营收</span>
+          <strong>$100,000</strong>
+          <em>上一周期</em>
+        </div>
+        <div class="dc-kpi-box">
+          <span>总订单量</span>
+          <strong>3,200 笔</strong>
+          <em>6 个渠道</em>
+        </div>
+      </div>
+
+      <div class="dc-mini-grid">
+        <div class="dc-mini-row dc-mini-row--head">
+          <div>渠道</div>
+          <div class="dc-r">本期营收</div>
+          <div class="dc-r">上期营收</div>
+          <div class="dc-r">订单</div>
+          <div>手机号 (自动脱敏)</div>
+        </div>
+        <div v-for="row in rows" :key="row.channel" class="dc-mini-row">
+          <div class="dc-strong">{{ row.channel }}</div>
+          <div class="dc-r">${{ row.revenue.toLocaleString() }}</div>
+          <div class="dc-r dc-muted">${{ row.prevRevenue.toLocaleString() }}</div>
+          <div class="dc-r">{{ row.orders }}</div>
+          <div class="dc-redacted">🛡️ [REDACTED]</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dc-copilot-right">
+      <div class="dc-pane-head">
+        <strong>✨ Page Copilot 辅助分析抽屉</strong>
+        <div class="dc-mode-switch">
+          <button
+            type="button"
+            class="dc-btn"
+            :class="{ 'dc-btn--active': mode === 'llm' }"
+            @click="mode = 'llm'"
+          >
+            LLM 深度模式
+          </button>
+          <button
+            type="button"
+            class="dc-btn"
+            :class="{ 'dc-btn--active': mode === 'heuristic' }"
+            @click="mode = 'heuristic'"
+          >
+            零 LLM 启发式
+          </button>
+        </div>
+      </div>
+
+      <div class="dc-prompt-chips">
         <button
-          v-for="item in scenarios"
-          :key="item.id"
+          v-for="p in presets"
+          :key="p.key"
           type="button"
           class="dc-btn"
-          :class="{ 'dc-btn--active': activeId === item.id }"
-          @click="activeId = item.id"
+          :class="{ 'dc-btn--active': activeIntent === p.key }"
+          @click="askPreset(p)"
         >
-          {{ item.label }}
+          {{ p.label }}
         </button>
       </div>
 
-      <span
-        class="dc-badge"
-        :class="activeScenario.mode === 'llm' ? 'dc-badge--accent' : 'dc-badge--ok'"
-      >
-        模式：{{ activeScenario.mode === 'llm' ? 'LLM 深度归因' : '零 LLM 启发式降级' }}
-      </span>
-    </div>
-
-    <div class="dc-redaction-bar">
-      <div class="dc-redaction-row">
-        <strong>入模前自动脱敏：</strong>
-        <span
-          v-for="field in activeScenario.redactedFields"
-          :key="field"
-          class="dc-badge dc-badge--warn"
-        >
-          已剔除 {{ field }}
-        </span>
+      <div class="dc-asked-line">
+        <span>当前问题：</span>{{ lastAsked }}
       </div>
-      <div class="dc-route-diff">
-        <span>原始路由：<code>{{ activeScenario.routeRaw }}</code></span>
-        <span>→ 脱敏路由：<code>{{ activeScenario.routeSanitized }}</code></span>
+
+      <div class="dc-result-banner">
+        <div class="dc-result-title">{{ analysis.headline }}</div>
+        <div class="dc-result-desc">{{ analysis.summary }}</div>
       </div>
-    </div>
 
-    <div class="dc-copilot-headline">
-      <h4>{{ activeScenario.headline }}</h4>
-      <p>{{ activeScenario.summary }}</p>
-    </div>
-
-    <div class="dc-copilot-columns">
-      <div class="dc-copilot-panel">
-        <h5>异常信号（Anomalies）</h5>
-        <div
-          v-for="item in activeScenario.anomalies"
-          :key="item.finding"
-          class="dc-copilot-item"
-        >
-          <div class="dc-item-head">
-            <code>{{ item.metric }}</code>
-            <span class="dc-badge dc-badge--warn">{{ item.severity.toUpperCase() }}</span>
-          </div>
-          <div class="dc-item-title">{{ item.finding }}</div>
-          <div class="dc-item-sub">{{ item.evidence }}</div>
+      <div class="dc-result-cards">
+        <div v-for="card in analysis.cards" :key="card.title" class="dc-result-card">
+          <span class="dc-badge dc-badge--accent">{{ card.tag }}</span>
+          <div class="dc-rc-title">{{ card.title }}</div>
+          <div class="dc-rc-detail">{{ card.detail }}</div>
         </div>
       </div>
 
-      <div class="dc-copilot-panel">
-        <h5>核心驱动（Drivers）</h5>
-        <div
-          v-for="item in activeScenario.drivers"
-          :key="item.factor"
-          class="dc-copilot-item"
+      <form class="dc-ask-form" @submit.prevent="submitCustom">
+        <input
+          v-model="customQuery"
+          type="text"
+          class="dc-ask-input"
+          placeholder="试试输入：为什么环比增长？集中度高吗？给些优化建议..."
         >
-          <div class="dc-item-title">{{ item.factor }}</div>
-          <div class="dc-item-sub">{{ item.impact }} · {{ item.evidence }}</div>
-        </div>
-      </div>
-
-      <div class="dc-copilot-panel">
-        <h5>行动建议（Recommendations）</h5>
-        <div
-          v-for="item in activeScenario.recommendations"
-          :key="item.title"
-          class="dc-copilot-item"
-        >
-          <div class="dc-item-head">
-            <span class="dc-item-title">{{ item.title }}</span>
-            <span class="dc-badge dc-badge--accent">{{ item.priority.toUpperCase() }}</span>
-          </div>
-          <div class="dc-item-sub">{{ item.action }}</div>
-        </div>
-      </div>
+        <button type="submit" class="dc-btn dc-btn--primary">发送分析</button>
+      </form>
     </div>
   </div>
 </template>
 
 <style scoped>
-.dc-copilot-sandbox {
-  display: flex;
-  flex-direction: column;
+.dc-copilot-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
   gap: 16px;
 }
 
-.dc-copilot-top {
+.dc-copilot-left,
+.dc-copilot-right {
+  background: var(--dc-surface);
+  border: 1px solid var(--dc-border);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dc-pane-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--dc-text);
 }
 
-.dc-copilot-tabs {
+.dc-pane-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--dc-text-muted);
+  margin-top: 2px;
+}
+
+.dc-mode-switch,
+.dc-prompt-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-}
-
-.dc-redaction-bar {
-  background: var(--dc-surface-muted);
-  border: 1px solid var(--dc-border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-size: 12.5px;
-}
-
-.dc-redaction-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   gap: 6px;
 }
 
-.dc-route-diff {
-  display: flex;
-  flex-wrap: wrap;
+.dc-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  color: var(--dc-text-muted);
-  word-break: break-all;
 }
 
-.dc-copilot-headline {
-  background: var(--dc-accent-soft);
+.dc-kpi-box {
+  background: var(--dc-surface-muted);
+  border: 1px solid var(--dc-border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dc-kpi-box span {
+  font-size: 11.5px;
+  color: var(--dc-text-muted);
+}
+
+.dc-kpi-box strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--dc-text);
+}
+
+.dc-kpi-box em {
+  font-style: normal;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--dc-emerald);
+}
+
+.dc-mini-grid {
   border: 1px solid var(--dc-border);
   border-radius: 10px;
-  padding: 14px 16px;
+  overflow: hidden;
 }
 
-.dc-copilot-headline h4 {
-  margin: 0 0 6px;
-  font-size: 15.5px;
+.dc-mini-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 0.7fr 1.2fr;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--dc-border);
+  font-size: 12.5px;
+  color: var(--dc-text);
+}
+
+.dc-mini-row:last-child {
+  border-bottom: none;
+}
+
+.dc-mini-row--head {
+  background: var(--dc-surface-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dc-text-muted);
+}
+
+.dc-r {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.dc-strong {
+  font-weight: 600;
+}
+
+.dc-muted {
+  color: var(--dc-text-muted);
+}
+
+.dc-redacted {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  color: var(--dc-rose);
+  font-weight: 600;
+}
+
+.dc-asked-line {
+  font-size: 12.5px;
+  color: var(--dc-text-muted);
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--dc-surface-muted);
+}
+
+.dc-asked-line span {
   font-weight: 700;
   color: var(--dc-text);
 }
 
-.dc-copilot-headline p {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
+.dc-result-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--dc-accent-soft);
+  border: 1px solid var(--dc-border);
+}
+
+.dc-result-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--dc-text);
+  margin-bottom: 4px;
+}
+
+.dc-result-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--dc-text-muted);
 }
 
-.dc-copilot-columns {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.dc-copilot-panel {
-  background: var(--dc-surface-muted);
-  border: 1px solid var(--dc-border);
-  border-radius: 10px;
-  padding: 14px;
+.dc-result-cards {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-.dc-copilot-panel h5 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--dc-text-muted);
-}
-
-.dc-copilot-item {
-  background: var(--dc-surface);
-  border: 1px solid var(--dc-border);
-  border-radius: 8px;
+.dc-result-card {
   padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--dc-surface-muted);
+  border: 1px solid var(--dc-border);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.dc-item-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.dc-item-title {
-  font-size: 13.5px;
-  font-weight: 600;
+.dc-rc-title {
+  font-size: 13px;
+  font-weight: 700;
   color: var(--dc-text);
 }
 
-.dc-item-sub {
-  font-size: 12.5px;
-  line-height: 1.5;
+.dc-rc-detail {
+  font-size: 12px;
   color: var(--dc-text-muted);
 }
 
-@media (max-width: 900px) {
-  .dc-copilot-columns {
+.dc-ask-form {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.dc-ask-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dc-border-strong);
+  background: var(--dc-surface);
+  color: var(--dc-text);
+  font-size: 13px;
+}
+
+@media (max-width: 980px) {
+  .dc-copilot-layout {
     grid-template-columns: 1fr;
   }
 }

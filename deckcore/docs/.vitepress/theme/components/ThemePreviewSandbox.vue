@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
  * ThemePreviewSandbox
- * Interactive zero-backend demonstration of DeckCore's semantic design tokens,
- * multi-container theme isolation, and three-level information density presets.
+ * Side-by-side dual-container demonstration of DeckCore's WeakMap multi-container
+ * theme isolation and three-level information density presets, wrapped in vp-raw
+ * so VitePress markdown table styles never leak into dark/light previews.
  */
 import { computed, ref } from 'vue'
 
@@ -12,6 +13,7 @@ interface ThemePreset {
   tag: string
   bg: string
   panel: string
+  panelAlt: string
   border: string
   text: string
   muted: string
@@ -23,26 +25,28 @@ const presets: ThemePreset[] = [
   {
     id: 'plinth-amber',
     name: '磐石琥珀',
-    tag: '品牌默认',
+    tag: '亮色品牌',
     bg: '#f8fafc',
     panel: '#ffffff',
+    panelAlt: '#f1f5f9',
     border: '#e2e8f0',
     text: '#0f172a',
     muted: '#475569',
     accent: '#b45309',
-    accentSoft: 'rgba(217, 119, 6, 0.12)',
+    accentSoft: 'rgba(217, 119, 6, 0.14)',
   },
   {
     id: 'slate-precision',
     name: '精密岩灰',
-    tag: '金融运维',
+    tag: '金融亮色',
     bg: '#f1f5f9',
     panel: '#ffffff',
+    panelAlt: '#e2e8f0',
     border: '#cbd5e1',
     text: '#0f172a',
     muted: '#475569',
     accent: '#0369a1',
-    accentSoft: 'rgba(3, 105, 161, 0.12)',
+    accentSoft: 'rgba(3, 105, 161, 0.14)',
   },
   {
     id: 'obsidian-pro',
@@ -50,43 +54,43 @@ const presets: ThemePreset[] = [
     tag: '暗色高密',
     bg: '#0b1120',
     panel: '#111827',
-    border: '#1f2937',
+    panelAlt: '#1e293b',
+    border: '#243045',
     text: '#f8fafc',
     muted: '#94a3b8',
     accent: '#f59e0b',
-    accentSoft: 'rgba(245, 158, 11, 0.16)',
+    accentSoft: 'rgba(245, 158, 11, 0.18)',
   },
   {
     id: 'emerald-ops',
     name: '森翠监控',
-    tag: '大屏值守',
+    tag: '暗色大屏',
     bg: '#061311',
-    panel: '#0c1f1c',
-    border: '#193832',
+    panel: '#0d221f',
+    panelAlt: '#14332e',
+    border: '#1d443e',
     text: '#ecfdf5',
     muted: '#86b5aa',
     accent: '#10b981',
-    accentSoft: 'rgba(16, 185, 129, 0.16)',
+    accentSoft: 'rgba(16, 185, 129, 0.18)',
   },
 ]
 
 type DensityMode = 'compact' | 'comfortable' | 'spacious'
 
-const activePresetId = ref<string>('plinth-amber')
-const density = ref<DensityMode>('compact')
+const leftTheme = ref<string>('plinth-amber')
+const leftDensity = ref<DensityMode>('compact')
+const rightTheme = ref<string>('obsidian-pro')
+const rightDensity = ref<DensityMode>('comfortable')
 
-const activePreset = computed(() => {
-  return presets.find((item) => item.id === activePresetId.value) || presets[0]
-})
-
-const containerStyle = computed(() => {
-  const p = activePreset.value
-  const pad = density.value === 'compact' ? '8px 12px' : density.value === 'comfortable' ? '12px 16px' : '16px 20px'
-  const rowPad = density.value === 'compact' ? '6px 10px' : density.value === 'comfortable' ? '10px 12px' : '14px 14px'
-
+function styleFor(presetId: string, density: DensityMode) {
+  const p = presets.find((item) => item.id === presetId) || presets[0]
+  const pad = density === 'compact' ? '8px 10px' : density === 'comfortable' ? '12px 14px' : '15px 16px'
+  const rowPad = density === 'compact' ? '7px 10px' : density === 'comfortable' ? '10px 12px' : '13px 14px'
   return {
     '--pv-bg': p.bg,
     '--pv-panel': p.panel,
+    '--pv-panel-alt': p.panelAlt,
     '--pv-border': p.border,
     '--pv-text': p.text,
     '--pv-muted': p.muted,
@@ -95,150 +99,175 @@ const containerStyle = computed(() => {
     '--pv-pad': pad,
     '--pv-row-pad': rowPad,
   }
-})
+}
+
+const leftStyle = computed(() => styleFor(leftTheme.value, leftDensity.value))
+const rightStyle = computed(() => styleFor(rightTheme.value, rightDensity.value))
 
 const sampleNodes = [
   { node: 'hub-prod-cn', auth: 'OIDC + 飞书', latency: '18 ms', status: '健康' },
   { node: 'spoke-billing', auth: '联邦换票', latency: '24 ms', status: '健康' },
-  { node: 'spoke-analytics', auth: '内置 RBAC', latency: '31 ms', status: '只读护栏' },
+  { node: 'spoke-analytics', auth: '只读护栏', latency: '31 ms', status: '受控' },
 ]
 </script>
 
 <template>
-  <div class="dc-card dc-theme-sandbox">
-    <div class="dc-sandbox-toolbar">
-      <div class="dc-toolbar-group">
-        <span class="dc-toolbar-label">商业主题预设</span>
-        <button
-          v-for="item in presets"
-          :key="item.id"
-          type="button"
-          class="dc-btn"
-          :class="{ 'dc-btn--active': activePresetId === item.id }"
-          @click="activePresetId = item.id"
-        >
-          <span class="dc-swatch" :style="{ background: item.accent }" />
-          {{ item.name }}
-        </button>
-      </div>
-
-      <div class="dc-toolbar-group">
-        <span class="dc-toolbar-label">信息密度</span>
-        <button
-          type="button"
-          class="dc-btn"
-          :class="{ 'dc-btn--active': density === 'compact' }"
-          @click="density = 'compact'"
-        >
-          高密紧凑
-        </button>
-        <button
-          type="button"
-          class="dc-btn"
-          :class="{ 'dc-btn--active': density === 'comfortable' }"
-          @click="density = 'comfortable'"
-        >
-          标准舒适
-        </button>
-        <button
-          type="button"
-          class="dc-btn"
-          :class="{ 'dc-btn--active': density === 'spacious' }"
-          @click="density = 'spacious'"
-        >
-          舒展大屏
-        </button>
-      </div>
-    </div>
-
-    <div class="dc-preview-stage" :style="containerStyle">
-      <div class="dc-preview-header">
-        <div>
-          <div class="dc-preview-title">磐台 DeckCore · 联邦节点监控台</div>
-          <div class="dc-preview-sub">
-            WeakMap 容器隔离演示 · 当前预设：{{ activePreset.name }}（{{ activePreset.tag }}）
+  <div class="vp-raw dc-dual-theme">
+    <div class="dc-dual-stage">
+      <div class="dc-container-col">
+        <div class="dc-mini-controls">
+          <span class="dc-ctl-title">容器 A（主业务后台）</span>
+          <div class="dc-btn-row">
+            <button
+              v-for="item in presets"
+              :key="'L-' + item.id"
+              type="button"
+              class="dc-btn"
+              :class="{ 'dc-btn--active': leftTheme === item.id }"
+              @click="leftTheme = item.id"
+            >
+              <span class="dc-swatch" :style="{ background: item.accent }" />
+              {{ item.name }}
+            </button>
+          </div>
+          <div class="dc-btn-row">
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': leftDensity === 'compact' }" @click="leftDensity = 'compact'">紧凑</button>
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': leftDensity === 'comfortable' }" @click="leftDensity = 'comfortable'">标准</button>
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': leftDensity === 'spacious' }" @click="leftDensity = 'spacious'">舒展</button>
           </div>
         </div>
-        <span class="dc-preview-pill">License: Enterprise</span>
+
+        <div class="dc-stage-card" :style="leftStyle">
+          <div class="dc-stage-head">
+            <div>
+              <div class="dc-stage-title">磐台 · 主运营台</div>
+              <div class="dc-stage-sub">WeakMap 独立作用域 #A</div>
+            </div>
+            <span class="dc-stage-pill">Pro License</span>
+          </div>
+
+          <div class="dc-stage-kpis">
+            <div class="dc-stage-kpi"><span>在线租户</span><strong>128</strong></div>
+            <div class="dc-stage-kpi"><span>审计事件</span><strong>48,920</strong></div>
+          </div>
+
+          <div class="dc-stage-grid">
+            <div class="dc-stage-row dc-stage-row--head">
+              <div>联邦节点</div>
+              <div>身份模式</div>
+              <div>P95</div>
+              <div>状态</div>
+            </div>
+            <div v-for="row in sampleNodes" :key="'LA-' + row.node" class="dc-stage-row">
+              <div class="dc-stage-code">{{ row.node }}</div>
+              <div>{{ row.auth }}</div>
+              <div>{{ row.latency }}</div>
+              <div><span class="dc-stage-pill">{{ row.status }}</span></div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="dc-preview-kpis">
-        <div class="dc-preview-kpi">
-          <span>在线租户</span>
-          <strong>128</strong>
+      <div class="dc-container-col">
+        <div class="dc-mini-controls">
+          <span class="dc-ctl-title">容器 B（同页嵌入监控子台）</span>
+          <div class="dc-btn-row">
+            <button
+              v-for="item in presets"
+              :key="'R-' + item.id"
+              type="button"
+              class="dc-btn"
+              :class="{ 'dc-btn--active': rightTheme === item.id }"
+              @click="rightTheme = item.id"
+            >
+              <span class="dc-swatch" :style="{ background: item.accent }" />
+              {{ item.name }}
+            </button>
+          </div>
+          <div class="dc-btn-row">
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': rightDensity === 'compact' }" @click="rightDensity = 'compact'">紧凑</button>
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': rightDensity === 'comfortable' }" @click="rightDensity = 'comfortable'">标准</button>
+            <button type="button" class="dc-btn" :class="{ 'dc-btn--active': rightDensity === 'spacious' }" @click="rightDensity = 'spacious'">舒展</button>
+          </div>
         </div>
-        <div class="dc-preview-kpi">
-          <span>今日审计事件</span>
-          <strong>48,920</strong>
-        </div>
-        <div class="dc-preview-kpi">
-          <span>Copilot 分析耗时</span>
-          <strong>1.14 s</strong>
+
+        <div class="dc-stage-card" :style="rightStyle">
+          <div class="dc-stage-head">
+            <div>
+              <div class="dc-stage-title">磐台 · 值守监控大屏</div>
+              <div class="dc-stage-sub">WeakMap 独立作用域 #B（互不串扰）</div>
+            </div>
+            <span class="dc-stage-pill">Enterprise</span>
+          </div>
+
+          <div class="dc-stage-kpis">
+            <div class="dc-stage-kpi"><span>Copilot 耗时</span><strong>1.14 s</strong></div>
+            <div class="dc-stage-kpi"><span>拦截跨站写</span><strong>0 漏放</strong></div>
+          </div>
+
+          <div class="dc-stage-grid">
+            <div class="dc-stage-row dc-stage-row--head">
+              <div>联邦节点</div>
+              <div>身份模式</div>
+              <div>P95</div>
+              <div>状态</div>
+            </div>
+            <div v-for="row in sampleNodes" :key="'RB-' + row.node" class="dc-stage-row">
+              <div class="dc-stage-code">{{ row.node }}</div>
+              <div>{{ row.auth }}</div>
+              <div>{{ row.latency }}</div>
+              <div><span class="dc-stage-pill">{{ row.status }}</span></div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <table class="dc-preview-table">
-        <thead>
-          <tr>
-            <th>联邦节点</th>
-            <th>身份模式</th>
-            <th>P95 延迟</th>
-            <th>运行状态</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in sampleNodes" :key="row.node">
-            <td><code>{{ row.node }}</code></td>
-            <td>{{ row.auth }}</td>
-            <td>{{ row.latency }}</td>
-            <td><span class="dc-preview-pill">{{ row.status }}</span></td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </div>
 </template>
 
 <style scoped>
-.dc-theme-sandbox {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.dc-dual-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.dc-sandbox-toolbar {
+.dc-container-col {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 12px;
 }
 
-.dc-toolbar-group {
+.dc-mini-controls {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
 }
 
-.dc-toolbar-label {
-  font-size: 12px;
+.dc-ctl-title {
+  font-size: 13px;
   font-weight: 700;
-  color: var(--dc-text-muted);
-  margin-right: 4px;
+  color: var(--dc-text);
+}
+
+.dc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .dc-swatch {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 999px;
   display: inline-block;
 }
 
-.dc-preview-stage {
+.dc-stage-card {
   background: var(--pv-bg);
   color: var(--pv-text);
   border: 1px solid var(--pv-border);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -246,28 +275,28 @@ const sampleNodes = [
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.dc-preview-header {
+.dc-stage-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.dc-preview-title {
+.dc-stage-title {
   font-size: 15px;
   font-weight: 700;
+  color: var(--pv-text);
 }
 
-.dc-preview-sub {
+.dc-stage-sub {
   font-size: 12px;
   color: var(--pv-muted);
   margin-top: 2px;
 }
 
-.dc-preview-pill {
+.dc-stage-pill {
   display: inline-block;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
@@ -275,13 +304,13 @@ const sampleNodes = [
   color: var(--pv-accent);
 }
 
-.dc-preview-kpis {
+.dc-stage-kpis {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.dc-preview-kpi {
+.dc-stage-kpi {
   background: var(--pv-panel);
   border: 1px solid var(--pv-border);
   border-radius: 10px;
@@ -291,46 +320,54 @@ const sampleNodes = [
   gap: 4px;
 }
 
-.dc-preview-kpi span {
+.dc-stage-kpi span {
   font-size: 12px;
   color: var(--pv-muted);
 }
 
-.dc-preview-kpi strong {
-  font-size: 18px;
+.dc-stage-kpi strong {
+  font-size: 19px;
+  font-weight: 800;
   color: var(--pv-text);
 }
 
-.dc-preview-table {
-  width: 100%;
-  border-collapse: collapse;
+.dc-stage-grid {
   background: var(--pv-panel);
   border: 1px solid var(--pv-border);
   border-radius: 10px;
   overflow: hidden;
-  font-size: 13px;
-  margin: 0;
 }
 
-.dc-preview-table th,
-.dc-preview-table td {
+.dc-stage-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1.1fr 0.7fr 0.8fr;
+  align-items: center;
   padding: var(--pv-row-pad);
-  text-align: left;
   border-bottom: 1px solid var(--pv-border);
+  font-size: 12.5px;
   color: var(--pv-text);
 }
 
-.dc-preview-table th {
-  font-size: 12px;
-  color: var(--pv-muted);
-}
-
-.dc-preview-table tbody tr:last-child td {
+.dc-stage-row:last-child {
   border-bottom: none;
 }
 
-@media (max-width: 640px) {
-  .dc-preview-kpis {
+.dc-stage-row--head {
+  background: var(--pv-panel-alt);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--pv-muted);
+}
+
+.dc-stage-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--pv-accent);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .dc-dual-stage {
     grid-template-columns: 1fr;
   }
 }

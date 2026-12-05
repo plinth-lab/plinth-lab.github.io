@@ -20,31 +20,33 @@ export default defineConfig({
     siteTitle: '磐台 DeckCore',
     nav: [
       { text: '首页', link: '/' },
-      { text: '在线演示', link: '/demo' },
-      { text: '快速开始', link: '/guide/quick-start' },
+      { text: '互动演示台', link: '/demo' },
+      { text: '上手文档', link: '/guide/quick-start' },
       { text: 'AI 辅助分析', link: '/guide/ai-copilot-bi' },
       { text: '商业授权', link: '/guide/license-commercial' },
     ],
     sidebar: {
       '/guide/': [
         {
-          text: '入门与交付',
+          text: '一、入门与多框架接入',
           items: [
-            { text: '快速开始（直接用版 / 二开版）', link: '/guide/quick-start' },
-            { text: '架构全景与多库兼容', link: '/guide/architecture' },
+            { text: '15 分钟快速上手与 CLI 闭环', link: '/guide/quick-start' },
+            { text: 'Laravel / ThinkPHP / PSR-7 接入', link: '/guide/frameworks' },
+            { text: '架构全景与多库迁移（001~008）', link: '/guide/architecture' },
           ],
         },
         {
-          text: '企业级治理底座',
+          text: '二、企业级安全与治理',
           items: [
-            { text: '统一登录、RBAC 与审计防线', link: '/guide/auth-rbac-audit' },
-            { text: 'AI 辅助分析（Copilot）与 BI 2.5', link: '/guide/ai-copilot-bi' },
+            { text: '四模式登录、RBAC 与 SIEM 审计', link: '/guide/auth-rbac-audit' },
+            { text: '多租户协程隔离（Fiber / Swoole）', link: '/guide/multi-tenant' },
             { text: 'Ed25519 离线商业授权', link: '/guide/license-commercial' },
           ],
         },
         {
-          text: '前端运行时与组件生态',
+          text: '三、AI 能力与前端生态',
           items: [
+            { text: 'Page Copilot 与受控 BI 2.5', link: '/guide/ai-copilot-bi' },
             { text: '前端 SDK、Excel 网格与主题工坊', link: '/guide/frontend-sdk' },
           ],
         },
