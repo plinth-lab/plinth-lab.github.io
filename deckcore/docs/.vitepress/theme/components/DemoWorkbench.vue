@@ -9,8 +9,9 @@
  * 5. Editable Feishu-style Knowledge Doc Center
  */
 import { computed, onMounted, ref } from 'vue'
+import '../../../../vendor/deckcore-ui/flowdesk-ui.css'
 import { FdButton } from '../../../../vendor/deckcore-ui/flowdesk-ui.es.js'
-import ExcelGridSandbox from './ExcelGridSandbox.vue'
+import RealDeckCoreGridDemo from './RealDeckCoreGridDemo.vue'
 import CrudExtensionSandbox from './CrudExtensionSandbox.vue'
 import AiDataExportSandbox from './AiDataExportSandbox.vue'
 import PageCopilotSandbox from './PageCopilotSandbox.vue'
@@ -54,8 +55,8 @@ onMounted(() => {
 const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }> = [
   {
     id: 'excel',
-    title: '10 万行大表与万级联动',
-    subtitle: '10k 虚拟搜索 · 大区→渠道联动 · 多列排序 · 真框选图表弹窗 · 图片/视频列',
+    title: '10 万行大表与 10 万项联动',
+    subtitle: '10 万项真实 FdVirtualSelect · FdVirtualTreeSelect · 多列排序 · 灯箱预览 · 复制直贴 Excel',
     badge: '100K 行',
   },
   {
@@ -108,7 +109,7 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
           {{ skin.label }}
         </FdButton>
       </div>
-      <a href="/guide/quick-start">体验真数据库与登录，请前往快速开始 →</a>
+      <a href="https://demo.plinth-lab.com/" target="_blank" rel="noopener noreferrer">进入 100% 真实 PHP + Vue 3 全栈在线后台 (demo.plinth-lab.com) ↗</a>
     </div>
     <header class="dc-wb-hero">
       <div class="dc-wb-hero-copy">
@@ -119,8 +120,9 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
         </p>
       </div>
       <div class="dc-wb-hero-actions">
-        <a class="dc-btn dc-btn--primary" href="/guide/quick-start">3 分钟部署完整真后端</a>
-        <a class="dc-btn" href="/guide/frameworks">查看多框架接入指南</a>
+        <a class="dc-btn dc-btn--primary" href="https://demo.plinth-lab.com/" target="_blank" rel="noopener noreferrer">进入真实在线后台 (Demo) ↗</a>
+        <a class="dc-btn" href="https://demo.plinth-lab.com/portal" target="_blank" rel="noopener noreferrer">多后台联邦 SSO 门户 ↗</a>
+        <a class="dc-btn" href="/guide/quick-start">3 分钟本地部署</a>
       </div>
     </header>
 
@@ -142,7 +144,9 @@ const tabs: Array<{ id: TabId; title: string; subtitle: string; badge: string }>
     </nav>
 
     <main class="dc-wb-stage">
-      <ExcelGridSandbox v-if="activeTab === 'excel'" />
+      <ClientOnly v-if="activeTab === 'excel'">
+        <RealDeckCoreGridDemo />
+      </ClientOnly>
       <CrudExtensionSandbox v-else-if="activeTab === 'crud'" />
       <AiDataExportSandbox v-else-if="activeTab === 'export'" />
       <PageCopilotSandbox v-else-if="activeTab === 'copilot'" />

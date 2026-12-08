@@ -25,7 +25,45 @@ title: 架构全景与多库兼容
 | **并发与多租户** | FPM / PHP 8.1+ Fiber / Swoole | `TenantScopedResourceFactory` 结合 Fiber `WeakMap` 与 Swoole 协程上下文防串租户 |
 | **加密验签** | `ext-sodium` / OpenSSL Ed25519 | `Ed25519Codec` 自动探测后端并通过 RFC 8032 测试向量确保字节级互通 |
 
-## 3. 仓库目录一览
+## 3. 完整请求生命周期
+
+一次后台页面加载或表单提交在磐台内核中的标准流转路径如下：
+
+```text
+浏览器 / Vue 3 运行时
+  │  1. GET /api/deckcore/admin/bootstrap  → 获取菜单树、当前用户、权限集合与主题配置
+  │  2. GET /api/biz/orders/schema         → 获取后端声明的 PageSchema JSON
+  │  3. GET /api/biz/orders/list           → 拉取分页/流式数据
+  │  4. POST /api/biz/orders/save          → 提交写入
+  ▼
+宿主框架入口（Laravel / ThinkPHP / PSR-7 / 原生 SAPI）
+  ▼
+HttpDispatcher + 中间件链
+  ├── AuthManager              （四模式身份解析与 Session/Token 校验）
+  ├── TenantResolver           （可选：多租户上下文绑定，Fiber/Swoole 隔离）
+  ├── WriteOriginGuard         （写请求统一校验 Sec-Fetch-Site / Origin / CSRF Token）
+  ├── AccessDecisionService    （节点级拒绝优先 RBAC 鉴权）
+  └── 业务 Handler / Service   （FieldConfigRuntime + DataScopeSqlBuilder + 同事务 AuditLogger）
+```
+
+## 4. 内置 001~008 数据库迁移体系
+
+执行 `php packages/php/bin/deckcore migrate` 时，内核通过 `FoundationMigrationCatalog` 按序校验并执行 8 组基础迁移（默认表前缀 `deckcore_`，支持自定义前缀或历史 `flowdesk_` 前缀）：
+
+| 迁移组 | 核心表与职责 | 兼容性说明 |
+|---|---|---|
+| `001` | 迁移记录表、基础系统用户与会话凭据 | MySQL 5.6 767B 索引安全 |
+| `002` | RBAC 角色、节点能力组、主体授权与显式拒绝策略 | 拒绝优先模型，支持 `node_key` 隔离 |
+| `003` | Append-Only 审计日志与法律保全区间（Legal Hold） | 支持 30 天最小留存与防篡改导出 |
+| `004` | 动态扩展字段配置（`field_config`）与分组排序 | 业务表仅需单列 `TEXT`/`MEDIUMTEXT` |
+| `005` | 用户表格偏好、列显隐与筛选方案预设 | 跨设备持久化保存 |
+| `006` | 类飞书知识文档中心（文档树、正文块、历史版本） | 纯内网存储，无外部云依赖 |
+| `007` | 多后台联邦节点（Hub-Spoke）与单点换票 Nonce | 共享原子 Nonce 防重放 |
+| `008` | SaaS 多租户目录、配额限制与嵌入式 BI 看板 | 支持 `expected_revision` 乐观锁 |
+
+> **升级红线**：`001`~`008` 历史迁移的 SQL 与 checksum 已锁定，二开新增业务表请另建业务迁移或从 `009_*` 起追加。
+
+## 5. 仓库目录一览
 
 ```text
 deckcore/

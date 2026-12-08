@@ -76,9 +76,12 @@ php -S 127.0.0.1:8100 \
 已有 Docker 与 Compose、并已获取仓库时，在仓库根目录执行：
 
 ```bash
-DECKCORE_DEMO_AUTOLOGIN=0 docker compose \
-  -f apps/demo-server/docker-compose.yml up -d --build
+DECKCORE_DEMO_AUTOLOGIN=0 \
+DECKCORE_SSO_SECRET=replace-with-your-random-32byte-secret \
+docker compose -f apps/demo-server/docker-compose.yml up -d --build
 ```
+
+> **安全提示**：开启 `DECKCORE_DEMO_AUTOLOGIN=0` 进入真实登录模式后，三节点联邦 SSO 签票与验票会强制拒绝默认演示密钥，**必须同时设置自定义 `DECKCORE_SSO_SECRET`**（三节点需保持一致）。
 
 访问 **<http://127.0.0.1:8100/deckcore>**，账号仍为 `admin` / `deckcore123`。首次镜像构建需要下载基础镜像与前端依赖，不计入 3 分钟；已构建后再次启动可省略 `--build`。数据库保存在 Compose 命名卷中，重启不会重新初始化管理员。
 

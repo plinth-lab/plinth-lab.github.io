@@ -1,6 +1,6 @@
-import { defineComponent as fe, computed as y, openBlock as o, createBlock as L, resolveDynamicComponent as Le, normalizeClass as X, unref as s, useId as tn, createElementBlock as m, createElementVNode as h, useAttrs as Re, mergeProps as Ve, renderSlot as ae, createVNode as z, createCommentVNode as I, useModel as Pe, useTemplateRef as da, shallowRef as ce, withModifiers as $e, toDisplayString as A, mergeModels as he, useSlots as an, withCtx as $, createTextVNode as _, inject as ua, watch as Ee, onBeforeUnmount as jt, provide as Ja, normalizeStyle as ie, Fragment as te, renderList as ue, ref as Te, nextTick as vt, withDirectives as it, vModelText as ft, withKeys as bt, Teleport as Qa, resolveComponent as rn, Transition as nn, isRef as on, onMounted as ln, vShow as sn, createSlots as dn, h as za, createApp as un, readonly as Ht, getCurrentInstance as cn } from "vue";
+import { defineComponent as fe, computed as y, openBlock as l, createBlock as L, resolveDynamicComponent as Le, normalizeClass as X, unref as s, useId as tn, createElementBlock as m, createElementVNode as h, useAttrs as Re, mergeProps as Ve, renderSlot as ae, createVNode as z, createCommentVNode as I, useModel as Pe, useTemplateRef as da, shallowRef as ce, withModifiers as $e, toDisplayString as A, mergeModels as he, useSlots as an, withCtx as $, createTextVNode as _, inject as ua, watch as Ee, onBeforeUnmount as jt, provide as Ja, normalizeStyle as ie, Fragment as te, renderList as ue, ref as Te, nextTick as vt, withDirectives as it, vModelText as ft, withKeys as bt, Teleport as Qa, resolveComponent as rn, Transition as nn, isRef as ln, onMounted as on, vShow as sn, createSlots as dn, h as za, createApp as un, readonly as Ht, getCurrentInstance as cn } from "vue";
 import { X as Ae, Minus as ca, Check as gt, ChevronDown as Vt, Loader2 as Et, Search as _a, ChevronRight as fa, Calendar as fn, ChevronLeft as er, HelpCircle as mn, Info as tr, CircleAlert as ar, AlertTriangle as rr, CircleCheck as nr, GripVertical as vn, GripHorizontal as bn, CheckSquare as gn, Inbox as hn, TrendingDown as pn, TrendingUp as yn, Copy as xn } from "lucide-vue-next";
-import { SwitchRoot as kn, SwitchThumb as wn, CheckboxRoot as $n, CheckboxIndicator as Cn, SelectRoot as Sn, SelectTrigger as zn, SelectValue as Tn, SelectPortal as Mn, SelectContent as Dn, SelectViewport as Fn, SelectGroup as Pn, SelectLabel as An, SelectItem as Ta, SelectItemText as Ma, SelectItemIndicator as Da, PopoverRoot as Yt, PopoverTrigger as Wt, PopoverPortal as Gt, PopoverContent as Kt, RadioGroupRoot as Vn, RadioGroupItem as Fa, RadioGroupIndicator as En, DialogRoot as or, DialogTrigger as lr, DialogPortal as sr, DialogOverlay as ir, DialogContent as dr, VisuallyHidden as He, DialogTitle as tt, DialogDescription as at, DialogClose as ur, PopoverArrow as Bn, useForwardExpose as Rn, TooltipProvider as Nn, TooltipRoot as In, TooltipTrigger as On, TooltipPortal as Ln, TooltipContent as Un, TooltipArrow as jn, DropdownMenuRoot as Hn, DropdownMenuTrigger as Yn, DropdownMenuPortal as Wn, DropdownMenuContent as Gn, DropdownMenuSeparator as Kn, DropdownMenuLabel as Zn, DropdownMenuItem as qn, ContextMenuRoot as Xn, ContextMenuTrigger as Jn, ContextMenuPortal as Qn, ContextMenuContent as _n, ContextMenuSeparator as eo, ContextMenuLabel as to, ContextMenuItem as ao, TabsRoot as ro, TabsList as no, TabsTrigger as oo, TabsContent as lo, AlertDialogRoot as so, AlertDialogPortal as io, AlertDialogOverlay as uo, AlertDialogContent as co, AlertDialogTitle as Pa, AlertDialogDescription as Aa, AlertDialogCancel as fo, SplitterGroup as mo, SplitterPanel as Va, SplitterResizeHandle as vo, StepperRoot as bo, StepperItem as go, StepperTrigger as ho, StepperIndicator as po, StepperTitle as yo, StepperDescription as xo, StepperSeparator as ko, TagsInputRoot as wo, TagsInputItem as $o, TagsInputItemText as Co, TagsInputItemDelete as So, TagsInputInput as zo, TagsInputClear as To } from "reka-ui";
+import { SwitchRoot as kn, SwitchThumb as wn, CheckboxRoot as $n, CheckboxIndicator as Cn, SelectRoot as Sn, SelectTrigger as zn, SelectValue as Tn, SelectPortal as Mn, SelectContent as Dn, SelectViewport as Fn, SelectGroup as Pn, SelectLabel as An, SelectItem as Ta, SelectItemText as Ma, SelectItemIndicator as Da, PopoverRoot as Wt, PopoverTrigger as Yt, PopoverPortal as Gt, PopoverContent as Kt, RadioGroupRoot as Vn, RadioGroupItem as Fa, RadioGroupIndicator as En, DialogRoot as lr, DialogTrigger as or, DialogPortal as sr, DialogOverlay as ir, DialogContent as dr, VisuallyHidden as We, DialogTitle as tt, DialogDescription as at, DialogClose as ur, PopoverArrow as Bn, useForwardExpose as Rn, TooltipProvider as Nn, TooltipRoot as In, TooltipTrigger as On, TooltipPortal as Ln, TooltipContent as Un, TooltipArrow as jn, DropdownMenuRoot as Hn, DropdownMenuTrigger as Wn, DropdownMenuPortal as Yn, DropdownMenuContent as Gn, DropdownMenuSeparator as Kn, DropdownMenuLabel as Zn, DropdownMenuItem as qn, ContextMenuRoot as Xn, ContextMenuTrigger as Jn, ContextMenuPortal as Qn, ContextMenuContent as _n, ContextMenuSeparator as el, ContextMenuLabel as tl, ContextMenuItem as al, TabsRoot as rl, TabsList as nl, TabsTrigger as ll, TabsContent as ol, AlertDialogRoot as sl, AlertDialogPortal as il, AlertDialogOverlay as dl, AlertDialogContent as ul, AlertDialogTitle as Pa, AlertDialogDescription as Aa, AlertDialogCancel as cl, SplitterGroup as fl, SplitterPanel as Va, SplitterResizeHandle as ml, StepperRoot as vl, StepperItem as bl, StepperTrigger as gl, StepperIndicator as hl, StepperTitle as pl, StepperDescription as yl, StepperSeparator as xl, TagsInputRoot as kl, TagsInputItem as wl, TagsInputItemText as $l, TagsInputItemDelete as Cl, TagsInputInput as Sl, TagsInputClear as zl } from "reka-ui";
 import { useVirtualizer as ma } from "@tanstack/vue-virtual";
 function cr(e) {
   var a, t, r = "";
@@ -15,36 +15,36 @@ function fr() {
   for (var e, a, t = 0, r = "", n = arguments.length; t < n; t++) (e = arguments[t]) && (a = cr(e)) && (r && (r += " "), r += a);
   return r;
 }
-const Mo = (e, a) => {
+const Tl = (e, a) => {
   const t = new Array(e.length + a.length);
   for (let r = 0; r < e.length; r++)
     t[r] = e[r];
   for (let r = 0; r < a.length; r++)
     t[e.length + r] = a[r];
   return t;
-}, Do = (e, a) => ({
+}, Ml = (e, a) => ({
   classGroupId: e,
   validator: a
 }), mr = (e = /* @__PURE__ */ new Map(), a = null, t) => ({
   nextPart: e,
   validators: a,
   classGroupId: t
-}), Bt = "-", Ea = [], Fo = "arbitrary..", Po = (e) => {
-  const a = Vo(e), {
+}), Bt = "-", Ea = [], Dl = "arbitrary..", Fl = (e) => {
+  const a = Al(e), {
     conflictingClassGroups: t,
     conflictingClassGroupModifiers: r
   } = e;
   return {
     getClassGroupId: (d) => {
       if (d.startsWith("[") && d.endsWith("]"))
-        return Ao(d);
+        return Pl(d);
       const u = d.split(Bt), i = u[0] === "" && u.length > 1 ? 1 : 0;
       return vr(u, i, a);
     },
     getConflictingClassGroupIds: (d, u) => {
       if (u) {
         const i = r[d], c = t[d];
-        return i ? c ? Mo(c, i) : i : c || Ea;
+        return i ? c ? Tl(c, i) : i : c || Ea;
       }
       return t[d] || Ea;
     }
@@ -52,9 +52,9 @@ const Mo = (e, a) => {
 }, vr = (e, a, t) => {
   if (e.length - a === 0)
     return t.classGroupId;
-  const n = e[a], l = t.nextPart.get(n);
-  if (l) {
-    const c = vr(e, a + 1, l);
+  const n = e[a], o = t.nextPart.get(n);
+  if (o) {
+    const c = vr(e, a + 1, o);
     if (c) return c;
   }
   const d = t.validators;
@@ -66,16 +66,16 @@ const Mo = (e, a) => {
     if (v.validator(u))
       return v.classGroupId;
   }
-}, Ao = (e) => e.slice(1, -1).indexOf(":") === -1 ? void 0 : (() => {
+}, Pl = (e) => e.slice(1, -1).indexOf(":") === -1 ? void 0 : (() => {
   const a = e.slice(1, -1), t = a.indexOf(":"), r = a.slice(0, t);
-  return r ? Fo + r : void 0;
-})(), Vo = (e) => {
+  return r ? Dl + r : void 0;
+})(), Al = (e) => {
   const {
     theme: a,
     classGroups: t
   } = e;
-  return Eo(t, a);
-}, Eo = (e, a) => {
+  return Vl(t, a);
+}, Vl = (e, a) => {
   const t = mr();
   for (const r in e) {
     const n = e[r];
@@ -84,45 +84,45 @@ const Mo = (e, a) => {
   return t;
 }, va = (e, a, t, r) => {
   const n = e.length;
-  for (let l = 0; l < n; l++) {
-    const d = e[l];
-    Bo(d, a, t, r);
+  for (let o = 0; o < n; o++) {
+    const d = e[o];
+    El(d, a, t, r);
   }
-}, Bo = (e, a, t, r) => {
+}, El = (e, a, t, r) => {
   if (typeof e == "string") {
-    Ro(e, a, t);
+    Bl(e, a, t);
     return;
   }
   if (typeof e == "function") {
-    No(e, a, t, r);
+    Rl(e, a, t, r);
     return;
   }
-  Io(e, a, t, r);
-}, Ro = (e, a, t) => {
+  Nl(e, a, t, r);
+}, Bl = (e, a, t) => {
   const r = e === "" ? a : br(a, e);
   r.classGroupId = t;
-}, No = (e, a, t, r) => {
-  if (Oo(e)) {
+}, Rl = (e, a, t, r) => {
+  if (Il(e)) {
     va(e(r), a, t, r);
     return;
   }
-  a.validators === null && (a.validators = []), a.validators.push(Do(t, e));
-}, Io = (e, a, t, r) => {
-  const n = Object.entries(e), l = n.length;
-  for (let d = 0; d < l; d++) {
+  a.validators === null && (a.validators = []), a.validators.push(Ml(t, e));
+}, Nl = (e, a, t, r) => {
+  const n = Object.entries(e), o = n.length;
+  for (let d = 0; d < o; d++) {
     const [u, i] = n[d];
     va(i, br(a, u), t, r);
   }
 }, br = (e, a) => {
   let t = e;
   const r = a.split(Bt), n = r.length;
-  for (let l = 0; l < n; l++) {
-    const d = r[l];
+  for (let o = 0; o < n; o++) {
+    const d = r[o];
     let u = t.nextPart.get(d);
     u || (u = mr(), t.nextPart.set(d, u)), t = u;
   }
   return t;
-}, Oo = (e) => "isThemeGetter" in e && e.isThemeGetter === !0, Lo = (e) => {
+}, Il = (e) => "isThemeGetter" in e && e.isThemeGetter === !0, Ol = (e) => {
   if (e < 1)
     return {
       get: () => {
@@ -131,41 +131,41 @@ const Mo = (e, a) => {
       }
     };
   let a = 0, t = /* @__PURE__ */ Object.create(null), r = /* @__PURE__ */ Object.create(null);
-  const n = (l, d) => {
-    t[l] = d, a++, a > e && (a = 0, r = t, t = /* @__PURE__ */ Object.create(null));
+  const n = (o, d) => {
+    t[o] = d, a++, a > e && (a = 0, r = t, t = /* @__PURE__ */ Object.create(null));
   };
   return {
-    get(l) {
-      let d = t[l];
+    get(o) {
+      let d = t[o];
       if (d !== void 0)
         return d;
-      if ((d = r[l]) !== void 0)
-        return n(l, d), d;
+      if ((d = r[o]) !== void 0)
+        return n(o, d), d;
     },
-    set(l, d) {
-      l in t ? t[l] = d : n(l, d);
+    set(o, d) {
+      o in t ? t[o] = d : n(o, d);
     }
   };
-}, pt = "!", Ba = ":", Uo = [], Ra = (e, a, t, r, n) => ({
+}, pt = "!", Ba = ":", Ll = [], Ra = (e, a, t, r, n) => ({
   modifiers: e,
   hasImportantModifier: a,
   baseClassName: t,
   maybePostfixModifierPosition: r,
   isExternal: n
-}), jo = (e) => {
+}), Ul = (e) => {
   const {
     prefix: a,
     experimentalParseClassName: t
   } = e;
   let r = (n) => {
-    const l = [];
+    const o = [];
     let d = 0, u = 0, i = 0, c;
     const v = n.length;
     for (let M = 0; M < v; M++) {
       const S = n[M];
       if (d === 0 && u === 0) {
         if (S === Ba) {
-          l.push(n.slice(i, M)), i = M + 1;
+          o.push(n.slice(i, M)), i = M + 1;
           continue;
         }
         if (S === "/") {
@@ -185,7 +185,7 @@ const Mo = (e, a) => {
           else if (f === S) break;
         }
     }
-    const g = l.length === 0 ? n : n.slice(i);
+    const g = o.length === 0 ? n : n.slice(i);
     let b = g, V = !1;
     g.endsWith(pt) ? (b = g.slice(0, -1), V = !0) : (
       /**
@@ -195,53 +195,53 @@ const Mo = (e, a) => {
       g.startsWith(pt) && (b = g.slice(1), V = !0)
     );
     const D = V && g.startsWith(pt) ? pt.length : 0, F = c && c > i ? c - i - D : void 0;
-    return Ra(l, V, b, F);
+    return Ra(o, V, b, F);
   };
   if (a) {
-    const n = a + Ba, l = r;
-    r = (d) => d.startsWith(n) ? l(d.slice(n.length)) : Ra(Uo, !1, d, void 0, !0);
+    const n = a + Ba, o = r;
+    r = (d) => d.startsWith(n) ? o(d.slice(n.length)) : Ra(Ll, !1, d, void 0, !0);
   }
   if (t) {
     const n = r;
-    r = (l) => t({
-      className: l,
+    r = (o) => t({
+      className: o,
       parseClassName: n
     });
   }
   return r;
-}, Ho = (e) => {
+}, jl = (e) => {
   const a = /* @__PURE__ */ new Map();
   return e.orderSensitiveModifiers.forEach((t, r) => {
     a.set(t, 1e6 + r);
   }), (t) => {
     const r = [];
     let n = [];
-    for (let l = 0; l < t.length; l++) {
-      const d = t[l], u = d[0] === "[", i = a.has(d);
+    for (let o = 0; o < t.length; o++) {
+      const d = t[o], u = d[0] === "[", i = a.has(d);
       u || i ? (n.length > 0 && (n.sort(), r.push(...n), n = []), r.push(d)) : n.push(d);
     }
     return n.length > 0 && (n.sort(), r.push(...n)), r;
   };
-}, Yo = (e) => ({
-  cache: Lo(e.cacheSize),
-  parseClassName: jo(e),
-  sortModifiers: Ho(e),
-  postfixLookupClassGroupIds: Wo(e),
-  ...Po(e)
-}), Wo = (e) => {
+}, Hl = (e) => ({
+  cache: Ol(e.cacheSize),
+  parseClassName: Ul(e),
+  sortModifiers: jl(e),
+  postfixLookupClassGroupIds: Wl(e),
+  ...Fl(e)
+}), Wl = (e) => {
   const a = /* @__PURE__ */ Object.create(null), t = e.postfixLookupClassGroups;
   if (t)
     for (let r = 0; r < t.length; r++)
       a[t[r]] = !0;
   return a;
-}, Go = /\s+/, Ko = (e, a) => {
+}, Yl = /\s+/, Gl = (e, a) => {
   const {
     parseClassName: t,
     getClassGroupId: r,
     getConflictingClassGroupIds: n,
-    sortModifiers: l,
+    sortModifiers: o,
     postfixLookupClassGroupIds: d
-  } = a, u = [], i = e.trim().split(Go);
+  } = a, u = [], i = e.trim().split(Yl);
   let c = "";
   for (let v = i.length - 1; v >= 0; v -= 1) {
     const g = i[v], {
@@ -274,7 +274,7 @@ const Mo = (e, a) => {
       }
       S = !1;
     }
-    const p = V.length === 0 ? "" : V.length === 1 ? V[0] : l(V).join(":"), x = D ? p + pt : p, B = x + f;
+    const p = V.length === 0 ? "" : V.length === 1 ? V[0] : o(V).join(":"), x = D ? p + pt : p, B = x + f;
     if (u.indexOf(B) > -1)
       continue;
     u.push(B);
@@ -286,7 +286,7 @@ const Mo = (e, a) => {
     c = g + (c.length > 0 ? " " + c : c);
   }
   return c;
-}, Zo = (...e) => {
+}, Kl = (...e) => {
   let a = 0, t, r, n = "";
   for (; a < e.length; )
     (t = e[a++]) && (r = gr(t)) && (n && (n += " "), n += r);
@@ -298,38 +298,38 @@ const Mo = (e, a) => {
   for (let r = 0; r < e.length; r++)
     e[r] && (a = gr(e[r])) && (t && (t += " "), t += a);
   return t;
-}, qo = (e, ...a) => {
-  let t, r, n, l;
+}, Zl = (e, ...a) => {
+  let t, r, n, o;
   const d = (i) => {
     const c = a.reduce((v, g) => g(v), e());
-    return t = Yo(c), r = t.cache.get, n = t.cache.set, l = u, u(i);
+    return t = Hl(c), r = t.cache.get, n = t.cache.set, o = u, u(i);
   }, u = (i) => {
     const c = r(i);
     if (c)
       return c;
-    const v = Ko(i, t);
+    const v = Gl(i, t);
     return n(i, v), v;
   };
-  return l = d, (...i) => l(Zo(...i));
-}, Xo = [], Se = (e) => {
-  const a = (t) => t[e] || Xo;
+  return o = d, (...i) => o(Kl(...i));
+}, ql = [], Se = (e) => {
+  const a = (t) => t[e] || ql;
   return a.isThemeGetter = !0, a.themeKey = e, a;
-}, hr = /^\[(?:(\w[\w-]*):)?(.+)\]$/i, pr = /^\((?:(\w[\w-]*):)?(.+)\)$/i, Jo = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/, Qo = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/, _o = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$/, el = /^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$/, yr = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i, tl = /^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)/i, al = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/, rl = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/, _e = (e) => Jo.test(e), se = (e) => !!e && !Number.isNaN(Number(e)), je = (e) => !!e && Number.isInteger(Number(e)), _t = (e) => e.endsWith("%") && se(e.slice(0, -1)), Ye = (e) => Qo.test(e), xr = () => !0, nl = (e) => (
+}, hr = /^\[(?:(\w[\w-]*):)?(.+)\]$/i, pr = /^\((?:(\w[\w-]*):)?(.+)\)$/i, Xl = /^\d+(?:\.\d+)?\/\d+(?:\.\d+)?$/, Jl = /^(\d+(\.\d+)?)?(xs|sm|md|lg|xl)$/, Ql = /\d+(%|px|r?em|[sdl]?v([hwib]|min|max)|pt|pc|in|cm|mm|Q|cap|ch|ex|r?lh|cq(w|h|i|b|min|max))|\b(calc|min|max|clamp)\(.+\)|^--spacing\(.+\)|^0$/, _l = /^[+-]?(?:\d*\.)?\d+(?:[eE][+-]?\d+)?(?:r?ic|r(?:cap|ch|ex))$/, yr = /^(rgba?|hsla?|hwb|(ok)?(lab|lch)|color-mix|color|light-dark|contrast-color|device-cmyk|--alpha)\(.+\)$/i, eo = /^(?:_*[+-]?(?:\d|\.\d)|[\w-]+\(|_*(?:inherit|initial|revert(?:-layer)?|unset)_*$)/i, to = /^(inset_)?-?((\d+)?\.?(\d+)[a-z]+|0)_-?((\d+)?\.?(\d+)[a-z]+|0)/, ao = /^(url|image|image-set|cross-fade|element|(repeating-)?(linear|radial|conic)-gradient)\(.+\)$/, _e = (e) => Xl.test(e), se = (e) => !!e && !Number.isNaN(Number(e)), je = (e) => !!e && Number.isInteger(Number(e)), _t = (e) => e.endsWith("%") && se(e.slice(0, -1)), Ye = (e) => Jl.test(e), xr = () => !0, ro = (e) => (
   // `colorFunctionRegex` check is necessary because color functions can have percentages in them which which would be incorrectly classified as lengths.
   // For example, `hsl(0 0% 0%)` would be classified as a length without this check.
   // I could also use lookbehind assertion in `lengthUnitRegex` but that isn't supported widely enough.
-  (_o.test(e) || el.test(e)) && !yr.test(e)
-), ol = (e) => (
+  (Ql.test(e) || _l.test(e)) && !yr.test(e)
+), no = (e) => (
   // Mask stops default to positions for variables and non-color CSS functions, including angles, so color functions need to be excluded explicitly.
-  tl.test(e) && !yr.test(e)
-), ba = () => !1, ll = (e) => al.test(e), sl = (e) => rl.test(e), il = (e) => !Y(e) && !W(e), dl = (e) => e.startsWith("@container") && (e[10] === "/" && e[11] !== void 0 || e[11] === "s" && e[16] !== void 0 && e.startsWith("-size/", 10) || e[11] === "n" && e[18] !== void 0 && e.startsWith("-normal/", 10)), ul = (e) => Je(e, $r, ba), Y = (e) => hr.test(e), lt = (e) => Je(e, Cr, nl), cl = (e) => Je(e, Sr, ol), fl = (e) => Je(e, wl, se), ml = (e) => Je(e, Tr, xr), vl = (e) => Je(e, zr, ba), bl = (e) => Je(e, kr, ba), gl = (e) => Je(e, wr, sl), Mt = (e) => Je(e, Mr, ll), W = (e) => pr.test(e), dt = (e) => nt(e, Cr), hl = (e) => nt(e, Sr, !0), pl = (e) => nt(e, zr), Na = (e) => nt(e, kr), yl = (e) => nt(e, $r), xl = (e) => nt(e, wr), Dt = (e) => nt(e, Mr, !0), kl = (e) => nt(e, Tr, !0), Je = (e, a, t) => {
+  eo.test(e) && !yr.test(e)
+), ba = () => !1, lo = (e) => to.test(e), oo = (e) => ao.test(e), so = (e) => !W(e) && !Y(e), io = (e) => e.startsWith("@container") && (e[10] === "/" && e[11] !== void 0 || e[11] === "s" && e[16] !== void 0 && e.startsWith("-size/", 10) || e[11] === "n" && e[18] !== void 0 && e.startsWith("-normal/", 10)), uo = (e) => Je(e, $r, ba), W = (e) => hr.test(e), ot = (e) => Je(e, Cr, ro), co = (e) => Je(e, Sr, no), fo = (e) => Je(e, wo, se), mo = (e) => Je(e, Tr, xr), vo = (e) => Je(e, zr, ba), bo = (e) => Je(e, kr, ba), go = (e) => Je(e, wr, oo), Mt = (e) => Je(e, Mr, lo), Y = (e) => pr.test(e), dt = (e) => nt(e, Cr), ho = (e) => nt(e, Sr, !0), po = (e) => nt(e, zr), Na = (e) => nt(e, kr), yo = (e) => nt(e, $r), xo = (e) => nt(e, wr), Dt = (e) => nt(e, Mr, !0), ko = (e) => nt(e, Tr, !0), Je = (e, a, t) => {
   const r = hr.exec(e);
   return r ? r[1] ? a(r[1]) : t(r[2]) : !1;
 }, nt = (e, a, t = !1) => {
   const r = pr.exec(e);
   return r ? r[1] ? a(r[1]) : t : !1;
-}, kr = (e) => e === "position" || e === "percentage", wr = (e) => e === "image" || e === "url", $r = (e) => e === "length" || e === "size" || e === "bg-size", Cr = (e) => e === "length", Sr = (e) => e !== "color", wl = (e) => e === "number", zr = (e) => e === "family-name", Tr = (e) => e === "number" || e === "weight", Mr = (e) => e === "shadow", $l = () => {
-  const e = Se("color"), a = Se("font"), t = Se("text"), r = Se("font-weight"), n = Se("tracking"), l = Se("leading"), d = Se("breakpoint"), u = Se("container"), i = Se("spacing"), c = Se("radius"), v = Se("shadow"), g = Se("inset-shadow"), b = Se("text-shadow"), V = Se("drop-shadow"), D = Se("blur"), F = Se("perspective"), M = Se("aspect"), S = Se("ease"), f = Se("animate"), p = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], x = () => [
+}, kr = (e) => e === "position" || e === "percentage", wr = (e) => e === "image" || e === "url", $r = (e) => e === "length" || e === "size" || e === "bg-size", Cr = (e) => e === "length", Sr = (e) => e !== "color", wo = (e) => e === "number", zr = (e) => e === "family-name", Tr = (e) => e === "number" || e === "weight", Mr = (e) => e === "shadow", $o = () => {
+  const e = Se("color"), a = Se("font"), t = Se("text"), r = Se("font-weight"), n = Se("tracking"), o = Se("leading"), d = Se("breakpoint"), u = Se("container"), i = Se("spacing"), c = Se("radius"), v = Se("shadow"), g = Se("inset-shadow"), b = Se("text-shadow"), V = Se("drop-shadow"), D = Se("blur"), F = Se("perspective"), M = Se("aspect"), S = Se("ease"), f = Se("animate"), p = () => ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"], x = () => [
     "center",
     "top",
     "bottom",
@@ -347,30 +347,30 @@ const Mo = (e, a) => {
     "bottom-left",
     // Deprecated since Tailwind CSS v4.1.0, see https://github.com/tailwindlabs/tailwindcss/pull/17378
     "left-bottom"
-  ], B = () => [...x(), W, Y], P = () => ["auto", "hidden", "clip", "visible", "scroll"], E = () => ["auto", "contain", "none"], T = () => [W, Y, i], k = () => [_e, "full", "auto", ...T()], C = () => [je, "none", "subgrid", W, Y], K = () => ["auto", {
-    span: ["full", je, W, Y]
-  }, je, W, Y], w = () => [je, "auto", W, Y], j = () => ["auto", "min", "max", "fr", se, W, Y], Q = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"], de = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"], ve = () => ["auto", ...T()], we = () => [_e, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...T()], De = () => [u, _e, "screen", "full", "dvw", "lvw", "svw", "min", "max", "fit", ...T()], ke = () => [_e, "screen", "full", "lh", "dvh", "lvh", "svh", "min", "max", "fit", ...T()], Z = () => [e, W, Y], Ce = () => [...x(), Na, bl, {
-    position: [W, Y]
+  ], B = () => [...x(), Y, W], P = () => ["auto", "hidden", "clip", "visible", "scroll"], E = () => ["auto", "contain", "none"], T = () => [Y, W, i], k = () => [_e, "full", "auto", ...T()], C = () => [je, "none", "subgrid", Y, W], K = () => ["auto", {
+    span: ["full", je, Y, W]
+  }, je, Y, W], w = () => [je, "auto", Y, W], j = () => ["auto", "min", "max", "fr", se, Y, W], Q = () => ["start", "end", "center", "between", "around", "evenly", "stretch", "baseline", "center-safe", "end-safe"], de = () => ["start", "end", "center", "stretch", "center-safe", "end-safe"], ve = () => ["auto", ...T()], we = () => [_e, "auto", "full", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", ...T()], De = () => [u, _e, "screen", "full", "dvw", "lvw", "svw", "min", "max", "fit", ...T()], ke = () => [_e, "screen", "full", "lh", "dvh", "lvh", "svh", "min", "max", "fit", ...T()], Z = () => [e, Y, W], Ce = () => [...x(), Na, bo, {
+    position: [Y, W]
   }], R = () => ["no-repeat", {
     repeat: ["", "x", "y", "space", "round"]
-  }], J = () => ["auto", "cover", "contain", yl, ul, {
-    size: [W, Y]
-  }], ne = () => [_t, dt, lt], le = () => [
+  }], J = () => ["auto", "cover", "contain", yo, uo, {
+    size: [Y, W]
+  }], re = () => [_t, dt, ot], oe = () => [
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
     "full",
     c,
-    W,
-    Y
-  ], be = () => ["", se, dt, lt], xe = () => ["solid", "dashed", "dotted", "double"], U = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], q = () => [se, _t, hl, cl], G = () => [
+    Y,
+    W
+  ], be = () => ["", se, dt, ot], xe = () => ["solid", "dashed", "dotted", "double"], U = () => ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"], q = () => [se, _t, ho, co], G = () => [
     // Deprecated since Tailwind CSS v4.0.0
     "",
     "none",
     D,
-    W,
-    Y
-  ], oe = () => ["none", se, W, Y], ge = () => ["none", se, W, Y], pe = () => [se, W, Y], N = () => [_e, "full", ...T()];
+    Y,
+    W
+  ], le = () => ["none", se, Y, W], ge = () => ["none", se, Y, W], pe = () => [se, Y, W], N = () => [_e, "full", ...T()];
   return {
     cacheSize: 500,
     theme: {
@@ -382,7 +382,7 @@ const Mo = (e, a) => {
       container: [Ye],
       "drop-shadow": [Ye],
       ease: ["in", "out", "in-out"],
-      font: [il],
+      font: [so],
       "font-weight": ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"],
       "inset-shadow": [Ye],
       leading: ["none", "tight", "snug", "normal", "relaxed", "loose"],
@@ -403,7 +403,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/aspect-ratio
        */
       aspect: [{
-        aspect: ["auto", "square", _e, Y, W, M]
+        aspect: ["auto", "square", _e, W, Y, M]
       }],
       /**
        * Container
@@ -416,19 +416,19 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/responsive-design#container-queries
        */
       "container-type": [{
-        "@container": ["", "normal", "size", W, Y]
+        "@container": ["", "normal", "size", Y, W]
       }],
       /**
        * Container Name
        * @see https://tailwindcss.com/docs/responsive-design#named-containers
        */
-      "container-named": [dl],
+      "container-named": [io],
       /**
        * Columns
        * @see https://tailwindcss.com/docs/columns
        */
       columns: [{
-        columns: [se, "auto", Y, W, u]
+        columns: [se, "auto", W, Y, u]
       }],
       /**
        * Break After
@@ -504,7 +504,7 @@ const Mo = (e, a) => {
        * @see https://github.com/tailwindlabs/tailwindcss/pull/12993
        */
       contain: [{
-        contain: ["none", "content", "strict", W, Y]
+        contain: ["none", "content", "strict", Y, W]
       }],
       /**
        * Contain Size
@@ -688,7 +688,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/z-index
        */
       z: [{
-        z: [je, "auto", W, Y]
+        z: [je, "auto", Y, W]
       }],
       // ------------------------
       // --- Flexbox and Grid ---
@@ -719,28 +719,28 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/flex
        */
       flex: [{
-        flex: [se, _e, "auto", "initial", "none", W, Y]
+        flex: [se, _e, "auto", "initial", "none", Y, W]
       }],
       /**
        * Flex Grow
        * @see https://tailwindcss.com/docs/flex-grow
        */
       grow: [{
-        grow: ["", se, W, Y]
+        grow: ["", se, Y, W]
       }],
       /**
        * Flex Shrink
        * @see https://tailwindcss.com/docs/flex-shrink
        */
       shrink: [{
-        shrink: ["", se, W, Y]
+        shrink: ["", se, Y, W]
       }],
       /**
        * Order
        * @see https://tailwindcss.com/docs/order
        */
       order: [{
-        order: [je, "first", "last", "none", W, Y]
+        order: [je, "first", "last", "none", Y, W]
       }],
       /**
        * Grid Template Columns
@@ -1205,7 +1205,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/font-size
        */
       "font-size": [{
-        text: ["base", t, dt, lt]
+        text: ["base", t, dt, ot]
       }],
       /**
        * Font Smoothing
@@ -1222,28 +1222,28 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/font-weight
        */
       "font-weight": [{
-        font: [r, kl, ml]
+        font: [r, ko, mo]
       }],
       /**
        * Font Stretch
        * @see https://tailwindcss.com/docs/font-stretch
        */
       "font-stretch": [{
-        "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", _t, W, Y]
+        "font-stretch": ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "normal", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", _t, Y, W]
       }],
       /**
        * Font Family
        * @see https://tailwindcss.com/docs/font-family
        */
       "font-family": [{
-        font: [pl, vl, a]
+        font: [po, vo, a]
       }],
       /**
        * Font Feature Settings
        * @see https://tailwindcss.com/docs/font-feature-settings
        */
       "font-features": [{
-        "font-features": [W, Y]
+        "font-features": [Y, W]
       }],
       /**
        * Font Variant Numeric
@@ -1280,14 +1280,14 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/letter-spacing
        */
       tracking: [{
-        tracking: [n, W, Y]
+        tracking: [n, Y, W]
       }],
       /**
        * Line Clamp
        * @see https://tailwindcss.com/docs/line-clamp
        */
       "line-clamp": [{
-        "line-clamp": [se, "none", W, Y]
+        "line-clamp": [se, "none", Y, W]
       }],
       /**
        * Line Height
@@ -1297,7 +1297,7 @@ const Mo = (e, a) => {
         leading: [
           "none",
           /** Deprecated since Tailwind CSS v4.0.0. @see https://github.com/tailwindlabs/tailwindcss.com/issues/2027#issuecomment-2620152757 */
-          l,
+          o,
           ...T()
         ]
       }],
@@ -1306,7 +1306,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/list-style-image
        */
       "list-image": [{
-        "list-image": ["none", W, Y]
+        "list-image": ["none", Y, W]
       }],
       /**
        * List Style Position
@@ -1320,7 +1320,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/list-style-type
        */
       "list-style-type": [{
-        list: ["disc", "decimal", "none", W, Y]
+        list: ["disc", "decimal", "none", Y, W]
       }],
       /**
        * Text Alignment
@@ -1361,7 +1361,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/text-decoration-thickness
        */
       "text-decoration-thickness": [{
-        decoration: [se, "from-font", "auto", dt, Na, lt]
+        decoration: [se, "from-font", "auto", dt, Na, ot]
       }],
       /**
        * Text Decoration Color
@@ -1375,7 +1375,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/text-underline-offset
        */
       "underline-offset": [{
-        "underline-offset": [se, "auto", W, Y]
+        "underline-offset": [se, "auto", Y, W]
       }],
       /**
        * Text Transform
@@ -1411,14 +1411,14 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/tab-size
        */
       "tab-size": [{
-        tab: [je, W, Y]
+        tab: [je, Y, W]
       }],
       /**
        * Vertical Alignment
        * @see https://tailwindcss.com/docs/vertical-align
        */
       "vertical-align": [{
-        align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", W, Y]
+        align: ["baseline", "top", "middle", "bottom", "text-top", "text-bottom", "sub", "super", Y, W]
       }],
       /**
        * Whitespace
@@ -1453,7 +1453,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/content
        */
       content: [{
-        content: ["none", W, Y]
+        content: ["none", Y, W]
       }],
       // -------------------
       // --- Backgrounds ---
@@ -1508,10 +1508,10 @@ const Mo = (e, a) => {
         bg: ["none", {
           linear: [{
             to: ["t", "tr", "r", "br", "b", "bl", "l", "tl"]
-          }, je, W, Y],
-          radial: ["", W, Y],
-          conic: ["", je, W, Y]
-        }, xl, gl]
+          }, je, Y, W],
+          radial: ["", Y, W],
+          conic: ["", je, Y, W]
+        }, xo, go]
       }],
       /**
        * Background Color
@@ -1525,21 +1525,21 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-from-pos": [{
-        from: ne()
+        from: re()
       }],
       /**
        * Gradient Color Stops Via Position
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-via-pos": [{
-        via: ne()
+        via: re()
       }],
       /**
        * Gradient Color Stops To Position
        * @see https://tailwindcss.com/docs/gradient-color-stops
        */
       "gradient-to-pos": [{
-        to: ne()
+        to: re()
       }],
       /**
        * Gradient Color Stops From
@@ -1570,105 +1570,105 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/border-radius
        */
       rounded: [{
-        rounded: le()
+        rounded: oe()
       }],
       /**
        * Border Radius Start
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-s": [{
-        "rounded-s": le()
+        "rounded-s": oe()
       }],
       /**
        * Border Radius End
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-e": [{
-        "rounded-e": le()
+        "rounded-e": oe()
       }],
       /**
        * Border Radius Top
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-t": [{
-        "rounded-t": le()
+        "rounded-t": oe()
       }],
       /**
        * Border Radius Right
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-r": [{
-        "rounded-r": le()
+        "rounded-r": oe()
       }],
       /**
        * Border Radius Bottom
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-b": [{
-        "rounded-b": le()
+        "rounded-b": oe()
       }],
       /**
        * Border Radius Left
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-l": [{
-        "rounded-l": le()
+        "rounded-l": oe()
       }],
       /**
        * Border Radius Start Start
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-ss": [{
-        "rounded-ss": le()
+        "rounded-ss": oe()
       }],
       /**
        * Border Radius Start End
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-se": [{
-        "rounded-se": le()
+        "rounded-se": oe()
       }],
       /**
        * Border Radius End End
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-ee": [{
-        "rounded-ee": le()
+        "rounded-ee": oe()
       }],
       /**
        * Border Radius End Start
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-es": [{
-        "rounded-es": le()
+        "rounded-es": oe()
       }],
       /**
        * Border Radius Top Left
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-tl": [{
-        "rounded-tl": le()
+        "rounded-tl": oe()
       }],
       /**
        * Border Radius Top Right
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-tr": [{
-        "rounded-tr": le()
+        "rounded-tr": oe()
       }],
       /**
        * Border Radius Bottom Right
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-br": [{
-        "rounded-br": le()
+        "rounded-br": oe()
       }],
       /**
        * Border Radius Bottom Left
        * @see https://tailwindcss.com/docs/border-radius
        */
       "rounded-bl": [{
-        "rounded-bl": le()
+        "rounded-bl": oe()
       }],
       /**
        * Border Width
@@ -1881,14 +1881,14 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/outline-offset
        */
       "outline-offset": [{
-        "outline-offset": [se, W, Y]
+        "outline-offset": [se, Y, W]
       }],
       /**
        * Outline Width
        * @see https://tailwindcss.com/docs/outline-width
        */
       "outline-w": [{
-        outline: ["", se, dt, lt]
+        outline: ["", se, dt, ot]
       }],
       /**
        * Outline Color
@@ -1965,7 +1965,7 @@ const Mo = (e, a) => {
        * @see https://github.com/tailwindlabs/tailwindcss/blob/v4.0.0/packages/tailwindcss/src/utilities.ts#L4158
        */
       "ring-offset-w": [{
-        "ring-offset": [se, lt]
+        "ring-offset": [se, ot]
       }],
       /**
        * Ring Offset Color
@@ -2009,7 +2009,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/opacity
        */
       opacity: [{
-        opacity: [se, W, Y]
+        opacity: [se, Y, W]
       }],
       /**
        * Mix Blend Mode
@@ -2044,7 +2044,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/mask-image
        */
       "mask-image-linear-pos": [{
-        "mask-linear": [se, W, Y]
+        "mask-linear": [se, Y, W]
       }],
       "mask-image-linear-from-pos": [{
         "mask-linear-from": q()
@@ -2131,7 +2131,7 @@ const Mo = (e, a) => {
         "mask-y-to": Z()
       }],
       "mask-image-radial": [{
-        "mask-radial": [W, Y]
+        "mask-radial": [Y, W]
       }],
       "mask-image-radial-from-pos": [{
         "mask-radial-from": q()
@@ -2158,7 +2158,7 @@ const Mo = (e, a) => {
         "mask-radial-at": B()
       }],
       "mask-image-conic-pos": [{
-        "mask-conic": [se, W, Y]
+        "mask-conic": [se, Y, W]
       }],
       "mask-image-conic-from-pos": [{
         "mask-conic-from": q()
@@ -2219,7 +2219,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/mask-image
        */
       "mask-image": [{
-        mask: ["none", W, Y]
+        mask: ["none", Y, W]
       }],
       // ---------------
       // --- Filters ---
@@ -2233,8 +2233,8 @@ const Mo = (e, a) => {
           // Deprecated since Tailwind CSS v3.0.0
           "",
           "none",
-          W,
-          Y
+          Y,
+          W
         ]
       }],
       /**
@@ -2249,14 +2249,14 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/brightness
        */
       brightness: [{
-        brightness: [se, W, Y]
+        brightness: [se, Y, W]
       }],
       /**
        * Contrast
        * @see https://tailwindcss.com/docs/contrast
        */
       contrast: [{
-        contrast: [se, W, Y]
+        contrast: [se, Y, W]
       }],
       /**
        * Drop Shadow
@@ -2284,35 +2284,35 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/grayscale
        */
       grayscale: [{
-        grayscale: ["", se, W, Y]
+        grayscale: ["", se, Y, W]
       }],
       /**
        * Hue Rotate
        * @see https://tailwindcss.com/docs/hue-rotate
        */
       "hue-rotate": [{
-        "hue-rotate": [se, W, Y]
+        "hue-rotate": [se, Y, W]
       }],
       /**
        * Invert
        * @see https://tailwindcss.com/docs/invert
        */
       invert: [{
-        invert: ["", se, W, Y]
+        invert: ["", se, Y, W]
       }],
       /**
        * Saturate
        * @see https://tailwindcss.com/docs/saturate
        */
       saturate: [{
-        saturate: [se, W, Y]
+        saturate: [se, Y, W]
       }],
       /**
        * Sepia
        * @see https://tailwindcss.com/docs/sepia
        */
       sepia: [{
-        sepia: ["", se, W, Y]
+        sepia: ["", se, Y, W]
       }],
       /**
        * Backdrop Filter
@@ -2323,8 +2323,8 @@ const Mo = (e, a) => {
           // Deprecated since Tailwind CSS v3.0.0
           "",
           "none",
-          W,
-          Y
+          Y,
+          W
         ]
       }],
       /**
@@ -2339,56 +2339,56 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/backdrop-brightness
        */
       "backdrop-brightness": [{
-        "backdrop-brightness": [se, W, Y]
+        "backdrop-brightness": [se, Y, W]
       }],
       /**
        * Backdrop Contrast
        * @see https://tailwindcss.com/docs/backdrop-contrast
        */
       "backdrop-contrast": [{
-        "backdrop-contrast": [se, W, Y]
+        "backdrop-contrast": [se, Y, W]
       }],
       /**
        * Backdrop Grayscale
        * @see https://tailwindcss.com/docs/backdrop-grayscale
        */
       "backdrop-grayscale": [{
-        "backdrop-grayscale": ["", se, W, Y]
+        "backdrop-grayscale": ["", se, Y, W]
       }],
       /**
        * Backdrop Hue Rotate
        * @see https://tailwindcss.com/docs/backdrop-hue-rotate
        */
       "backdrop-hue-rotate": [{
-        "backdrop-hue-rotate": [se, W, Y]
+        "backdrop-hue-rotate": [se, Y, W]
       }],
       /**
        * Backdrop Invert
        * @see https://tailwindcss.com/docs/backdrop-invert
        */
       "backdrop-invert": [{
-        "backdrop-invert": ["", se, W, Y]
+        "backdrop-invert": ["", se, Y, W]
       }],
       /**
        * Backdrop Opacity
        * @see https://tailwindcss.com/docs/backdrop-opacity
        */
       "backdrop-opacity": [{
-        "backdrop-opacity": [se, W, Y]
+        "backdrop-opacity": [se, Y, W]
       }],
       /**
        * Backdrop Saturate
        * @see https://tailwindcss.com/docs/backdrop-saturate
        */
       "backdrop-saturate": [{
-        "backdrop-saturate": [se, W, Y]
+        "backdrop-saturate": [se, Y, W]
       }],
       /**
        * Backdrop Sepia
        * @see https://tailwindcss.com/docs/backdrop-sepia
        */
       "backdrop-sepia": [{
-        "backdrop-sepia": ["", se, W, Y]
+        "backdrop-sepia": ["", se, Y, W]
       }],
       // --------------
       // --- Tables ---
@@ -2443,7 +2443,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/transition-property
        */
       transition: [{
-        transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", W, Y]
+        transition: ["", "all", "colors", "opacity", "shadow", "transform", "none", Y, W]
       }],
       /**
        * Transition Behavior
@@ -2457,28 +2457,28 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/transition-duration
        */
       duration: [{
-        duration: [se, "initial", W, Y]
+        duration: [se, "initial", Y, W]
       }],
       /**
        * Transition Timing Function
        * @see https://tailwindcss.com/docs/transition-timing-function
        */
       ease: [{
-        ease: ["linear", "initial", S, W, Y]
+        ease: ["linear", "initial", S, Y, W]
       }],
       /**
        * Transition Delay
        * @see https://tailwindcss.com/docs/transition-delay
        */
       delay: [{
-        delay: [se, W, Y]
+        delay: [se, Y, W]
       }],
       /**
        * Animation
        * @see https://tailwindcss.com/docs/animation
        */
       animate: [{
-        animate: ["none", f, W, Y]
+        animate: ["none", f, Y, W]
       }],
       // ------------------
       // --- Transforms ---
@@ -2495,7 +2495,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/perspective
        */
       perspective: [{
-        perspective: [F, W, Y]
+        perspective: [F, Y, W]
       }],
       /**
        * Perspective Origin
@@ -2509,28 +2509,28 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/rotate
        */
       rotate: [{
-        rotate: oe()
+        rotate: le()
       }],
       /**
        * Rotate X
        * @see https://tailwindcss.com/docs/rotate
        */
       "rotate-x": [{
-        "rotate-x": oe()
+        "rotate-x": le()
       }],
       /**
        * Rotate Y
        * @see https://tailwindcss.com/docs/rotate
        */
       "rotate-y": [{
-        "rotate-y": oe()
+        "rotate-y": le()
       }],
       /**
        * Rotate Z
        * @see https://tailwindcss.com/docs/rotate
        */
       "rotate-z": [{
-        "rotate-z": oe()
+        "rotate-z": le()
       }],
       /**
        * Scale
@@ -2591,7 +2591,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/transform
        */
       transform: [{
-        transform: [W, Y, "", "none", "gpu", "cpu"]
+        transform: [Y, W, "", "none", "gpu", "cpu"]
       }],
       /**
        * Transform Origin
@@ -2657,7 +2657,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/zoom
        */
       zoom: [{
-        zoom: [je, W, Y]
+        zoom: [je, Y, W]
       }],
       // ---------------------
       // --- Interactivity ---
@@ -2695,7 +2695,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/cursor
        */
       cursor: [{
-        cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", W, Y]
+        cursor: ["auto", "default", "pointer", "wait", "text", "move", "help", "not-allowed", "none", "context-menu", "progress", "cell", "crosshair", "vertical-text", "alias", "copy", "no-drop", "grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", Y, W]
       }],
       /**
        * Field Sizing
@@ -2973,7 +2973,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/will-change
        */
       "will-change": [{
-        "will-change": ["auto", "scroll", "contents", "transform", W, Y]
+        "will-change": ["auto", "scroll", "contents", "transform", Y, W]
       }],
       // -----------
       // --- SVG ---
@@ -2990,7 +2990,7 @@ const Mo = (e, a) => {
        * @see https://tailwindcss.com/docs/stroke-width
        */
       "stroke-w": [{
-        stroke: [se, dt, lt, fl]
+        stroke: [se, dt, ot, fo]
       }],
       /**
        * Stroke
@@ -3097,9 +3097,9 @@ const Mo = (e, a) => {
     postfixLookupClassGroups: ["container-type"],
     orderSensitiveModifiers: ["*", "**", "after", "backdrop", "before", "details-content", "file", "first-letter", "first-line", "marker", "placeholder", "selection"]
   };
-}, Cl = /* @__PURE__ */ qo($l);
+}, Co = /* @__PURE__ */ Zl($o);
 function ee(...e) {
-  return Cl(fr(e));
+  return Co(fr(e));
 }
 const gc = /* @__PURE__ */ fe({
   name: "FdIcon",
@@ -3117,13 +3117,13 @@ const gc = /* @__PURE__ */ fe({
       md: 16,
       lg: 20
     }, t = y(() => typeof e.size == "number" ? e.size : a[e.size]);
-    return (r, n) => (o(), L(Le(e.icon), {
+    return (r, n) => (l(), L(Le(e.icon), {
       size: t.value,
       class: X(s(ee)("inline-block shrink-0 align-middle", e.spin && "animate-spin", e.class)),
       "aria-hidden": "true"
     }, null, 8, ["size", "class"]));
   }
-}), Sl = ["width", "height"], zl = ["stroke-width"], Tl = ["stroke", "stroke-width"], Ml = ["r"], Dl = /* @__PURE__ */ fe({
+}), So = ["width", "height"], zo = ["stroke-width"], To = ["stroke", "stroke-width"], Mo = ["r"], Do = /* @__PURE__ */ fe({
   name: "FdSpinner",
   __name: "FdSpinner",
   props: {
@@ -3132,7 +3132,7 @@ const gc = /* @__PURE__ */ fe({
   },
   setup(e) {
     const a = `fd-spin-${tn().replace(/[^a-zA-Z0-9_-]/g, "")}`, t = y(() => e.size === "xs" ? 13 : e.size === "sm" ? 15 : e.size === "lg" ? 28 : 20), r = y(() => e.size === "xs" || e.size === "sm" ? 2.4 : e.size === "lg" ? 2.2 : 2.3);
-    return (n, l) => (o(), m("svg", {
+    return (n, o) => (l(), m("svg", {
       width: t.value,
       height: t.value,
       viewBox: "0 0 24 24",
@@ -3147,7 +3147,7 @@ const gc = /* @__PURE__ */ fe({
           y1: "0%",
           x2: "100%",
           y2: "100%"
-        }, [...l[0] || (l[0] = [
+        }, [...o[0] || (o[0] = [
           h("stop", {
             offset: "0%",
             "stop-color": "currentColor",
@@ -3172,31 +3172,31 @@ const gc = /* @__PURE__ */ fe({
         stroke: "currentColor",
         "stroke-width": r.value,
         "stroke-opacity": "0.16"
-      }, null, 8, zl),
+      }, null, 8, zo),
       h("path", {
         d: "M12 3a9 9 0 0 1 8.485 6",
         stroke: `url(#${a})`,
         "stroke-width": r.value,
         "stroke-linecap": "round"
-      }, null, 8, Tl),
+      }, null, 8, To),
       h("circle", {
         cx: "12",
         cy: "3",
         r: r.value / 2,
         fill: "currentColor"
-      }, null, 8, Ml)
-    ], 10, Sl));
+      }, null, 8, Mo)
+    ], 10, So));
   }
 }), Oe = (e, a) => {
   const t = e.__vccOpts || e;
   for (const [r, n] of a)
     t[r] = n;
   return t;
-}, Dr = /* @__PURE__ */ Oe(Dl, [["__scopeId", "data-v-da358654"]]), Ia = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Oa = fr, Zt = (e, a) => (t) => {
+}, Dr = /* @__PURE__ */ Oe(Do, [["__scopeId", "data-v-da358654"]]), Ia = (e) => typeof e == "boolean" ? `${e}` : e === 0 ? "0" : e, Oa = fr, Zt = (e, a) => (t) => {
   var r;
   if (a?.variants == null) return Oa(e, t?.class, t?.className);
-  const { variants: n, defaultVariants: l } = a, d = Object.keys(n).map((c) => {
-    const v = t?.[c], g = l?.[c];
+  const { variants: n, defaultVariants: o } = a, d = Object.keys(n).map((c) => {
+    const v = t?.[c], g = o?.[c];
     if (v === null) return null;
     const b = Ia(v) || Ia(g);
     return n[c][b];
@@ -3208,10 +3208,10 @@ const gc = /* @__PURE__ */ fe({
     return Object.entries(V).every((D) => {
       let [F, M] = D;
       return Array.isArray(M) ? M.includes({
-        ...l,
+        ...o,
         ...u
       }[F]) : {
-        ...l,
+        ...o,
         ...u
       }[F] === M;
     }) ? [
@@ -3221,7 +3221,7 @@ const gc = /* @__PURE__ */ fe({
     ] : c;
   }, []);
   return Oa(e, d, i, t?.class, t?.className);
-}, Fl = ["type", "disabled", "aria-busy", "data-fd-button-variant"], Pl = {
+}, Fo = ["type", "disabled", "aria-busy", "data-fd-button-variant"], Po = {
   key: 0,
   class: "pointer-events-none absolute inset-0 inline-flex items-center justify-center",
   "aria-hidden": "true"
@@ -3294,7 +3294,7 @@ const gc = /* @__PURE__ */ fe({
           block: !1
         }
       }
-    ), r = a, n = Re(), l = y(
+    ), r = a, n = Re(), o = y(
       () => ee(t({ variant: e.variant, size: e.size, block: e.block }), e.loading && "relative cursor-wait", n.class)
     ), d = y(() => {
       const { class: i, ...c } = n;
@@ -3307,12 +3307,12 @@ const gc = /* @__PURE__ */ fe({
       }
       r("click", i);
     }
-    return (i, c) => (o(), m("button", Ve(d.value, {
+    return (i, c) => (l(), m("button", Ve(d.value, {
       type: e.nativeType,
       disabled: e.disabled || e.loading,
       "aria-busy": e.loading || void 0,
       "data-fd-button-variant": e.variant,
-      class: l.value,
+      class: o.value,
       onClick: u
     }), [
       h("span", {
@@ -3320,18 +3320,18 @@ const gc = /* @__PURE__ */ fe({
       }, [
         ae(i.$slots, "default")
       ], 2),
-      e.loading ? (o(), m("span", Pl, [
+      e.loading ? (l(), m("span", Po, [
         z(Dr, { size: "sm" })
       ])) : I("", !0)
-    ], 16, Fl));
+    ], 16, Fo));
   }
-}), Al = {
+}), Ao = {
   key: 0,
   class: "inline-flex shrink-0 items-center text-[var(--fd-text-muted)]"
-}, Vl = ["aria-invalid", "type", "value", "placeholder", "disabled", "readonly", "maxlength", "autocomplete"], El = {
+}, Vo = ["aria-invalid", "type", "value", "placeholder", "disabled", "readonly", "maxlength", "autocomplete"], Eo = {
   key: 2,
   class: "shrink-0 text-[11px] tabular-nums text-[var(--fd-text-muted)]"
-}, Bl = {
+}, Bo = {
   key: 3,
   class: "inline-flex shrink-0 items-center text-[var(--fd-text-muted)]"
 }, Fr = /* @__PURE__ */ fe({
@@ -3383,7 +3383,7 @@ const gc = /* @__PURE__ */ fe({
           disabled: !1
         }
       }
-    ), n = Pe(e, "modelValue"), l = t, d = Re(), u = da("inputEl"), i = ce(!1);
+    ), n = Pe(e, "modelValue"), o = t, d = Re(), u = da("inputEl"), i = ce(!1);
     let c = !1;
     const v = y(() => n.value === void 0 || n.value === null ? "" : String(n.value)), g = y(() => e.clearable && !e.disabled && !e.readonly && v.value.length > 0), b = y(
       () => ee(
@@ -3410,13 +3410,13 @@ const gc = /* @__PURE__ */ fe({
       n.value = k.value;
     }
     function f() {
-      n.value = "", l("clear"), u.value?.focus();
+      n.value = "", o("clear"), u.value?.focus();
     }
     function p(T) {
-      i.value = !0, l("focus", T);
+      i.value = !0, o("focus", T);
     }
     function x(T) {
-      i.value = !1, l("blur", T);
+      i.value = !1, o("blur", T);
     }
     function B() {
       u.value?.focus();
@@ -3427,10 +3427,10 @@ const gc = /* @__PURE__ */ fe({
     function E() {
       u.value?.select();
     }
-    return a({ focus: B, blur: P, select: E, el: u }), (T, k) => (o(), m("div", {
+    return a({ focus: B, blur: P, select: E, el: u }), (T, k) => (l(), m("div", {
       class: X(b.value)
     }, [
-      T.$slots.prefix ? (o(), m("span", Al, [
+      T.$slots.prefix ? (l(), m("span", Ao, [
         ae(T.$slots, "prefix")
       ])) : I("", !0),
       h("input", Ve({
@@ -3451,9 +3451,9 @@ const gc = /* @__PURE__ */ fe({
         onInput: F,
         onFocus: p,
         onBlur: x,
-        onKeydown: k[0] || (k[0] = (C) => l("keydown", C))
-      }), null, 16, Vl),
-      g.value ? (o(), m("button", {
+        onKeydown: k[0] || (k[0] = (C) => o("keydown", C))
+      }), null, 16, Vo),
+      g.value ? (l(), m("button", {
         key: 1,
         type: "button",
         tabindex: "-1",
@@ -3468,8 +3468,8 @@ const gc = /* @__PURE__ */ fe({
           "aria-hidden": "true"
         })
       ], 32)) : I("", !0),
-      e.showCount && e.maxlength ? (o(), m("span", El, A(v.value.length) + "/" + A(e.maxlength), 1)) : I("", !0),
-      T.$slots.suffix ? (o(), m("span", Bl, [
+      e.showCount && e.maxlength ? (l(), m("span", Eo, A(v.value.length) + "/" + A(e.maxlength), 1)) : I("", !0),
+      T.$slots.suffix ? (l(), m("span", Bo, [
         ae(T.$slots, "suffix")
       ])) : I("", !0)
     ], 2));
@@ -3509,15 +3509,15 @@ const gc = /* @__PURE__ */ fe({
           size: "md"
         }
       }
-    ), r = a, n = Re(), l = y(() => e.variant ? e.variant : e.tone === "neutral" ? "default" : e.tone ?? "default"), d = y(
-      () => ee(t({ variant: l.value, size: e.size }), n.class)
+    ), r = a, n = Re(), o = y(() => e.variant ? e.variant : e.tone === "neutral" ? "default" : e.tone ?? "default"), d = y(
+      () => ee(t({ variant: o.value, size: e.size }), n.class)
     ), u = y(() => {
       const { class: i, ...c } = n;
       return c;
     });
-    return (i, c) => (o(), m("span", Ve(u.value, { class: d.value }), [
+    return (i, c) => (l(), m("span", Ve(u.value, { class: d.value }), [
       ae(i.$slots, "default"),
-      e.closable ? (o(), m("button", {
+      e.closable ? (l(), m("button", {
         key: 0,
         type: "button",
         "aria-label": "移除标签",
@@ -3560,28 +3560,28 @@ const gc = /* @__PURE__ */ fe({
           variant: "danger"
         }
       }
-    ), t = Re(), r = an(), n = y(() => !!r.default), l = y(() => e.dot ? "" : typeof e.value == "number" && typeof e.max == "number" && e.value > e.max ? `${e.max}+` : e.value !== void 0 && e.value !== null ? String(e.value) : ""), d = y(() => !e.hidden && (e.dot || l.value !== ""));
-    return (u, i) => n.value ? (o(), m("span", Ve({ key: 0 }, s(t), {
+    ), t = Re(), r = an(), n = y(() => !!r.default), o = y(() => e.dot ? "" : typeof e.value == "number" && typeof e.max == "number" && e.value > e.max ? `${e.max}+` : e.value !== void 0 && e.value !== null ? String(e.value) : ""), d = y(() => !e.hidden && (e.dot || o.value !== ""));
+    return (u, i) => n.value ? (l(), m("span", Ve({ key: 0 }, s(t), {
       class: s(ee)("relative inline-flex align-middle", s(t).class)
     }), [
       ae(u.$slots, "default"),
-      d.value ? (o(), m("sup", {
+      d.value ? (l(), m("sup", {
         key: 0,
         class: X(s(ee)(
           s(a)({ variant: e.variant }),
           "pointer-events-none absolute -top-1 -right-1 z-[1] translate-x-1/4 -translate-y-1/4 ring-2 ring-[var(--fd-bg-surface)]",
           e.dot ? "h-2 w-2 p-0" : "min-w-[16px] h-4 px-1 text-[10px] tabular-nums"
         ))
-      }, A(l.value), 3)) : I("", !0)
-    ], 16)) : d.value ? (o(), m("span", Ve({ key: 1 }, s(t), {
+      }, A(o.value), 3)) : I("", !0)
+    ], 16)) : d.value ? (l(), m("span", Ve({ key: 1 }, s(t), {
       class: s(ee)(
         s(a)({ variant: e.variant }),
         e.dot ? "h-2 w-2 p-0" : "min-w-[18px] h-[18px] px-1.5 text-[11px] tabular-nums",
         s(t).class
       )
-    }), A(l.value), 17)) : I("", !0);
+    }), A(o.value), 17)) : I("", !0);
   }
-}), Rl = {
+}), Ro = {
   key: 0,
   class: "text-[length:var(--fd-font-size-sm)] text-[var(--fd-text-primary)] select-none"
 }, pc = /* @__PURE__ */ fe({
@@ -3602,7 +3602,7 @@ const gc = /* @__PURE__ */ fe({
   }),
   emits: /* @__PURE__ */ he(["change"], ["update:modelValue"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "modelValue"), r = a, n = Re(), l = y(() => {
+    const t = Pe(e, "modelValue"), r = a, n = Re(), o = y(() => {
       const { class: v, ...g } = n;
       return g;
     }), d = y(() => t.value === e.activeValue);
@@ -3611,10 +3611,10 @@ const gc = /* @__PURE__ */ fe({
       t.value = g, r("change", g);
     }
     const i = y(() => d.value ? e.activeText : e.inactiveText), c = y(() => e.ariaLabel ?? n["aria-label"] ?? (i.value || void 0));
-    return (v, g) => (o(), m("span", {
+    return (v, g) => (l(), m("span", {
       class: X(s(ee)("fd-ui-switch inline-flex items-center gap-1.5 align-middle", s(n).class))
     }, [
-      z(s(kn), Ve(l.value, {
+      z(s(kn), Ve(o.value, {
         "model-value": d.value,
         disabled: e.disabled,
         "aria-label": c.value,
@@ -3637,14 +3637,14 @@ const gc = /* @__PURE__ */ fe({
         ]),
         _: 1
       }, 16, ["model-value", "disabled", "aria-label", "class"]),
-      i.value || v.$slots.default ? (o(), m("span", Rl, [
+      i.value || v.$slots.default ? (l(), m("span", Ro, [
         ae(v.$slots, "default", {}, () => [
           _(A(i.value), 1)
         ])
       ])) : I("", !0)
     ], 2));
   }
-}), Nl = {
+}), No = {
   key: 0,
   class: "leading-snug"
 }, yc = /* @__PURE__ */ fe({
@@ -3661,21 +3661,21 @@ const gc = /* @__PURE__ */ fe({
   }),
   emits: /* @__PURE__ */ he(["change"], ["update:modelValue"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "modelValue"), r = a, n = Re(), l = y(() => {
+    const t = Pe(e, "modelValue"), r = a, n = Re(), o = y(() => {
       const { class: i, ...c } = n;
       return c;
     }), d = y(() => t.value === !0 || t.value === "indeterminate");
     function u(i) {
       t.value = i, r("change", i);
     }
-    return (i, c) => (o(), m("label", {
+    return (i, c) => (l(), m("label", {
       class: X(s(ee)(
         "fd-ui-checkbox inline-flex items-center gap-1.5 font-sans text-[length:var(--fd-font-size-sm)] text-[var(--fd-text-secondary)] select-none",
         e.disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer",
         s(n).class
       ))
     }, [
-      z(s($n), Ve(l.value, {
+      z(s($n), Ve(o.value, {
         "model-value": t.value,
         disabled: e.disabled,
         class: s(ee)(
@@ -3690,12 +3690,12 @@ const gc = /* @__PURE__ */ fe({
         default: $(() => [
           z(s(Cn), { class: "inline-flex items-center justify-center text-current" }, {
             default: $(() => [
-              t.value === "indeterminate" ? (o(), L(s(ca), {
+              t.value === "indeterminate" ? (l(), L(s(ca), {
                 key: 0,
                 size: e.size === "sm" ? 10 : 12,
                 "stroke-width": 2.5,
                 "aria-hidden": "true"
-              }, null, 8, ["size"])) : (o(), L(s(gt), {
+              }, null, 8, ["size"])) : (l(), L(s(gt), {
                 key: 1,
                 size: e.size === "sm" ? 10 : 12,
                 "stroke-width": 2.5,
@@ -3707,15 +3707,15 @@ const gc = /* @__PURE__ */ fe({
         ]),
         _: 1
       }, 16, ["model-value", "disabled", "class"]),
-      e.label || i.$slots.default ? (o(), m("span", Nl, [
+      e.label || i.$slots.default ? (l(), m("span", No, [
         ae(i.$slots, "default", {}, () => [
           _(A(e.label), 1)
         ])
       ])) : I("", !0)
     ], 2));
   }
-}), na = /* @__PURE__ */ Symbol("fd-modal-overlay-layer"), Il = 2100, Ol = 2200, Ll = 2300, La = 2500, kt = [];
-function Ul(e) {
+}), na = /* @__PURE__ */ Symbol("fd-modal-overlay-layer"), Io = 2100, Oo = 2200, Lo = 2300, La = 2500, kt = [];
+function Uo(e) {
   kt.push(e);
 }
 function Ua(e) {
@@ -3726,12 +3726,12 @@ function Pr() {
   return kt.length === 0 ? 0 : Math.max(...kt);
 }
 function ha(e, a) {
-  const t = ua(na, null), r = y(() => t ? t.modalZIndex.value + 20 : Ll);
+  const t = ua(na, null), r = y(() => t ? t.modalZIndex.value + 20 : Lo);
   let n = null;
   return Ee(
     [e, r],
-    ([l, d]) => {
-      n !== null && (!l || n !== d) && (Ua(n), n = null), l && n === null && (Ul(d), n = d);
+    ([o, d]) => {
+      n !== null && (!o || n !== d) && (Ua(n), n = null), o && n === null && (Uo(d), n = d);
     },
     { immediate: !0 }
   ), jt(() => {
@@ -3741,24 +3741,24 @@ function ha(e, a) {
     portalTarget: a
   }), { modalZIndex: r };
 }
-function jl(e) {
+function jo(e) {
   const a = e?.closest("[data-fd-theme-mode], [data-fd-theme]"), t = e?.ownerDocument;
   return a && a !== t?.documentElement && a !== t?.body ? a : "body";
 }
 function Qe(e, a, t) {
   const r = ua(na, null), n = y(() => {
     const d = a?.();
-    return d !== void 0 ? d : r?.portalTarget.value || jl(t?.());
-  }), l = y(() => {
+    return d !== void 0 ? d : r?.portalTarget.value || jo(t?.());
+  }), o = y(() => {
     const d = r?.modalZIndex.value ?? 0;
-    return e === "tooltip" ? d > 0 ? Math.max(La, d + 15) : La : e === "popover" ? d > 0 ? d + 12 : Ol : d > 0 ? d + 10 : Il;
+    return e === "tooltip" ? d > 0 ? Math.max(La, d + 15) : La : e === "popover" ? d > 0 ? d + 12 : Oo : d > 0 ? d + 10 : Io;
   });
-  return { portalTarget: n, zIndex: l };
+  return { portalTarget: n, zIndex: o };
 }
-const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-text-muted)]" }, Yl = { class: "min-w-0 flex-1 inline-flex items-center gap-1.5" }, Wl = {
+const Ho = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-text-muted)]" }, Wo = { class: "min-w-0 flex-1 inline-flex items-center gap-1.5" }, Yo = {
   key: 0,
   class: "shrink-0 px-1 py-0.5 rounded-[var(--fd-radius-xs)] bg-[var(--fd-primary-soft)] text-[var(--fd-tag-text)] text-[10px] leading-none font-medium"
-}, Gl = { class: "min-w-0 flex-1 inline-flex items-center gap-1.5" }, Kl = {
+}, Go = { class: "min-w-0 flex-1 inline-flex items-center gap-1.5" }, Ko = {
   key: 0,
   class: "shrink-0 px-1 py-0.5 rounded-[var(--fd-radius-xs)] bg-[var(--fd-primary-soft)] text-[var(--fd-tag-text)] text-[10px] leading-none font-medium"
 }, Ft = "__FD_SELECT_EMPTY__", yt = /* @__PURE__ */ fe({
@@ -3780,7 +3780,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
   }),
   emits: /* @__PURE__ */ he(["change", "clear"], ["update:modelValue"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "modelValue"), r = a, n = Re(), { portalTarget: l, zIndex: d } = Qe("dropdown", () => e.to), u = y(() => {
+    const t = Pe(e, "modelValue"), r = a, n = Re(), { portalTarget: o, zIndex: d } = Qe("dropdown", () => e.to), u = y(() => {
       const { class: S, ...f } = n;
       return f;
     }), i = y(
@@ -3802,7 +3802,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
     function M(S) {
       S.preventDefault(), S.stopPropagation(), t.value = "", r("clear"), r("change", "");
     }
-    return (S, f) => (o(), L(s(Sn), {
+    return (S, f) => (l(), L(s(Sn), {
       "model-value": g.value,
       disabled: e.disabled,
       "onUpdate:modelValue": F
@@ -3831,8 +3831,8 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
               ]),
               _: 1
             }, 8, ["placeholder"]),
-            h("span", Hl, [
-              b.value ? (o(), m("span", {
+            h("span", Ho, [
+              b.value ? (l(), m("span", {
                 key: 0,
                 role: "button",
                 tabindex: "-1",
@@ -3856,7 +3856,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
           ]),
           _: 1
         }, 16, ["class"]),
-        z(s(Mn), { to: s(l) }, {
+        z(s(Mn), { to: s(o) }, {
           default: $(() => [
             z(s(Dn), {
               position: "popper",
@@ -3873,7 +3873,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
               default: $(() => [
                 z(s(Fn), { class: "p-1 max-h-[256px] overflow-y-auto" }, {
                   default: $(() => [
-                    e.groups.length > 0 ? (o(!0), m(te, { key: 0 }, ue(e.groups, (p) => (o(), L(s(Pn), {
+                    e.groups.length > 0 ? (l(!0), m(te, { key: 0 }, ue(e.groups, (p) => (l(), L(s(Pn), {
                       key: p.label,
                       class: "mb-1 last:mb-0"
                     }, {
@@ -3884,21 +3884,21 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                           ]),
                           _: 2
                         }, 1024),
-                        (o(!0), m(te, null, ue(p.options, (x) => (o(), L(s(Ta), {
+                        (l(!0), m(te, null, ue(p.options, (x) => (l(), L(s(Ta), {
                           key: String(x.value),
                           value: x.value === "" ? Ft : String(x.value),
                           disabled: x.disabled,
                           class: "box-border relative flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[var(--fd-radius-sm)] outline-none select-none cursor-pointer text-[var(--fd-text-primary)] data-[highlighted]:bg-[var(--fd-primary-soft)] data-[highlighted]:text-[var(--accent-foreground)] data-[state=checked]:font-medium data-[disabled]:pointer-events-none data-[disabled]:opacity-45"
                         }, {
                           default: $(() => [
-                            h("span", Yl, [
+                            h("span", Wo, [
                               z(s(Ma), { class: "truncate" }, {
                                 default: $(() => [
                                   _(A(x.label), 1)
                                 ]),
                                 _: 2
                               }, 1024),
-                              x.badge ? (o(), m("span", Wl, A(x.badge), 1)) : I("", !0)
+                              x.badge ? (l(), m("span", Yo, A(x.badge), 1)) : I("", !0)
                             ]),
                             z(s(Da), { class: "inline-flex shrink-0 items-center text-[var(--accent-foreground)]" }, {
                               default: $(() => [
@@ -3914,21 +3914,21 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                         }, 1032, ["value", "disabled"]))), 128))
                       ]),
                       _: 2
-                    }, 1024))), 128)) : (o(!0), m(te, { key: 1 }, ue(e.options, (p) => (o(), L(s(Ta), {
+                    }, 1024))), 128)) : (l(!0), m(te, { key: 1 }, ue(e.options, (p) => (l(), L(s(Ta), {
                       key: String(p.value),
                       value: p.value === "" ? Ft : String(p.value),
                       disabled: p.disabled,
                       class: "box-border relative flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-[var(--fd-radius-sm)] outline-none select-none cursor-pointer text-[var(--fd-text-primary)] data-[highlighted]:bg-[var(--fd-primary-soft)] data-[highlighted]:text-[var(--accent-foreground)] data-[state=checked]:font-medium data-[disabled]:pointer-events-none data-[disabled]:opacity-45"
                     }, {
                       default: $(() => [
-                        h("span", Gl, [
+                        h("span", Go, [
                           z(s(Ma), { class: "truncate" }, {
                             default: $(() => [
                               _(A(p.label), 1)
                             ]),
                             _: 2
                           }, 1024),
-                          p.badge ? (o(), m("span", Kl, A(p.badge), 1)) : I("", !0)
+                          p.badge ? (l(), m("span", Ko, A(p.badge), 1)) : I("", !0)
                         ]),
                         z(s(Da), { class: "inline-flex shrink-0 items-center text-[var(--accent-foreground)]" }, {
                           default: $(() => [
@@ -3955,10 +3955,10 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
       _: 1
     }, 8, ["model-value", "disabled"]));
   }
-}), Zl = ["id", "name", "disabled", "aria-expanded"], ql = { class: "flex flex-1 flex-wrap items-center gap-1 min-w-0 overflow-hidden" }, Xl = { class: "truncate" }, Jl = ["onClick"], Ql = {
+}), Zo = ["id", "name", "disabled", "aria-expanded"], qo = { class: "flex flex-1 flex-wrap items-center gap-1 min-w-0 overflow-hidden" }, Xo = { class: "truncate" }, Jo = ["onClick"], Qo = {
   key: 0,
   class: "inline-flex items-center h-[18px] px-1.5 rounded-[var(--fd-radius-xs)] bg-[var(--fd-primary-soft)] text-[var(--fd-tag-text)] text-[11px] font-medium leading-none"
-}, _l = {
+}, _o = {
   key: 2,
   class: "truncate text-[var(--fd-text-primary)]"
 }, es = {
@@ -3970,10 +3970,10 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
 }, rs = ["value"], ns = {
   key: 2,
   class: "flex items-center justify-center gap-1.5 py-6 text-[length:var(--fd-font-size-xs)] text-[var(--fd-text-muted)]"
-}, os = {
+}, ls = {
   key: 3,
   class: "py-6 text-center text-[length:var(--fd-font-size-xs)] text-[var(--fd-text-muted)]"
-}, ls = ["aria-multiselectable"], ss = {
+}, os = ["aria-multiselectable"], ss = {
   key: 0,
   class: "flex items-center h-full px-2 text-[11px] font-semibold text-[var(--fd-text-muted)] select-none"
 }, is = ["aria-selected", "aria-disabled", "onClick", "onMouseenter"], ds = { class: "flex-1 min-w-0 truncate" }, xc = /* @__PURE__ */ fe({
@@ -4006,11 +4006,11 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
   },
   emits: ["update:modelValue", "change", "visible-change", "clear"],
   setup(e, { expose: a, emit: t }) {
-    const r = e, n = t, l = Re(), { portalTarget: d, zIndex: u } = Qe("dropdown", () => r.to), i = Te(!1), c = Te(""), v = Te(-1), g = Te(null), b = Te(null), V = Te(null), D = Te(null), F = Te(0), M = y(() => {
-      const R = [], J = (ne) => {
-        for (const le of ne) {
-          const be = Array.isArray(le.options) ? le.options : Array.isArray(le.children) && le.children.length > 0 ? le.children : null;
-          be ? J(be) : R.push(le);
+    const r = e, n = t, o = Re(), { portalTarget: d, zIndex: u } = Qe("dropdown", () => r.to), i = Te(!1), c = Te(""), v = Te(-1), g = Te(null), b = Te(null), V = Te(null), D = Te(null), F = Te(0), M = y(() => {
+      const R = [], J = (re) => {
+        for (const oe of re) {
+          const be = Array.isArray(oe.options) ? oe.options : Array.isArray(oe.children) && oe.children.length > 0 ? oe.children : null;
+          be ? J(be) : R.push(oe);
         }
       };
       return J(r.options || []), R;
@@ -4020,22 +4020,22 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
         J.value !== void 0 && J.value !== null && R.set(String(J.value), String(J.label ?? J.value));
       return R;
     }), f = y(() => {
-      const R = c.value.trim(), J = !r.filterMethod && !r.remoteMethod && r.filterable ? R.toLowerCase() : "", ne = [];
-      let le = 0, be = !1;
+      const R = c.value.trim(), J = !r.filterMethod && !r.remoteMethod && r.filterable ? R.toLowerCase() : "", re = [];
+      let oe = 0, be = !1;
       for (const xe of r.options || []) {
         const U = Array.isArray(xe.options) ? xe.options : Array.isArray(xe.children) && xe.children.length > 0 ? xe.children : null;
         if (U) {
           const q = U.filter((G) => (R && (String(G.value ?? "") === R || String(G.label ?? "") === R) && (be = !0), J ? `${G.label ?? ""} ${G.value ?? ""}`.toLowerCase().includes(J) : !0));
           if (q.length > 0) {
-            ne.push({
+            re.push({
               kind: "group",
-              key: `g:${le++}:${String(xe.label ?? "")}`,
+              key: `g:${oe++}:${String(xe.label ?? "")}`,
               label: String(xe.label ?? "")
             });
             for (const G of q)
-              ne.push({
+              re.push({
                 kind: "option",
-                key: `o:${le++}:${String(G.value ?? "")}`,
+                key: `o:${oe++}:${String(G.value ?? "")}`,
                 label: String(G.label ?? G.value ?? ""),
                 option: G
               });
@@ -4043,20 +4043,20 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
         } else {
           if (R && (String(xe.value ?? "") === R || String(xe.label ?? "") === R) && (be = !0), J && !`${xe.label ?? ""} ${xe.value ?? ""}`.toLowerCase().includes(J))
             continue;
-          ne.push({
+          re.push({
             kind: "option",
-            key: `o:${le++}:${String(xe.value ?? "")}`,
+            key: `o:${oe++}:${String(xe.value ?? "")}`,
             label: String(xe.label ?? xe.value ?? ""),
             option: xe
           });
         }
       }
-      return r.allowCreate && R && !be && ne.unshift({
+      return r.allowCreate && R && !be && re.unshift({
         kind: "option",
         key: `create:${R}`,
         label: R,
         option: { label: R, value: R }
-      }), ne;
+      }), re;
     }), p = y(() => r.multiple ? Array.isArray(r.modelValue) ? r.modelValue : [] : r.modelValue === void 0 || r.modelValue === null || r.modelValue === "" ? [] : [r.modelValue]), x = y(() => new Set(p.value.map((R) => String(R)))), B = y(() => p.value.length > 0), P = y(() => {
       if (r.multiple || !B.value) return "";
       const R = String(p.value[0]);
@@ -4090,15 +4090,15 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
     function de(R) {
       if (!(R.disabled || R.value === void 0))
         if (r.multiple) {
-          const J = String(R.value), le = x.value.has(J) ? p.value.filter((be) => String(be) !== J) : [...p.value, R.value];
-          n("update:modelValue", le), n("change", le);
+          const J = String(R.value), oe = x.value.has(J) ? p.value.filter((be) => String(be) !== J) : [...p.value, R.value];
+          n("update:modelValue", oe), n("change", oe);
         } else
           n("update:modelValue", R.value), n("change", R.value), w(!1);
     }
     function ve(R) {
       if (r.disabled) return;
-      const J = String(R), ne = p.value.filter((le) => String(le) !== J);
-      n("update:modelValue", ne), n("change", ne);
+      const J = String(R), re = p.value.filter((oe) => String(oe) !== J);
+      n("update:modelValue", re), n("change", re);
     }
     function we() {
       if (r.disabled) return;
@@ -4138,13 +4138,13 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
         "bg-[var(--fd-bg-surface)] text-[var(--fd-text-secondary)] font-sans text-left",
         "border border-solid transition-all duration-150 focus:outline-none",
         i.value ? "border-[var(--fd-primary)] shadow-[var(--fd-focus-ring)]" : "border-[var(--fd-border-default)] hover:border-[var(--fd-border-strong)] focus:border-[var(--fd-primary)] focus:shadow-[var(--fd-focus-ring)]",
-        r.size === "sm" ? "min-h-[var(--fd-control-height-sm)] px-2 py-0.5 text-[length:var(--fd-font-size-xs)] rounded-[var(--fd-radius-md)]" : "min-h-[var(--fd-control-height)] px-2.5 py-1 text-[length:var(--fd-font-size-sm)] rounded-[var(--fd-radius-md)]",
+        r.size === "sm" ? r.collapseTags || !r.multiple ? "h-[var(--fd-control-height-sm)] px-2 py-0 text-[length:var(--fd-font-size-xs)] rounded-[var(--fd-radius-md)]" : "min-h-[var(--fd-control-height-sm)] px-2 py-0.5 text-[length:var(--fd-font-size-xs)] rounded-[var(--fd-radius-md)]" : r.collapseTags || !r.multiple ? "h-[var(--fd-control-height)] px-2.5 py-0 text-[length:var(--fd-font-size-sm)] rounded-[var(--fd-radius-md)]" : "min-h-[var(--fd-control-height)] px-2.5 py-0.5 text-[length:var(--fd-font-size-sm)] rounded-[var(--fd-radius-md)]",
         r.disabled ? "opacity-60 cursor-not-allowed bg-[var(--fd-bg-subtle)]" : "cursor-pointer",
-        l.class
+        o.class
       )
     ), Z = y(() => {
-      const { class: R, style: J, ...ne } = l;
-      return ne;
+      const { class: R, style: J, ...re } = o;
+      return re;
     }), Ce = y(() => {
       const R = {
         zIndex: u.value,
@@ -4156,12 +4156,12 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
       open: () => w(!0),
       close: () => w(!1),
       focus: () => D.value?.focus()
-    }), (R, J) => (o(), L(s(Yt), {
+    }), (R, J) => (l(), L(s(Wt), {
       open: i.value,
       "onUpdate:open": w
     }, {
       default: $(() => [
-        z(s(Wt), { "as-child": "" }, {
+        z(s(Yt), { "as-child": "" }, {
           default: $(() => [
             h("button", Ve({
               ref_key: "triggerRef",
@@ -4171,41 +4171,41 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
               name: e.name,
               disabled: e.disabled,
               class: ke.value,
-              style: s(l).style,
+              style: s(o).style,
               role: "combobox",
               "aria-expanded": i.value,
               "data-fd-virtualized": "true"
             }, Z.value, { onKeydown: De }), [
-              h("span", ql, [
-                e.multiple && B.value && R.$slots.tag ? ae(R.$slots, "tag", { key: 0 }) : e.multiple && B.value ? (o(), m(te, { key: 1 }, [
-                  (o(!0), m(te, null, ue(E.value, (ne) => (o(), m("span", {
-                    key: String(ne.value),
+              h("span", qo, [
+                e.multiple && B.value && R.$slots.tag ? ae(R.$slots, "tag", { key: 0 }) : e.multiple && B.value ? (l(), m(te, { key: 1 }, [
+                  (l(!0), m(te, null, ue(E.value, (re) => (l(), m("span", {
+                    key: String(re.value),
                     class: "inline-flex items-center gap-0.5 max-w-[140px] h-[18px] px-1.5 rounded-[var(--fd-radius-xs)] bg-[var(--fd-bg-subtle)] text-[var(--fd-text-primary)] text-[11px] leading-none"
                   }, [
-                    h("span", Xl, A(ne.label), 1),
-                    e.disabled ? I("", !0) : (o(), m("span", {
+                    h("span", Xo, A(re.label), 1),
+                    e.disabled ? I("", !0) : (l(), m("span", {
                       key: 0,
                       role: "button",
                       "aria-label": "移除",
                       class: "inline-flex items-center justify-center rounded-full opacity-60 hover:opacity-100 cursor-pointer",
-                      onClick: $e((le) => ve(ne.value), ["stop"])
+                      onClick: $e((oe) => ve(re.value), ["stop"])
                     }, [
                       z(s(Ae), {
                         size: 10,
                         "aria-hidden": "true"
                       })
-                    ], 8, Jl))
+                    ], 8, Jo))
                   ]))), 128)),
-                  T.value > 0 ? (o(), m("span", Ql, " +" + A(T.value), 1)) : I("", !0)
-                ], 64)) : !e.multiple && B.value ? (o(), m("span", _l, A(P.value), 1)) : (o(), m("span", es, A(e.placeholder), 1))
+                  T.value > 0 ? (l(), m("span", Qo, " +" + A(T.value), 1)) : I("", !0)
+                ], 64)) : !e.multiple && B.value ? (l(), m("span", _o, A(P.value), 1)) : (l(), m("span", es, A(e.placeholder), 1))
               ]),
               h("span", ts, [
-                e.loading ? (o(), L(s(Et), {
+                e.loading ? (l(), L(s(Et), {
                   key: 0,
                   size: 12,
                   class: "animate-spin",
                   "aria-hidden": "true"
-                })) : e.clearable && B.value && !e.disabled ? (o(), m("span", {
+                })) : e.clearable && B.value && !e.disabled ? (l(), m("span", {
                   key: 1,
                   role: "button",
                   "aria-label": "清空",
@@ -4223,7 +4223,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                   class: X(["transition-transform duration-150", { "rotate-180": i.value }])
                 }, null, 8, ["class"])
               ])
-            ], 16, Zl)
+            ], 16, Zo)
           ]),
           _: 3
         }),
@@ -4244,14 +4244,14 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
               onKeydown: De
             }, {
               default: $(() => [
-                R.$slots.header ? (o(), m("div", {
+                R.$slots.header ? (l(), m("div", {
                   key: 0,
                   ref_key: "contentHeaderRef",
                   ref: V,
                   class: "border-0 border-b border-solid border-[var(--fd-border-subtle)] px-3 py-0.5"
                 }, [
                   ae(R.$slots, "header")
-                ], 512)) : e.filterable ? (o(), m("div", as, [
+                ], 512)) : e.filterable ? (l(), m("div", as, [
                   z(s(_a), {
                     size: 13,
                     class: "shrink-0 text-[var(--fd-text-muted)]",
@@ -4266,12 +4266,12 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                     class: "w-full min-w-0 border-0 bg-transparent text-[length:var(--fd-font-size-xs)] text-[var(--fd-text-primary)] placeholder:text-[var(--fd-text-muted)] outline-none",
                     onInput: j
                   }, null, 40, rs),
-                  c.value ? (o(), m("button", {
+                  c.value ? (l(), m("button", {
                     key: 0,
                     type: "button",
                     "aria-label": "清空搜索",
                     class: "inline-flex items-center justify-center border-0 bg-transparent p-0.5 text-[var(--fd-text-muted)] hover:text-[var(--fd-text-primary)] cursor-pointer",
-                    onClick: J[0] || (J[0] = (ne) => {
+                    onClick: J[0] || (J[0] = (re) => {
                       c.value = "", e.remote && e.remoteMethod ? e.remoteMethod("") : e.filterMethod?.("");
                     })
                   }, [
@@ -4281,57 +4281,60 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                     })
                   ])) : I("", !0)
                 ])) : I("", !0),
-                e.loading && f.value.length === 0 ? (o(), m("div", ns, [
+                e.loading && f.value.length === 0 ? (l(), m("div", ns, [
                   z(s(Et), {
                     size: 14,
                     class: "animate-spin",
                     "aria-hidden": "true"
                   }),
-                  J[1] || (J[1] = h("span", null, "加载中…", -1))
-                ])) : f.value.length === 0 ? (o(), m("div", os, A(e.emptyText), 1)) : (o(), m("div", {
+                  J[2] || (J[2] = h("span", null, "加载中…", -1))
+                ])) : f.value.length === 0 ? (l(), m("div", ls, A(e.emptyText), 1)) : (l(), m("div", {
                   key: 4,
                   ref_key: "listContainerRef",
                   ref: g,
                   class: "max-h-[260px] overflow-y-auto p-1",
                   role: "listbox",
-                  "aria-multiselectable": e.multiple || void 0
+                  "aria-multiselectable": e.multiple || void 0,
+                  onMouseleave: J[1] || (J[1] = (re) => v.value = -1)
                 }, [
                   h("div", {
                     style: ie({ height: `${K.value}px`, width: "100%", position: "relative" })
                   }, [
-                    (o(!0), m(te, null, ue(C.value, (ne) => (o(), m("div", {
-                      key: f.value[ne.index].key,
+                    (l(!0), m(te, null, ue(C.value, (re) => (l(), m("div", {
+                      key: f.value[re.index].key,
                       style: ie({
                         position: "absolute",
                         top: 0,
                         left: 0,
                         width: "100%",
-                        height: `${ne.size}px`,
-                        transform: `translateY(${ne.start}px)`
+                        height: `${re.size}px`,
+                        transform: `translateY(${re.start}px)`
                       })
                     }, [
-                      f.value[ne.index].kind === "group" ? (o(), m("div", ss, A(f.value[ne.index].label), 1)) : (o(), m("div", {
+                      f.value[re.index].kind === "group" ? (l(), m("div", ss, A(f.value[re.index].label), 1)) : (l(), m("div", {
                         key: 1,
                         role: "option",
-                        "aria-selected": Q(f.value[ne.index].option),
-                        "aria-disabled": f.value[ne.index].option.disabled || void 0,
+                        "aria-selected": Q(f.value[re.index].option),
+                        "aria-disabled": f.value[re.index].option.disabled || void 0,
                         class: X(s(ee)(
                           "flex items-center justify-between gap-2 h-full px-2 rounded-[var(--fd-radius-xs)] text-[length:var(--fd-font-size-xs)] select-none",
-                          f.value[ne.index].option.disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer hover:bg-[var(--fd-bg-subtle)]",
-                          v.value === ne.index && "bg-[var(--fd-bg-subtle)]",
-                          Q(f.value[ne.index].option) && "text-[var(--fd-primary)] font-medium bg-[var(--fd-primary-soft)]"
+                          f.value[re.index].option.disabled ? "opacity-45 cursor-not-allowed" : "cursor-pointer",
+                          !Q(f.value[re.index].option) && v.value === re.index && "bg-[var(--fd-bg-subtle)]",
+                          Q(f.value[re.index].option) && "text-[var(--fd-primary)] font-medium bg-[var(--fd-primary-soft)]"
                         )),
-                        onClick: (le) => de(f.value[ne.index].option),
-                        onMouseenter: (le) => v.value = ne.index
+                        onClick: (oe) => {
+                          v.value = -1, de(f.value[re.index].option);
+                        },
+                        onMouseenter: (oe) => v.value = re.index
                       }, [
                         h("span", ds, [
                           ae(R.$slots, "default", {
-                            item: f.value[ne.index].option
+                            item: f.value[re.index].option
                           }, () => [
-                            _(A(f.value[ne.index].label), 1)
+                            _(A(f.value[re.index].label), 1)
                           ])
                         ]),
-                        Q(f.value[ne.index].option) ? (o(), L(s(gt), {
+                        Q(f.value[re.index].option) ? (l(), L(s(gt), {
                           key: 0,
                           size: 13,
                           class: "shrink-0 text-[var(--fd-primary)]",
@@ -4340,7 +4343,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                       ], 42, is))
                     ], 4))), 128))
                   ], 4)
-                ], 8, ls))
+                ], 40, os))
               ]),
               _: 3
             }, 8, ["class", "style"])
@@ -4400,7 +4403,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
   },
   emits: ["update:modelValue", "change", "visible-change", "clear"],
   setup(e, { emit: a }) {
-    const t = e, r = a, n = Re(), { portalTarget: l, zIndex: d } = Qe("dropdown", () => t.to), u = Te(!1), i = Te(""), c = Te(new Set((t.defaultExpandedKeys || []).map((U) => String(U)))), v = Te(/* @__PURE__ */ new Set()), g = Te(null), b = Te(null), V = Te(null), D = Te(null), F = Te(0);
+    const t = e, r = a, n = Re(), { portalTarget: o, zIndex: d } = Qe("dropdown", () => t.to), u = Te(!1), i = Te(""), c = Te(new Set((t.defaultExpandedKeys || []).map((U) => String(U)))), v = Te(/* @__PURE__ */ new Set()), g = Te(null), b = Te(null), V = Te(null), D = Te(null), F = Te(0);
     Ee(
       () => t.defaultExpandedKeys,
       (U) => {
@@ -4418,15 +4421,15 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
         return ge;
       }
       if (!!U[p.value]) return [];
-      const oe = U[M.value];
-      return oe != null ? [oe] : [];
+      const le = U[M.value];
+      return le != null ? [le] : [];
     }
     const B = y(() => {
       const U = /* @__PURE__ */ new Map(), q = (G) => {
-        for (const oe of G) {
-          const ge = oe[M.value];
-          ge != null && U.set(String(ge), String(oe[S.value] ?? ge));
-          const pe = oe[f.value];
+        for (const le of G) {
+          const ge = le[M.value];
+          ge != null && U.set(String(ge), String(le[S.value] ?? ge));
+          const pe = le[f.value];
           Array.isArray(pe) && pe.length > 0 && q(pe);
         }
       };
@@ -4435,20 +4438,20 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
     function P(U, q) {
       if (!q) return [...U];
       const G = [];
-      for (const oe of U) {
-        const ge = String(oe[S.value] ?? "").toLowerCase(), pe = String(oe[M.value] ?? "").toLowerCase(), N = Array.isArray(oe[f.value]) ? oe[f.value] : [], O = P(N, q);
+      for (const le of U) {
+        const ge = String(le[S.value] ?? "").toLowerCase(), pe = String(le[M.value] ?? "").toLowerCase(), N = Array.isArray(le[f.value]) ? le[f.value] : [], O = P(N, q);
         (ge.includes(q) || pe.includes(q) || O.length > 0) && G.push(
-          O.length > 0 && !ge.includes(q) && !pe.includes(q) ? { ...oe, [f.value]: O } : oe
+          O.length > 0 && !ge.includes(q) && !pe.includes(q) ? { ...le, [f.value]: O } : le
         );
       }
       return G;
     }
     const E = y(() => {
       const U = /* @__PURE__ */ new Map(), q = (G) => {
-        for (const oe of G) {
-          const ge = oe[M.value];
-          ge != null && U.set(String(ge), x(oe));
-          const pe = oe[f.value];
+        for (const le of G) {
+          const ge = le[M.value];
+          ge != null && U.set(String(ge), x(le));
+          const pe = le[f.value];
           Array.isArray(pe) && pe.length > 0 && q(pe);
         }
       };
@@ -4458,9 +4461,9 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
       return i.value.trim() ? !0 : t.defaultExpandAll ? !v.value.has(U) : c.value.has(U);
     }
     const k = y(() => {
-      const U = i.value.trim().toLowerCase(), q = P(t.data || [], U), G = [], oe = (ge, pe) => {
+      const U = i.value.trim().toLowerCase(), q = P(t.data || [], U), G = [], le = (ge, pe) => {
         for (const N of ge) {
-          const O = N[M.value], H = String(O ?? ""), re = Array.isArray(N[f.value]) ? N[f.value] : [], me = re.length > 0;
+          const O = N[M.value], H = String(O ?? ""), ne = Array.isArray(N[f.value]) ? N[f.value] : [], me = ne.length > 0;
           G.push({
             key: H,
             value: O,
@@ -4471,10 +4474,10 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
             isLeaf: !me,
             raw: N,
             leafValues: E.value.get(H) ?? x(N)
-          }), me && T(H) && oe(re, pe + 1);
+          }), me && T(H) && le(ne, pe + 1);
         }
       };
-      return oe(q, 0), G;
+      return le(q, 0), G;
     }), C = y(() => t.multiple ? Array.isArray(t.modelValue) ? t.modelValue : [] : t.modelValue === void 0 || t.modelValue === null || t.modelValue === "" ? [] : [t.modelValue]), K = y(() => new Set(C.value.map((U) => String(U)))), w = y(() => C.value.length > 0), j = y(() => {
       if (t.multiple || !w.value) return "";
       const U = String(C.value[0]);
@@ -4518,7 +4521,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
           Z(U.key);
           return;
         }
-        r("update:modelValue", U.value), r("change", U.value), ne(!1);
+        r("update:modelValue", U.value), r("change", U.value), re(!1);
         return;
       }
       if (t.checkStrictly || U.isLeaf) {
@@ -4527,20 +4530,20 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
         return;
       }
       const q = ke(U), G = new Set(U.leafValues.map((ge) => String(ge)));
-      let oe;
+      let le;
       if (q === "checked")
-        oe = C.value.filter((ge) => !G.has(String(ge)));
+        le = C.value.filter((ge) => !G.has(String(ge)));
       else {
         const ge = new Set(C.value.map((pe) => String(pe)));
-        oe = [...C.value];
+        le = [...C.value];
         for (const pe of U.leafValues)
-          ge.has(String(pe)) || oe.push(pe);
+          ge.has(String(pe)) || le.push(pe);
       }
-      r("update:modelValue", oe), r("change", oe);
+      r("update:modelValue", le), r("change", le);
     }
     function R(U) {
       if (t.disabled) return;
-      const q = String(U), G = C.value.filter((oe) => String(oe) !== q);
+      const q = String(U), G = C.value.filter((le) => String(le) !== q);
       r("update:modelValue", G), r("change", G);
     }
     function J() {
@@ -4548,7 +4551,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
       const U = t.multiple ? [] : "";
       r("update:modelValue", U), r("change", U), r("clear");
     }
-    function ne(U) {
+    function re(U) {
       t.disabled && U || (u.value = U, r("visible-change", U), U ? (D.value && (F.value = D.value.getBoundingClientRect().width), vt(() => {
         ve.value.measure(), b.value ? b.value.focus() : V.value?.querySelector("input")?.focus();
       })) : i.value = "");
@@ -4556,13 +4559,13 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
     Ee(() => k.value.length, () => {
       u.value && vt(() => ve.value.measure());
     });
-    const le = y(
+    const oe = y(
       () => ee(
         "fd-ui-vtree box-border inline-flex items-center justify-between gap-1 w-full min-w-0",
         "bg-[var(--fd-bg-surface)] text-[var(--fd-text-secondary)] font-sans text-left",
         "border border-solid transition-all duration-150 focus:outline-none",
         u.value ? "border-[var(--fd-primary)] shadow-[var(--fd-focus-ring)]" : "border-[var(--fd-border-default)] hover:border-[var(--fd-border-strong)] focus:border-[var(--fd-primary)] focus:shadow-[var(--fd-focus-ring)]",
-        t.size === "sm" ? "min-h-[var(--fd-control-height-sm)] px-2 py-0.5 text-[length:var(--fd-font-size-xs)] rounded-[var(--fd-radius-md)]" : "min-h-[var(--fd-control-height)] px-2.5 py-1 text-[length:var(--fd-font-size-sm)] rounded-[var(--fd-radius-md)]",
+        t.size === "sm" ? t.collapseTags || !t.multiple ? "h-[var(--fd-control-height-sm)] px-2 py-0 text-[length:var(--fd-font-size-xs)] rounded-[var(--fd-radius-md)]" : "min-h-[var(--fd-control-height-sm)] px-2 py-0.5 text-[length:var(--fd-font-size-xs)] rounded-[var(--fd-radius-md)]" : t.collapseTags || !t.multiple ? "h-[var(--fd-control-height)] px-2.5 py-0 text-[length:var(--fd-font-size-sm)] rounded-[var(--fd-radius-md)]" : "min-h-[var(--fd-control-height)] px-2.5 py-0.5 text-[length:var(--fd-font-size-sm)] rounded-[var(--fd-radius-md)]",
         t.disabled ? "opacity-60 cursor-not-allowed bg-[var(--fd-bg-subtle)]" : "cursor-pointer",
         n.class
       )
@@ -4576,12 +4579,12 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
       };
       return t.popperStyle && typeof t.popperStyle == "object" ? { ...U, ...t.popperStyle } : U;
     });
-    return (U, q) => (o(), L(s(Yt), {
+    return (U, q) => (l(), L(s(Wt), {
       open: u.value,
-      "onUpdate:open": ne
+      "onUpdate:open": re
     }, {
       default: $(() => [
-        z(s(Wt), { "as-child": "" }, {
+        z(s(Yt), { "as-child": "" }, {
           default: $(() => [
             h("button", Ve({
               ref_key: "triggerRef",
@@ -4590,25 +4593,25 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
               id: e.id,
               name: e.name,
               disabled: e.disabled,
-              class: le.value,
+              class: oe.value,
               style: s(n).style,
               role: "combobox",
               "aria-expanded": u.value,
               "data-fd-virtualized": "true"
             }, be.value), [
               h("span", cs, [
-                e.multiple && w.value && U.$slots.tag ? ae(U.$slots, "tag", { key: 0 }) : e.multiple && w.value ? (o(), m(te, { key: 1 }, [
-                  (o(!0), m(te, null, ue(Q.value, (G) => (o(), m("span", {
+                e.multiple && w.value && U.$slots.tag ? ae(U.$slots, "tag", { key: 0 }) : e.multiple && w.value ? (l(), m(te, { key: 1 }, [
+                  (l(!0), m(te, null, ue(Q.value, (G) => (l(), m("span", {
                     key: String(G.value),
                     class: "inline-flex items-center gap-0.5 max-w-[140px] h-[18px] px-1.5 rounded-[var(--fd-radius-xs)] bg-[var(--fd-bg-subtle)] text-[var(--fd-text-primary)] text-[11px] leading-none"
                   }, [
                     h("span", fs, A(G.label), 1),
-                    e.disabled ? I("", !0) : (o(), m("span", {
+                    e.disabled ? I("", !0) : (l(), m("span", {
                       key: 0,
                       role: "button",
                       "aria-label": "移除",
                       class: "inline-flex items-center justify-center rounded-full opacity-60 hover:opacity-100 cursor-pointer",
-                      onClick: $e((oe) => R(G.value), ["stop"])
+                      onClick: $e((le) => R(G.value), ["stop"])
                     }, [
                       z(s(Ae), {
                         size: 10,
@@ -4616,11 +4619,11 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                       })
                     ], 8, ms))
                   ]))), 128)),
-                  de.value > 0 ? (o(), m("span", vs, " +" + A(de.value), 1)) : I("", !0)
-                ], 64)) : !e.multiple && w.value ? (o(), m("span", bs, A(j.value), 1)) : (o(), m("span", gs, A(e.placeholder), 1))
+                  de.value > 0 ? (l(), m("span", vs, " +" + A(de.value), 1)) : I("", !0)
+                ], 64)) : !e.multiple && w.value ? (l(), m("span", bs, A(j.value), 1)) : (l(), m("span", gs, A(e.placeholder), 1))
               ]),
               h("span", hs, [
-                e.clearable && w.value && !e.disabled ? (o(), m("span", {
+                e.clearable && w.value && !e.disabled ? (l(), m("span", {
                   key: 0,
                   role: "button",
                   "aria-label": "清空",
@@ -4642,7 +4645,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
           ]),
           _: 3
         }),
-        z(s(Gt), { to: s(l) }, {
+        z(s(Gt), { to: s(o) }, {
           default: $(() => [
             z(s(Kt), {
               side: "bottom",
@@ -4658,14 +4661,14 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
               style: ie(xe.value)
             }, {
               default: $(() => [
-                U.$slots.header ? (o(), m("div", {
+                U.$slots.header ? (l(), m("div", {
                   key: 0,
                   ref_key: "contentHeaderRef",
                   ref: V,
                   class: "border-0 border-b border-solid border-[var(--fd-border-subtle)] px-3 py-0.5"
                 }, [
                   ae(U.$slots, "header")
-                ], 512)) : e.filterable ? (o(), m("div", ps, [
+                ], 512)) : e.filterable ? (l(), m("div", ps, [
                   z(s(_a), {
                     size: 13,
                     class: "shrink-0 text-[var(--fd-text-muted)]",
@@ -4681,7 +4684,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                   }, null, 512), [
                     [ft, i.value]
                   ]),
-                  i.value ? (o(), m("button", {
+                  i.value ? (l(), m("button", {
                     key: 0,
                     type: "button",
                     "aria-label": "清空搜索",
@@ -4694,7 +4697,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                     })
                   ])) : I("", !0)
                 ])) : I("", !0),
-                k.value.length === 0 ? (o(), m("div", ys, A(e.emptyText), 1)) : (o(), m("div", {
+                k.value.length === 0 ? (l(), m("div", ys, A(e.emptyText), 1)) : (l(), m("div", {
                   key: 3,
                   ref_key: "listContainerRef",
                   ref: g,
@@ -4704,7 +4707,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                   h("div", {
                     style: ie({ height: `${De.value}px`, width: "100%", position: "relative" })
                   }, [
-                    (o(!0), m(te, null, ue(we.value, (G) => (o(), m("div", {
+                    (l(!0), m(te, null, ue(we.value, (G) => (l(), m("div", {
                       key: `${k.value[G.index].level}:${k.value[G.index].key}`,
                       style: ie({
                         position: "absolute",
@@ -4721,35 +4724,35 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
                           "cursor-pointer": !k.value[G.index].disabled
                         }]),
                         style: ie({ paddingLeft: `${k.value[G.index].level * 16 + 6}px` }),
-                        onClick: (oe) => k.value[G.index].hasChildren && !e.showCheckbox && !e.checkStrictly ? Z(k.value[G.index].key) : Ce(k.value[G.index])
+                        onClick: (le) => k.value[G.index].hasChildren && !e.showCheckbox && !e.checkStrictly ? Z(k.value[G.index].key) : Ce(k.value[G.index])
                       }, [
-                        k.value[G.index].hasChildren ? (o(), m("button", {
+                        k.value[G.index].hasChildren ? (l(), m("button", {
                           key: 0,
                           type: "button",
                           "aria-label": "展开或收起",
                           class: "inline-flex shrink-0 items-center justify-center w-4 h-4 border-0 bg-transparent p-0 text-[var(--fd-text-muted)] hover:text-[var(--fd-text-primary)] cursor-pointer",
-                          onClick: $e((oe) => Z(k.value[G.index].key), ["stop"])
+                          onClick: $e((le) => Z(k.value[G.index].key), ["stop"])
                         }, [
-                          T(k.value[G.index].key) ? (o(), L(s(Vt), {
+                          T(k.value[G.index].key) ? (l(), L(s(Vt), {
                             key: 0,
                             size: 12,
                             "aria-hidden": "true"
-                          })) : (o(), L(s(fa), {
+                          })) : (l(), L(s(fa), {
                             key: 1,
                             size: 12,
                             "aria-hidden": "true"
                           }))
-                        ], 8, ks)) : (o(), m("span", ws)),
-                        e.multiple || e.showCheckbox ? (o(), m("span", {
+                        ], 8, ks)) : (l(), m("span", ws)),
+                        e.multiple || e.showCheckbox ? (l(), m("span", {
                           key: 2,
                           class: X(["inline-flex shrink-0 items-center justify-center w-3.5 h-3.5 rounded-[3px] border border-solid transition-colors", ke(k.value[G.index]) !== "unchecked" ? "bg-[var(--fd-primary)] border-[var(--fd-primary)] text-white" : "bg-[var(--fd-bg-surface)] border-[var(--fd-border-strong)]"]),
-                          onClick: $e((oe) => Ce(k.value[G.index]), ["stop"])
+                          onClick: $e((le) => Ce(k.value[G.index]), ["stop"])
                         }, [
-                          ke(k.value[G.index]) === "checked" ? (o(), L(s(gt), {
+                          ke(k.value[G.index]) === "checked" ? (l(), L(s(gt), {
                             key: 0,
                             size: 10,
                             "aria-hidden": "true"
-                          })) : ke(k.value[G.index]) === "indeterminate" ? (o(), L(s(ca), {
+                          })) : ke(k.value[G.index]) === "indeterminate" ? (l(), L(s(ca), {
                             key: 1,
                             size: 10,
                             "aria-hidden": "true"
@@ -4791,7 +4794,7 @@ const Hl = { class: "inline-flex shrink-0 items-center gap-0.5 text-[var(--fd-te
   lastMonth: "上月"
 };
 function Ha(e, a, t) {
-  const r = (l) => String(l).padStart(2, "0"), n = `${e.getFullYear()}-${r(e.getMonth() + 1)}-${r(e.getDate())}`;
+  const r = (o) => String(o).padStart(2, "0"), n = `${e.getFullYear()}-${r(e.getMonth() + 1)}-${r(e.getDate())}`;
   return a === "date" ? n : `${n} ${t ? "23:59:59" : "00:00:00"}`;
 }
 function Ss(e, a = /* @__PURE__ */ new Date(), t = "date") {
@@ -4869,14 +4872,14 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   },
   emits: ["update:modelValue", "change", "select-range", "visible-change", "blur"],
   setup(e, { emit: a }) {
-    const t = e, r = a, n = Re(), { portalTarget: l, zIndex: d } = Qe("popover", () => t.to), u = ce(!1), i = y(() => t.range || t.type === "daterange" || t.type === "datetimerange"), c = y(() => t.type === "datetime" || t.type === "datetimerange"), v = y(() => t.showShortcuts ?? i.value), g = y(() => (i.value || t.rangeShortcuts === !0) && v.value), b = ce(null), V = y(() => zs(/* @__PURE__ */ new Date(), c.value ? "datetime" : "date").filter((N) => t.shortcuts.includes(N.key))), D = [
+    const t = e, r = a, n = Re(), { portalTarget: o, zIndex: d } = Qe("popover", () => t.to), u = ce(!1), i = y(() => t.range || t.type === "daterange" || t.type === "datetimerange"), c = y(() => t.type === "datetime" || t.type === "datetimerange"), v = y(() => t.showShortcuts ?? i.value), g = y(() => (i.value || t.rangeShortcuts === !0) && v.value), b = ce(null), V = y(() => zs(/* @__PURE__ */ new Date(), c.value ? "datetime" : "date").filter((N) => t.shortcuts.includes(N.key))), D = [
       { label: "今天", days: 0 },
       { label: "昨天", days: 1 },
       { label: "7天前", days: 7 },
       { label: "30天前", days: 30 }
     ], F = (N) => String(N).padStart(2, "0");
     function M(N, O) {
-      const H = [], re = O.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/YYYY|MM|DD|HH|mm|ss/g, (Ue) => (H.push(Ue), Ue === "YYYY" ? "(\\d{4})" : "(\\d{1,2})")), me = N.match(new RegExp(`^${re}$`));
+      const H = [], ne = O.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/YYYY|MM|DD|HH|mm|ss/g, (Ue) => (H.push(Ue), Ue === "YYYY" ? "(\\d{4})" : "(\\d{1,2})")), me = N.match(new RegExp(`^${ne}$`));
       if (!me) return null;
       const ye = {
         YYYY: (t.defaultValue || /* @__PURE__ */ new Date()).getFullYear(),
@@ -4886,8 +4889,8 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
         mm: 0,
         ss: 0
       };
-      H.forEach((Ue, ot) => {
-        ye[Ue] = Number(me[ot + 1]);
+      H.forEach((Ue, lt) => {
+        ye[Ue] = Number(me[lt + 1]);
       });
       const Be = new Date(ye.YYYY, ye.MM - 1, ye.DD, ye.HH, ye.mm, ye.ss);
       return Number.isNaN(Be.getTime()) ? null : Be;
@@ -4909,17 +4912,17 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
         const ye = M(H, t.valueFormat);
         if (ye) return ye;
       }
-      const re = H.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
-      if (re) {
-        const ye = Number(re[1]), Be = Number(re[2]) - 1, Ue = re[3] ? Number(re[3]) : 1, ot = re[4] ? Number(re[4]) : 0, St = re[5] ? Number(re[5]) : 0, ht = re[6] ? Number(re[6]) : 0, Me = new Date(ye, Be, Ue, ot, St, ht);
+      const ne = H.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?(?:[ T](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      if (ne) {
+        const ye = Number(ne[1]), Be = Number(ne[2]) - 1, Ue = ne[3] ? Number(ne[3]) : 1, lt = ne[4] ? Number(ne[4]) : 0, St = ne[5] ? Number(ne[5]) : 0, ht = ne[6] ? Number(ne[6]) : 0, Me = new Date(ye, Be, Ue, lt, St, ht);
         return Number.isNaN(Me.getTime()) ? null : Me;
       }
       const me = new Date(H);
       return Number.isNaN(me.getTime()) ? null : me;
     }
     function f(N, O) {
-      const H = String(N.getFullYear()), re = F(N.getMonth() + 1), me = F(N.getDate()), ye = F(N.getHours()), Be = F(N.getMinutes()), Ue = F(N.getSeconds());
-      return O.replace(/YYYY/g, H).replace(/MM/g, re).replace(/DD/g, me).replace(/HH/g, ye).replace(/mm/g, Be).replace(/ss/g, Ue);
+      const H = String(N.getFullYear()), ne = F(N.getMonth() + 1), me = F(N.getDate()), ye = F(N.getHours()), Be = F(N.getMinutes()), Ue = F(N.getSeconds());
+      return O.replace(/YYYY/g, H).replace(/MM/g, ne).replace(/DD/g, me).replace(/HH/g, ye).replace(/mm/g, Be).replace(/ss/g, Ue);
     }
     const p = y(() => t.valueFormat ? t.valueFormat : c.value ? "YYYY-MM-DD HH:mm:ss" : t.type === "month" ? "YYYY-MM" : t.type === "year" ? "YYYY" : "YYYY-MM-DD"), x = y(() => t.format || p.value), B = y(() => Array.isArray(t.modelValue) ? t.modelValue.map((N) => S(N)) : [null, null]), P = y(() => i.value ? B.value[0] : S(t.modelValue)), E = ce((P.value || t.defaultValue || /* @__PURE__ */ new Date()).getFullYear()), T = ce((P.value || t.defaultValue || /* @__PURE__ */ new Date()).getMonth()), k = ce(P.value ? P.value.getHours() : 0), C = ce(P.value ? P.value.getMinutes() : 0), K = ce(P.value ? P.value.getSeconds() : 0), w = ce(""), j = ce(!1);
     function Q() {
@@ -4935,15 +4938,15 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
     function we(N) {
       const O = new Date(Date.UTC(N.getFullYear(), N.getMonth(), N.getDate())), H = O.getUTCDay() || 7;
       O.setUTCDate(O.getUTCDate() + 4 - H);
-      const re = new Date(Date.UTC(O.getUTCFullYear(), 0, 1));
-      return Math.ceil(((O.getTime() - re.getTime()) / 864e5 + 1) / 7);
+      const ne = new Date(Date.UTC(O.getUTCFullYear(), 0, 1));
+      return Math.ceil(((O.getTime() - ne.getTime()) / 864e5 + 1) / 7);
     }
     const De = y(() => {
-      const N = E.value, O = T.value, re = (new Date(N, O, 1).getDay() + 6) % 7, me = new Date(N, O, 1 - re), ye = /* @__PURE__ */ new Date(), Be = b.value || P.value, Ue = [];
-      for (let ot = 0; ot < 6; ot++) {
+      const N = E.value, O = T.value, ne = (new Date(N, O, 1).getDay() + 6) % 7, me = new Date(N, O, 1 - ne), ye = /* @__PURE__ */ new Date(), Be = b.value || P.value, Ue = [];
+      for (let lt = 0; lt < 6; lt++) {
         const St = [];
         for (let ht = 0; ht < 7; ht++) {
-          const Me = new Date(me.getFullYear(), me.getMonth(), me.getDate() + ot * 7 + ht), Jr = !!(Be && Be.getFullYear() === Me.getFullYear() && Be.getMonth() === Me.getMonth() && Be.getDate() === Me.getDate()), Qr = t.type === "week" && !!(Be && we(Be) === we(Me) && Be.getFullYear() === Me.getFullYear()), [zt, Tt] = B.value, _r = i.value && !b.value && Tt && f(Me, "YYYY-MM-DD") === f(Tt, "YYYY-MM-DD"), en = i.value && !b.value && zt && Tt && Me.getTime() >= new Date(zt.getFullYear(), zt.getMonth(), zt.getDate()).getTime() && Me.getTime() <= Tt.getTime();
+          const Me = new Date(me.getFullYear(), me.getMonth(), me.getDate() + lt * 7 + ht), Jr = !!(Be && Be.getFullYear() === Me.getFullYear() && Be.getMonth() === Me.getMonth() && Be.getDate() === Me.getDate()), Qr = t.type === "week" && !!(Be && we(Be) === we(Me) && Be.getFullYear() === Me.getFullYear()), [zt, Tt] = B.value, _r = i.value && !b.value && Tt && f(Me, "YYYY-MM-DD") === f(Tt, "YYYY-MM-DD"), en = i.value && !b.value && zt && Tt && Me.getTime() >= new Date(zt.getFullYear(), zt.getMonth(), zt.getDate()).getTime() && Me.getTime() <= Tt.getTime();
           St.push({
             date: Me,
             day: Me.getDate(),
@@ -4959,8 +4962,8 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       return Ue;
     });
     function ke(N, O = !0) {
-      const H = t.type === "datetime" ? new Date(N.getFullYear(), N.getMonth(), N.getDate(), k.value, C.value, K.value) : N, re = f(H, p.value);
-      r("update:modelValue", re), r("change", re), O && J(!1);
+      const H = t.type === "datetime" ? new Date(N.getFullYear(), N.getMonth(), N.getDate(), k.value, C.value, K.value) : N, ne = f(H, p.value);
+      r("update:modelValue", ne), r("change", ne), O && J(!1);
     }
     function Z(N) {
       if (i.value) {
@@ -4984,7 +4987,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
     function J(N) {
       (t.disabled || t.readonly) && N || (u.value = N, !N && b.value && Q(), r("visible-change", N));
     }
-    function ne(N) {
+    function re(N) {
       if (!j.value) {
         r("blur", N);
         return;
@@ -4992,10 +4995,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       j.value = !1;
       const O = w.value.trim();
       if (i.value) {
-        if (!O && t.clearable) le();
+        if (!O && t.clearable) oe();
         else {
-          const H = O.split(/\s*~\s*/), re = H.length === 2 ? S(H[0], x.value) : null, me = H.length === 2 ? S(H[1], x.value) : null;
-          re && me ? be(re, me, !1, !1) : Q();
+          const H = O.split(/\s*~\s*/), ne = H.length === 2 ? S(H[0], x.value) : null, me = H.length === 2 ? S(H[1], x.value) : null;
+          ne && me ? be(ne, me, !1, !1) : Q();
         }
         r("blur", N);
         return;
@@ -5005,23 +5008,23 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       else {
         const H = S(O, x.value);
         if (H) {
-          const re = f(H, p.value);
-          re !== t.modelValue && (r("update:modelValue", re), r("change", re));
+          const ne = f(H, p.value);
+          ne !== t.modelValue && (r("update:modelValue", ne), r("change", ne));
         } else
           r("update:modelValue", O), r("change", O);
       }
       r("blur", N);
     }
-    function le() {
+    function oe() {
       if (t.disabled || t.readonly) return;
       w.value = "", b.value = null;
       const N = i.value ? ["", ""] : "";
       r("update:modelValue", N), r("change", N);
     }
-    function be(N, O, H = !0, re = !0) {
+    function be(N, O, H = !0, ne = !0) {
       if (t.disabled || t.readonly) return;
       const me = N <= O ? [new Date(N), new Date(O)] : [new Date(O), new Date(N)];
-      c.value && re && (me[0].setHours(0, 0, 0, 0), me[1].setHours(23, 59, 59, 0));
+      c.value && ne && (me[0].setHours(0, 0, 0, 0), me[1].setHours(23, 59, 59, 0));
       const ye = [
         f(me[0], p.value),
         f(me[1], p.value)
@@ -5032,10 +5035,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       const O = S(N[0]), H = S(N[1]);
       if (!(!O || !H)) {
         if (!i.value && t.rangeShortcuts) {
-          const re = O <= H ? [new Date(O), new Date(H)] : [new Date(H), new Date(O)];
-          c.value && (re[0].setHours(0, 0, 0, 0), re[1].setHours(23, 59, 59, 0)), r("select-range", [
-            f(re[0], p.value),
-            f(re[1], p.value)
+          const ne = O <= H ? [new Date(O), new Date(H)] : [new Date(H), new Date(O)];
+          c.value && (ne[0].setHours(0, 0, 0, 0), ne[1].setHours(23, 59, 59, 0)), r("select-range", [
+            f(ne[0], p.value),
+            f(ne[1], p.value)
           ]), J(!1);
           return;
         }
@@ -5050,10 +5053,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       i.value ? be(/* @__PURE__ */ new Date(), /* @__PURE__ */ new Date()) : ke(/* @__PURE__ */ new Date(), !0);
     }
     function G(N) {
-      ne(N), J(!1);
+      re(N), J(!1);
     }
-    function oe() {
-      le(), J(!1);
+    function le() {
+      oe(), J(!1);
     }
     const ge = y(
       () => ee(
@@ -5069,18 +5072,18 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       const { class: N, style: O, ...H } = n;
       return H;
     });
-    return (N, O) => (o(), L(s(Yt), {
+    return (N, O) => (l(), L(s(Wt), {
       open: u.value,
       "onUpdate:open": J
     }, {
       default: $(() => [
-        z(s(Wt), { "as-child": "" }, {
+        z(s(Yt), { "as-child": "" }, {
           default: $(() => [
             h("div", {
               class: X(ge.value),
               style: ie(s(n).style)
             }, [
-              e.hideIcon ? I("", !0) : (o(), L(s(fn), {
+              e.hideIcon ? I("", !0) : (l(), L(s(fn), {
                 key: 0,
                 size: 13,
                 class: "shrink-0 text-[var(--fd-text-muted)]",
@@ -5097,17 +5100,17 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                 class: "w-full min-w-0 flex-1 border-0 bg-transparent text-[length:inherit] text-[var(--fd-text-secondary)] placeholder:text-[var(--fd-text-placeholder)] outline-none"
               }, pe.value, {
                 onInput: O[1] || (O[1] = (H) => j.value = !0),
-                onBlur: ne,
+                onBlur: re,
                 onKeydown: bt($e(G, ["prevent"]), ["enter"])
               }), null, 16, Ts), [
                 [ft, w.value]
               ]),
-              e.clearable && w.value && !e.disabled && !e.readonly ? (o(), m("button", {
+              e.clearable && w.value && !e.disabled && !e.readonly ? (l(), m("button", {
                 key: 1,
                 type: "button",
                 "aria-label": "清空日期",
                 class: "inline-flex shrink-0 items-center justify-center border-0 bg-transparent p-0.5 rounded-full text-[var(--fd-text-muted)] hover:bg-[var(--fd-bg-subtle)] hover:text-[var(--fd-text-primary)] cursor-pointer",
-                onClick: $e(le, ["stop"])
+                onClick: $e(oe, ["stop"])
               }, [
                 z(s(Ae), {
                   size: 12,
@@ -5118,7 +5121,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
           ]),
           _: 1
         }),
-        z(s(Gt), { to: s(l) }, {
+        z(s(Gt), { to: s(o) }, {
           default: $(() => [
             z(s(Kt), {
               side: "bottom",
@@ -5132,18 +5135,18 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
               })
             }, {
               default: $(() => [
-                g.value ? (o(), m("aside", Ms, [
-                  (o(!0), m(te, null, ue(V.value, (H) => (o(), m("button", {
+                g.value ? (l(), m("aside", Ms, [
+                  (l(!0), m(te, null, ue(V.value, (H) => (l(), m("button", {
                     key: H.key,
                     type: "button",
                     "data-preset": H.key,
-                    onClick: (re) => xe(H.range)
+                    onClick: (ne) => xe(H.range)
                   }, A(H.label), 9, Ds))), 128))
-                ])) : v.value ? (o(), m("div", Fs, [
-                  (o(), m(te, null, ue(D, (H) => h("button", {
+                ])) : v.value ? (l(), m("div", Fs, [
+                  (l(), m(te, null, ue(D, (H) => h("button", {
                     key: H.days,
                     type: "button",
-                    onClick: (re) => U(H.days)
+                    onClick: (ne) => U(H.days)
                   }, A(H.label), 9, Ps)), 64))
                 ])) : I("", !0),
                 h("div", As, [
@@ -5153,7 +5156,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                     class: "inline-flex items-center justify-center w-6 h-6 rounded-[var(--fd-radius-xs)] border-0 bg-transparent text-[var(--fd-text-secondary)] hover:bg-[var(--fd-bg-subtle)] cursor-pointer",
                     onClick: O[2] || (O[2] = (H) => E.value -= 1)
                   }, " « "),
-                  e.type !== "month" && e.type !== "year" ? (o(), m("button", {
+                  e.type !== "month" && e.type !== "year" ? (l(), m("button", {
                     key: 0,
                     type: "button",
                     "aria-label": "上一月",
@@ -5163,7 +5166,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                     z(s(er), { size: 14 })
                   ])) : I("", !0),
                   h("span", Vs, A(e.type === "month" || e.type === "year" ? `${E.value} 年` : `${E.value} 年 ${T.value + 1} 月`), 1),
-                  e.type !== "month" && e.type !== "year" ? (o(), m("button", {
+                  e.type !== "month" && e.type !== "year" ? (l(), m("button", {
                     key: 1,
                     type: "button",
                     "aria-label": "下一月",
@@ -5179,29 +5182,29 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                     onClick: O[5] || (O[5] = (H) => E.value += 1)
                   }, " » ")
                 ]),
-                e.type === "month" ? (o(), m("div", Es, [
-                  (o(), m(te, null, ue(ve, (H, re) => h("button", {
+                e.type === "month" ? (l(), m("div", Es, [
+                  (l(), m(te, null, ue(ve, (H, ne) => h("button", {
                     key: H,
                     type: "button",
-                    class: X(["h-8 rounded-[var(--fd-radius-xs)] border-0 text-[length:var(--fd-font-size-xs)] cursor-pointer", P.value && P.value.getFullYear() === E.value && P.value.getMonth() === re ? "bg-[var(--fd-primary)] text-white font-medium" : "bg-transparent text-[var(--fd-text-primary)] hover:bg-[var(--fd-bg-subtle)]"]),
-                    onClick: (me) => Ce(re)
+                    class: X(["h-8 rounded-[var(--fd-radius-xs)] border-0 text-[length:var(--fd-font-size-xs)] cursor-pointer", P.value && P.value.getFullYear() === E.value && P.value.getMonth() === ne ? "bg-[var(--fd-primary)] text-white font-medium" : "bg-transparent text-[var(--fd-text-primary)] hover:bg-[var(--fd-bg-subtle)]"]),
+                    onClick: (me) => Ce(ne)
                   }, A(H), 11, Bs)), 64))
-                ])) : (o(), m(te, { key: 3 }, [
+                ])) : (l(), m(te, { key: 3 }, [
                   h("div", {
                     class: "grid gap-0.5 text-center text-[11px] text-[var(--fd-text-muted)] mb-1",
                     style: ie({ gridTemplateColumns: e.showWeekNumber ? "24px repeat(7, 1fr)" : "repeat(7, 1fr)" })
                   }, [
-                    e.showWeekNumber ? (o(), m("span", Rs, "周")) : I("", !0),
-                    (o(), m(te, null, ue(de, (H) => h("span", { key: H }, A(H), 1)), 64))
+                    e.showWeekNumber ? (l(), m("span", Rs, "周")) : I("", !0),
+                    (l(), m(te, null, ue(de, (H) => h("span", { key: H }, A(H), 1)), 64))
                   ], 4),
                   h("div", Ns, [
-                    (o(!0), m(te, null, ue(De.value, (H, re) => (o(), m("div", {
-                      key: re,
+                    (l(!0), m(te, null, ue(De.value, (H, ne) => (l(), m("div", {
+                      key: ne,
                       class: "grid gap-0.5 items-center",
                       style: ie({ gridTemplateColumns: e.showWeekNumber ? "24px repeat(7, 1fr)" : "repeat(7, 1fr)" })
                     }, [
-                      e.showWeekNumber ? (o(), m("span", Is, A(H[0].weekNumber), 1)) : I("", !0),
-                      (o(!0), m(te, null, ue(H, (me, ye) => (o(), m("button", {
+                      e.showWeekNumber ? (l(), m("span", Is, A(H[0].weekNumber), 1)) : I("", !0),
+                      (l(!0), m(te, null, ue(H, (me, ye) => (l(), m("button", {
                         key: ye,
                         type: "button",
                         class: X(["h-7 rounded-[var(--fd-radius-xs)] border-0 text-[12px] cursor-pointer transition-colors", [
@@ -5212,7 +5215,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                       }, A(me.day), 11, Os))), 128))
                     ], 4))), 128))
                   ]),
-                  e.type === "datetime" ? (o(), m("div", Ls, [
+                  e.type === "datetime" ? (l(), m("div", Ls, [
                     h("div", Us, [
                       it(h("input", {
                         "onUpdate:modelValue": O[6] || (O[6] = (H) => k.value = H),
@@ -5272,11 +5275,11 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                     class: "border-0 bg-transparent text-[11px] text-[var(--fd-primary)] hover:underline cursor-pointer",
                     onClick: q
                   }, " 今天 "),
-                  e.clearable ? (o(), m("button", {
+                  e.clearable ? (l(), m("button", {
                     key: 0,
                     type: "button",
                     class: "border-0 bg-transparent text-[11px] text-[var(--fd-text-muted)] hover:text-[var(--fd-text-primary)] cursor-pointer",
-                    onClick: oe
+                    onClick: le
                   }, " 清空 ")) : I("", !0)
                 ])
               ]),
@@ -5305,7 +5308,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   }),
   emits: /* @__PURE__ */ he(["change"], ["update:modelValue"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "modelValue"), r = a, n = Re(), l = y(() => {
+    const t = Pe(e, "modelValue"), r = a, n = Re(), o = y(() => {
       const { class: i, ...c } = n;
       return c;
     }), d = y(() => String(t.value ?? ""));
@@ -5313,7 +5316,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       const c = i == null ? "" : String(i), v = e.options.find((b) => String(b.value) === c), g = v ? v.value : c;
       t.value = g, r("change", g);
     }
-    return (i, c) => (o(), L(s(Vn), Ve(l.value, {
+    return (i, c) => (l(), L(s(Vn), Ve(o.value, {
       "model-value": d.value,
       disabled: e.disabled,
       orientation: e.orientation,
@@ -5326,7 +5329,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       "onUpdate:modelValue": u
     }), {
       default: $(() => [
-        e.variant === "button" ? (o(!0), m(te, { key: 0 }, ue(e.options, (v) => (o(), L(s(Fa), {
+        e.variant === "button" ? (l(!0), m(te, { key: 0 }, ue(e.options, (v) => (l(), L(s(Fa), {
           key: String(v.value),
           value: String(v.value),
           disabled: e.disabled || v.disabled,
@@ -5343,7 +5346,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
             _(A(v.label), 1)
           ]),
           _: 2
-        }, 1032, ["value", "disabled", "class"]))), 128)) : (o(!0), m(te, { key: 1 }, ue(e.options, (v) => (o(), m("label", {
+        }, 1032, ["value", "disabled", "class"]))), 128)) : (l(!0), m(te, { key: 1 }, ue(e.options, (v) => (l(), m("label", {
           key: String(v.value),
           class: X(s(ee)(
             "inline-flex items-center gap-1.5 font-sans text-[length:var(--fd-font-size-sm)] text-[var(--fd-text-primary)] select-none",
@@ -5371,7 +5374,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       _: 1
     }, 16, ["model-value", "disabled", "orientation", "class"]));
   }
-}), Ys = { class: "flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--fd-radius-lg)]" }, Ws = {
+}), Ws = { class: "flex min-h-0 flex-1 flex-col overflow-hidden rounded-[var(--fd-radius-lg)]" }, Ys = {
   key: 0,
   class: "fd-ui-dialog-header flex shrink-0 items-start justify-between gap-3 px-[var(--fd-dialog-padding)] py-3 border-0 border-b border-solid border-[var(--fd-border-subtle)]"
 }, Gs = { class: "min-w-0 flex-1" }, Ks = { class: "min-h-0 flex-1 overflow-auto p-[var(--fd-dialog-padding)] text-[length:var(--fd-font-size-sm)]" }, Zs = {
@@ -5398,7 +5401,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   }),
   emits: /* @__PURE__ */ he(["close"], ["update:open"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "open"), r = a, n = Re(), l = da("portalHost"), d = y(() => l.value ?? void 0), { modalZIndex: u } = ha(() => t.value, d), i = y(() => {
+    const t = Pe(e, "open"), r = a, n = Re(), o = da("portalHost"), d = y(() => o.value ?? void 0), { modalZIndex: u } = ha(() => t.value, d), i = y(() => {
       const { class: D, style: F, ...M } = n;
       return M;
     }), c = y(() => typeof e.width == "number" ? `${e.width}px` : e.width), v = y(() => [
@@ -5414,12 +5417,12 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
     function V(D) {
       e.closeOnEscape || D.preventDefault();
     }
-    return (D, F) => (o(), L(s(or), {
+    return (D, F) => (l(), L(s(lr), {
       open: t.value,
       "onUpdate:open": g
     }, {
       default: $(() => [
-        D.$slots.trigger ? (o(), L(s(lr), {
+        D.$slots.trigger ? (l(), L(s(or), {
           key: 0,
           "as-child": ""
         }, {
@@ -5453,11 +5456,11 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
               onEscapeKeyDown: V
             }), {
               default: $(() => [
-                h("div", Ys, [
-                  e.title || D.$slots.header || e.showClose ? (o(), m("div", Ws, [
+                h("div", Ws, [
+                  e.title || D.$slots.header || e.showClose ? (l(), m("div", Ys, [
                     h("div", Gs, [
-                      D.$slots.header ? (o(), m(te, { key: 0 }, [
-                        z(s(He), null, {
+                      D.$slots.header ? (l(), m(te, { key: 0 }, [
+                        z(s(We), null, {
                           default: $(() => [
                             z(s(tt), null, {
                               default: $(() => [
@@ -5478,8 +5481,8 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                           title: e.title,
                           description: e.description
                         })
-                      ], 64)) : (o(), m(te, { key: 1 }, [
-                        e.title ? (o(), L(s(tt), {
+                      ], 64)) : (l(), m(te, { key: 1 }, [
+                        e.title ? (l(), L(s(tt), {
                           key: 0,
                           class: "m-0 text-[length:var(--fd-font-size-md)] font-semibold leading-snug text-[var(--fd-text-primary)]"
                         }, {
@@ -5487,7 +5490,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                             _(A(e.title), 1)
                           ]),
                           _: 1
-                        })) : (o(), L(s(He), { key: 1 }, {
+                        })) : (l(), L(s(We), { key: 1 }, {
                           default: $(() => [
                             z(s(tt), null, {
                               default: $(() => [...F[0] || (F[0] = [
@@ -5498,7 +5501,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                           ]),
                           _: 1
                         })),
-                        e.description ? (o(), L(s(at), {
+                        e.description ? (l(), L(s(at), {
                           key: 2,
                           class: "mt-1 mb-0 text-[length:var(--fd-font-size-xs)] leading-normal text-[var(--fd-text-muted)]"
                         }, {
@@ -5506,7 +5509,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                             _(A(e.description), 1)
                           ]),
                           _: 1
-                        })) : (o(), L(s(He), { key: 3 }, {
+                        })) : (l(), L(s(We), { key: 3 }, {
                           default: $(() => [
                             z(s(at), null, {
                               default: $(() => [
@@ -5519,7 +5522,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                         }))
                       ], 64))
                     ]),
-                    e.showClose ? (o(), L(s(ur), {
+                    e.showClose ? (l(), L(s(ur), {
                       key: 0,
                       "aria-label": "关闭",
                       class: "box-border m-0 p-1 inline-flex shrink-0 items-center justify-center rounded-[var(--fd-radius-sm)] border-0 bg-transparent text-[var(--fd-text-muted)] hover:bg-[var(--fd-bg-subtle)] hover:text-[var(--fd-text-primary)] cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--fd-focus-ring)]"
@@ -5532,7 +5535,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                       ]),
                       _: 1
                     })) : I("", !0)
-                  ])) : (o(), L(s(He), { key: 1 }, {
+                  ])) : (l(), L(s(We), { key: 1 }, {
                     default: $(() => [
                       z(s(tt), null, {
                         default: $(() => [...F[1] || (F[1] = [
@@ -5552,13 +5555,13 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                   h("div", Ks, [
                     ae(D.$slots, "default")
                   ]),
-                  D.$slots.footer ? (o(), m("div", Zs, [
+                  D.$slots.footer ? (l(), m("div", Zs, [
                     ae(D.$slots, "footer")
                   ])) : I("", !0)
                 ]),
                 h("div", {
                   ref_key: "portalHost",
-                  ref: l,
+                  ref: o,
                   class: "fd-ui-overlay-portal"
                 }, null, 512)
               ]),
@@ -5598,7 +5601,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   }),
   emits: /* @__PURE__ */ he(["close"], ["update:open"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "open"), r = a, n = Re(), l = da("portalHost"), d = y(() => l.value ?? void 0), { modalZIndex: u } = ha(() => t.value, d), i = y(() => {
+    const t = Pe(e, "open"), r = a, n = Re(), o = da("portalHost"), d = y(() => o.value ?? void 0), { modalZIndex: u } = ha(() => t.value, d), i = y(() => {
       const { class: F, style: M, ...S } = n;
       return S;
     }), c = y(() => typeof e.size == "number" ? `${e.size}px` : e.size), v = y(() => [
@@ -5625,12 +5628,12 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
     function D(F) {
       e.closeOnEscape || F.preventDefault();
     }
-    return (F, M) => (o(), L(s(or), {
+    return (F, M) => (l(), L(s(lr), {
       open: t.value,
       "onUpdate:open": b
     }, {
       default: $(() => [
-        F.$slots.trigger ? (o(), L(s(lr), {
+        F.$slots.trigger ? (l(), L(s(or), {
           key: 0,
           "as-child": ""
         }, {
@@ -5664,10 +5667,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
             }), {
               default: $(() => [
                 h("div", qs, [
-                  e.title || F.$slots.header || e.showClose ? (o(), m("div", Xs, [
+                  e.title || F.$slots.header || e.showClose ? (l(), m("div", Xs, [
                     h("div", Js, [
-                      F.$slots.header ? (o(), m(te, { key: 0 }, [
-                        z(s(He), null, {
+                      F.$slots.header ? (l(), m(te, { key: 0 }, [
+                        z(s(We), null, {
                           default: $(() => [
                             z(s(tt), null, {
                               default: $(() => [
@@ -5688,8 +5691,8 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                           title: e.title,
                           description: e.description
                         })
-                      ], 64)) : (o(), m(te, { key: 1 }, [
-                        e.title ? (o(), L(s(tt), {
+                      ], 64)) : (l(), m(te, { key: 1 }, [
+                        e.title ? (l(), L(s(tt), {
                           key: 0,
                           class: "m-0 text-[length:var(--fd-font-size-md)] font-semibold leading-snug text-[var(--fd-text-primary)]"
                         }, {
@@ -5697,7 +5700,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                             _(A(e.title), 1)
                           ]),
                           _: 1
-                        })) : (o(), L(s(He), { key: 1 }, {
+                        })) : (l(), L(s(We), { key: 1 }, {
                           default: $(() => [
                             z(s(tt), null, {
                               default: $(() => [...M[0] || (M[0] = [
@@ -5708,7 +5711,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                           ]),
                           _: 1
                         })),
-                        e.description ? (o(), L(s(at), {
+                        e.description ? (l(), L(s(at), {
                           key: 2,
                           class: "mt-1 mb-0 text-[length:var(--fd-font-size-xs)] leading-normal text-[var(--fd-text-muted)]"
                         }, {
@@ -5716,7 +5719,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                             _(A(e.description), 1)
                           ]),
                           _: 1
-                        })) : (o(), L(s(He), { key: 3 }, {
+                        })) : (l(), L(s(We), { key: 3 }, {
                           default: $(() => [
                             z(s(at), null, {
                               default: $(() => [
@@ -5729,7 +5732,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                         }))
                       ], 64))
                     ]),
-                    e.showClose ? (o(), L(s(ur), {
+                    e.showClose ? (l(), L(s(ur), {
                       key: 0,
                       "aria-label": "关闭",
                       class: "box-border m-0 p-1 inline-flex shrink-0 items-center justify-center rounded-[var(--fd-radius-sm)] border-0 bg-transparent text-[var(--fd-text-muted)] hover:bg-[var(--fd-bg-subtle)] hover:text-[var(--fd-text-primary)] cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--fd-focus-ring)]"
@@ -5742,7 +5745,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                       ]),
                       _: 1
                     })) : I("", !0)
-                  ])) : (o(), L(s(He), { key: 1 }, {
+                  ])) : (l(), L(s(We), { key: 1 }, {
                     default: $(() => [
                       z(s(tt), null, {
                         default: $(() => [...M[1] || (M[1] = [
@@ -5762,13 +5765,13 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                   h("div", Qs, [
                     ae(F.$slots, "default")
                   ]),
-                  F.$slots.footer ? (o(), m("div", _s, [
+                  F.$slots.footer ? (l(), m("div", _s, [
                     ae(F.$slots, "footer")
                   ])) : I("", !0)
                 ]),
                 h("div", {
                   ref_key: "portalHost",
-                  ref: l,
+                  ref: o,
                   class: "fd-ui-overlay-portal"
                 }, null, 512)
               ]),
@@ -5813,7 +5816,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
         u && (n.value = !1, typeof a.value == "boolean" && a.value && (a.value = !1));
       }
     );
-    const l = y({
+    const o = y({
       get: () => e.disabled ? !1 : typeof a.value == "boolean" ? a.value : n.value,
       set: (u) => {
         const i = e.disabled ? !1 : u;
@@ -5823,13 +5826,13 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       zIndex: r.value,
       ...e.width !== void 0 ? { width: typeof e.width == "number" ? `${e.width}px` : e.width } : {}
     }));
-    return (u, i) => (o(), L(s(Yt), {
-      open: l.value,
-      "onUpdate:open": i[0] || (i[0] = (c) => l.value = c),
+    return (u, i) => (l(), L(s(Wt), {
+      open: o.value,
+      "onUpdate:open": i[0] || (i[0] = (c) => o.value = c),
       modal: e.modal
     }, {
       default: $(() => [
-        z(s(Wt), { "as-child": "" }, {
+        z(s(Yt), { "as-child": "" }, {
           default: $(() => [
             ae(u.$slots, "trigger")
           ]),
@@ -5854,10 +5857,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
               default: $(() => [
                 ae(u.$slots, "default", {
                   close: () => {
-                    l.value = !1;
+                    o.value = !1;
                   }
                 }),
-                e.showArrow ? (o(), L(s(Bn), {
+                e.showArrow ? (l(), L(s(Bn), {
                   key: 0,
                   class: "fill-[var(--fd-bg-elevated)]",
                   width: 10,
@@ -5889,10 +5892,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   },
   setup(e) {
     const a = Re(), { forwardRef: t } = Rn(), { portalTarget: r, zIndex: n } = Qe("tooltip", () => e.to);
-    return (l, d) => (o(), L(s(Nn), { "delay-duration": e.delayDuration }, {
+    return (o, d) => (l(), L(s(Nn), { "delay-duration": e.delayDuration }, {
       default: $(() => [
         z(s(In), {
-          disabled: e.disabled || !e.content && !l.$slots.content
+          disabled: e.disabled || !e.content && !o.$slots.content
         }, {
           default: $(() => [
             z(s(On), Ve(s(a), {
@@ -5900,7 +5903,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
               "as-child": ""
             }), {
               default: $(() => [
-                ae(l.$slots, "default")
+                ae(o.$slots, "default")
               ]),
               _: 3
             }, 16),
@@ -5920,7 +5923,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                   ))
                 }, {
                   default: $(() => [
-                    ae(l.$slots, "content", {}, () => [
+                    ae(o.$slots, "content", {}, () => [
                       _(A(e.content), 1)
                     ]),
                     z(s(jn), {
@@ -5957,29 +5960,31 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   }),
   emits: /* @__PURE__ */ he(["select"], ["update:open"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "open"), r = a, { portalTarget: n, zIndex: l } = Qe("dropdown", () => e.to);
+    const t = Pe(e, "open"), r = a, { portalTarget: n, zIndex: o } = Qe("dropdown", () => e.to);
     function d(u) {
       u.disabled || r("select", u.key, u);
     }
-    return (u, i) => (o(), L(s(Hn), {
+    return (u, i) => (l(), L(s(Hn), {
       open: t.value,
       "onUpdate:open": i[0] || (i[0] = (c) => t.value = c)
     }, {
       default: $(() => [
-        z(s(Yn), { "as-child": "" }, {
+        z(s(Wn), { "as-child": "" }, {
           default: $(() => [
-            ae(u.$slots, "trigger")
+            ae(u.$slots, "trigger", {}, () => [
+              ae(u.$slots, "default")
+            ])
           ]),
           _: 3
         }),
-        z(s(Wn), { to: s(n) }, {
+        z(s(Yn), { to: s(n) }, {
           default: $(() => [
             z(s(Gn), {
               side: e.side,
               align: e.align,
               "side-offset": e.sideOffset,
               "collision-padding": 8,
-              style: ie({ zIndex: s(l) }),
+              style: ie({ zIndex: s(o) }),
               class: X(s(ee)(
                 "fd-ui-dropdown-content box-border min-w-[152px] p-1",
                 "bg-[var(--fd-bg-elevated)] text-[var(--fd-text-primary)] font-sans text-[length:var(--fd-font-size-sm)]",
@@ -5990,14 +5995,14 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
             }, {
               default: $(() => [
                 ae(u.$slots, "content", {}, () => [
-                  (o(!0), m(te, null, ue(e.items, (c, v) => (o(), m(te, {
+                  (l(!0), m(te, null, ue(e.items, (c, v) => (l(), m(te, {
                     key: c.key || v
                   }, [
-                    c.divided || c.type === "separator" ? (o(), L(s(Kn), {
+                    c.divided || c.type === "separator" ? (l(), L(s(Kn), {
                       key: 0,
                       class: "my-1 h-px bg-[var(--fd-border-subtle)]"
                     })) : I("", !0),
-                    c.type === "label" ? (o(), L(s(Zn), {
+                    c.type === "label" ? (l(), L(s(Zn), {
                       key: 1,
                       class: "px-2 py-1 text-[length:var(--fd-font-size-xs)] font-medium text-[var(--fd-text-muted)]"
                     }, {
@@ -6005,7 +6010,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                         _(A(c.label), 1)
                       ]),
                       _: 2
-                    }, 1024)) : c.type !== "separator" ? (o(), L(s(qn), {
+                    }, 1024)) : c.type !== "separator" ? (l(), L(s(qn), {
                       key: 2,
                       disabled: c.disabled,
                       class: X(s(ee)(
@@ -6017,7 +6022,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                       onSelect: (g) => d(c)
                     }, {
                       default: $(() => [
-                        c.icon ? (o(), L(Le(c.icon), {
+                        c.icon ? (l(), L(Le(c.icon), {
                           key: 0,
                           size: 14,
                           class: "shrink-0 opacity-85",
@@ -6051,10 +6056,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   emits: ["select"],
   setup(e, { emit: a }) {
     const t = a, { portalTarget: r, zIndex: n } = Qe("contextMenu", () => e.to);
-    function l(d) {
+    function o(d) {
       d.disabled || t("select", d.key, d);
     }
-    return (d, u) => (o(), L(s(Xn), null, {
+    return (d, u) => (l(), L(s(Xn), null, {
       default: $(() => [
         z(s(Jn), {
           disabled: e.disabled,
@@ -6080,14 +6085,14 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
             }, {
               default: $(() => [
                 ae(d.$slots, "content", {}, () => [
-                  (o(!0), m(te, null, ue(e.items, (i, c) => (o(), m(te, {
+                  (l(!0), m(te, null, ue(e.items, (i, c) => (l(), m(te, {
                     key: i.key || c
                   }, [
-                    i.divided || i.type === "separator" ? (o(), L(s(eo), {
+                    i.divided || i.type === "separator" ? (l(), L(s(el), {
                       key: 0,
                       class: "my-1 h-px bg-[var(--fd-border-subtle)]"
                     })) : I("", !0),
-                    i.type === "label" ? (o(), L(s(to), {
+                    i.type === "label" ? (l(), L(s(tl), {
                       key: 1,
                       class: "px-2 py-1 text-[length:var(--fd-font-size-xs)] font-medium text-[var(--fd-text-muted)]"
                     }, {
@@ -6095,7 +6100,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                         _(A(i.label), 1)
                       ]),
                       _: 2
-                    }, 1024)) : i.type !== "separator" ? (o(), L(s(ao), {
+                    }, 1024)) : i.type !== "separator" ? (l(), L(s(al), {
                       key: 2,
                       disabled: i.disabled,
                       class: X(s(ee)(
@@ -6104,10 +6109,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                         "data-[disabled]:pointer-events-none data-[disabled]:opacity-45",
                         i.danger ? "text-[var(--fd-danger-text)] data-[highlighted]:bg-[var(--fd-danger-soft)]" : "text-[var(--fd-text-primary)] data-[highlighted]:bg-[var(--fd-primary-soft)] data-[highlighted]:text-[var(--accent-foreground)]"
                       )),
-                      onSelect: (v) => l(i)
+                      onSelect: (v) => o(i)
                     }, {
                       default: $(() => [
-                        i.icon ? (o(), L(Le(i.icon), {
+                        i.icon ? (l(), L(Le(i.icon), {
                           key: 0,
                           size: 14,
                           class: "shrink-0 opacity-85",
@@ -6147,16 +6152,16 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   emits: /* @__PURE__ */ he(["change"], ["update:modelValue"]),
   setup(e, { emit: a }) {
     const t = Pe(e, "modelValue"), r = a;
-    function n(l) {
-      t.value = l, r("change", l);
+    function n(o) {
+      t.value = o, r("change", o);
     }
-    return (l, d) => (o(), L(s(ro), {
+    return (o, d) => (l(), L(s(rl), {
       "model-value": t.value,
       class: "fd-ui-tabs flex flex-col min-w-0",
       "onUpdate:modelValue": n
     }, {
       default: $(() => [
-        z(s(no), {
+        z(s(nl), {
           class: X(s(ee)(
             "box-border flex items-center gap-1 min-w-0 overflow-x-auto overflow-y-hidden",
             e.variant === "line" && "border-0 border-b border-solid border-[var(--fd-border-subtle)] gap-4",
@@ -6166,7 +6171,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
           ))
         }, {
           default: $(() => [
-            (o(!0), m(te, null, ue(e.items, (u) => (o(), L(s(oo), {
+            (l(!0), m(te, null, ue(e.items, (u) => (l(), L(s(ll), {
               key: String(u.value),
               value: u.value,
               disabled: u.disabled,
@@ -6191,27 +6196,27 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
               ))
             }, {
               default: $(() => [
-                u.icon ? (o(), L(Le(u.icon), {
+                u.icon ? (l(), L(Le(u.icon), {
                   key: 0,
                   size: 14,
                   class: "shrink-0",
                   "aria-hidden": "true"
                 })) : I("", !0),
                 h("span", null, A(u.label), 1),
-                u.badge !== void 0 && u.badge !== "" ? (o(), m("span", ri, A(u.badge), 1)) : I("", !0)
+                u.badge !== void 0 && u.badge !== "" ? (l(), m("span", ri, A(u.badge), 1)) : I("", !0)
               ]),
               _: 2
             }, 1032, ["value", "disabled", "class"]))), 128))
           ]),
           _: 1
         }, 8, ["class"]),
-        l.$slots.default ? ae(l.$slots, "default", { key: 0 }) : (o(!0), m(te, { key: 1 }, ue(e.items, (u) => (o(), L(s(lo), {
+        o.$slots.default ? ae(o.$slots, "default", { key: 0 }) : (l(!0), m(te, { key: 1 }, ue(e.items, (u) => (l(), L(s(ol), {
           key: `panel:${String(u.value)}`,
           value: u.value,
           class: "pt-3 focus:outline-none"
         }, {
           default: $(() => [
-            ae(l.$slots, `tab-${String(u.value)}`, { tab: u })
+            ae(o.$slots, `tab-${String(u.value)}`, { tab: u })
           ]),
           _: 2
         }, 1032, ["value"]))), 128))
@@ -6219,10 +6224,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       _: 3
     }, 8, ["model-value"]));
   }
-}), oi = {
+}), li = {
   class: "fd-ui-pagination inline-flex flex-wrap items-center gap-2 text-[length:var(--fd-font-size-xs)] text-[var(--fd-text-secondary)] select-none",
   "aria-label": "分页导航"
-}, li = { class: "tabular-nums text-[var(--fd-text-muted)]" }, si = { class: "inline-flex items-center gap-1" }, ii = ["disabled"], di = {
+}, oi = { class: "tabular-nums text-[var(--fd-text-muted)]" }, si = { class: "inline-flex items-center gap-1" }, ii = ["disabled"], di = {
   key: 0,
   class: "px-1 text-[var(--fd-text-muted)]"
 }, ui = ["disabled", "aria-current", "onClick"], ci = ["disabled"], fi = { class: "inline-flex items-center gap-1 text-[var(--fd-text-muted)]" }, mi = ["disabled", "onKeydown"], Dc = /* @__PURE__ */ fe({
@@ -6238,9 +6243,9 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
   },
   emits: ["current-change", "size-change"],
   setup(e, { emit: a }) {
-    const t = e, r = a, n = y(() => Math.max(1, Math.ceil(Math.max(0, t.total) / Math.max(1, t.pageSize)))), l = Te(String(t.currentPage));
+    const t = e, r = a, n = y(() => Math.max(1, Math.ceil(Math.max(0, t.total) / Math.max(1, t.pageSize)))), o = Te(String(t.currentPage));
     Ee(() => t.currentPage, (g) => {
-      l.value = String(g);
+      o.value = String(g);
     });
     const d = y(() => t.pageSizes.map((g) => ({
       label: `${g}条/页`,
@@ -6257,18 +6262,18 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
     function i(g) {
       if (t.disabled) return;
       const b = Math.min(Math.max(1, Math.trunc(g)), n.value);
-      b !== t.currentPage && r("current-change", b), l.value = String(b);
+      b !== t.currentPage && r("current-change", b), o.value = String(b);
     }
     function c(g) {
       const b = Number(g);
       !Number.isFinite(b) || b <= 0 || b === t.pageSize || r("size-change", b);
     }
     function v() {
-      const g = Number(l.value);
-      Number.isFinite(g) && g >= 1 ? i(g) : l.value = String(t.currentPage);
+      const g = Number(o.value);
+      Number.isFinite(g) && g >= 1 ? i(g) : o.value = String(t.currentPage);
     }
-    return (g, b) => (o(), m("nav", oi, [
-      h("span", li, A(e.totalLabel || `共 ${e.total.toLocaleString()} 条`), 1),
+    return (g, b) => (l(), m("nav", li, [
+      h("span", oi, A(e.totalLabel || `共 ${e.total.toLocaleString()} 条`), 1),
       z(yt, {
         size: "sm",
         "model-value": e.pageSize,
@@ -6290,10 +6295,10 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
             "aria-hidden": "true"
           })
         ], 8, ii),
-        (o(!0), m(te, null, ue(u.value, (V) => (o(), m(te, {
+        (l(!0), m(te, null, ue(u.value, (V) => (l(), m(te, {
           key: V.kind === "page" ? V.page : V.key
         }, [
-          V.kind === "ellipsis" ? (o(), m("span", di, "…")) : (o(), m("button", {
+          V.kind === "ellipsis" ? (l(), m("span", di, "…")) : (l(), m("button", {
             key: 1,
             type: "button",
             disabled: e.disabled,
@@ -6318,7 +6323,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       h("span", fi, [
         b[3] || (b[3] = h("span", null, "前往", -1)),
         it(h("input", {
-          "onUpdate:modelValue": b[2] || (b[2] = (V) => l.value = V),
+          "onUpdate:modelValue": b[2] || (b[2] = (V) => o.value = V),
           type: "text",
           inputmode: "numeric",
           "aria-label": "跳转页码",
@@ -6327,7 +6332,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
           onKeydown: bt($e(v, ["prevent"]), ["enter"]),
           onBlur: v
         }, null, 40, mi), [
-          [ft, l.value]
+          [ft, o.value]
         ]),
         b[4] || (b[4] = h("span", null, "页", -1))
       ])
@@ -6376,7 +6381,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       setup(f) {
         return () => f.render();
       }
-    }), n = e, l = t, d = Te(null), u = y(() => {
+    }), n = e, o = t, d = Te(null), u = y(() => {
       const f = n.columns || [], p = new Array(f.length).fill(0), x = new Array(f.length).fill(0);
       let B = 0, P = -1;
       for (let C = 0; C < f.length; C++) {
@@ -6422,7 +6427,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
     }
     function M(f) {
       const p = f.target;
-      p && l("scroll", {
+      p && o("scroll", {
         scrollLeft: p.scrollLeft,
         scrollTop: p.scrollTop,
         target: p
@@ -6432,7 +6437,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       const P = n.rowEventHandlers?.[f];
       typeof P == "function" && P({ rowData: p, rowIndex: x, event: B });
     }
-    return Ee(() => [n.data.length, n.rowHeight, n.estimatedRowHeight], () => {
+    return Ee(() => [n.data.length, n.rowHeight, n.estimatedRowHeight, u.value.totalWidth], () => {
       vt(() => b.value.measure());
     }), a({
       scrollTo: (f) => {
@@ -6446,7 +6451,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
         b.value.scrollToIndex(f, { align: "auto" });
       },
       getScrollElement: () => d.value
-    }), (f, p) => (o(), m("div", {
+    }), (f, p) => (l(), m("div", {
       class: X(["fd-dg", { "is-loading": e.loading }])
     }, [
       h("div", {
@@ -6464,37 +6469,37 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
             role: "row",
             style: ie({ height: `${e.headerHeight}px` })
           }, [
-            (o(!0), m(te, null, ue(u.value.cols, (x, B) => (o(), m("div", {
+            (l(!0), m(te, null, ue(u.value.cols, (x, B) => (l(), m("div", {
               key: x.key,
               role: "columnheader",
               "aria-label": x.title || x.key,
               class: X(["fd-dg__header-cell", [x.headerClass, c(B)]]),
               style: ie(i(B, !0))
             }, [
-              x.headerCellRenderer ? (o(), L(s(r), {
+              x.headerCellRenderer ? (l(), L(s(r), {
                 key: 0,
                 render: () => x.headerCellRenderer({ column: x, columnIndex: B })
-              }, null, 8, ["render"])) : (o(), m("span", bi, A(x.title ?? x.key), 1))
+              }, null, 8, ["render"])) : (l(), m("span", bi, A(x.title ?? x.key), 1))
             ], 14, vi))), 128))
           ], 4),
-          e.fixedData && e.fixedData.length > 0 ? (o(), m("div", {
+          e.fixedData && e.fixedData.length > 0 ? (l(), m("div", {
             key: 0,
             class: "fd-dg__fixed-rows",
             style: ie({ top: `${e.headerHeight}px` })
           }, [
-            (o(!0), m(te, null, ue(e.fixedData, (x, B) => (o(), m("div", {
+            (l(!0), m(te, null, ue(e.fixedData, (x, B) => (l(), m("div", {
               key: `fixed:${F(x, B)}`,
               role: "row",
               class: X(["fd-dg__row fd-dg__row--fixed", e.rowClass ? e.rowClass({ rowData: x, rowIndex: B }) : ""]),
               style: ie({ minHeight: `${g.value}px` })
             }, [
-              (o(!0), m(te, null, ue(u.value.cols, (P, E) => (o(), m("div", {
+              (l(!0), m(te, null, ue(u.value.cols, (P, E) => (l(), m("div", {
                 key: P.key,
                 role: "gridcell",
                 class: X(["fd-dg__cell", [P.class, c(E)]]),
                 style: ie(i(E, !1))
               }, [
-                P.cellRenderer ? (o(), L(s(r), {
+                P.cellRenderer ? (l(), L(s(r), {
                   key: 0,
                   render: () => P.cellRenderer({
                     rowData: x,
@@ -6503,16 +6508,16 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                     columnIndex: E,
                     cellData: x[P.dataKey || P.key]
                   })
-                }, null, 8, ["render"])) : (o(), m("span", gi, A(x[P.dataKey || P.key] ?? ""), 1))
+                }, null, 8, ["render"])) : (l(), m("span", gi, A(x[P.dataKey || P.key] ?? ""), 1))
               ], 6))), 128))
             ], 6))), 128))
           ], 4)) : I("", !0),
-          e.data.length > 0 ? (o(), m("div", {
+          e.data.length > 0 ? (l(), m("div", {
             key: 1,
             class: "fd-dg__body",
             style: ie({ height: `${D.value}px` })
           }, [
-            (o(!0), m(te, null, ue(V.value, (x) => (o(), m("div", {
+            (l(!0), m(te, null, ue(V.value, (x) => (l(), m("div", {
               key: F(e.data[x.index], x.index),
               ref_for: !0,
               ref: v.value ? (B) => {
@@ -6537,13 +6542,13 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
               onDblclick: (B) => S("onDblclick", e.data[x.index], x.index, B),
               onContextmenu: (B) => S("onContextmenu", e.data[x.index], x.index, B)
             }, [
-              (o(!0), m(te, null, ue(u.value.cols, (B, P) => (o(), m("div", {
+              (l(!0), m(te, null, ue(u.value.cols, (B, P) => (l(), m("div", {
                 key: B.key,
                 role: "gridcell",
                 class: X(["fd-dg__cell", [B.class, c(P)]]),
                 style: ie(i(P, !1))
               }, [
-                B.cellRenderer ? (o(), L(s(r), {
+                B.cellRenderer ? (l(), L(s(r), {
                   key: 0,
                   render: () => B.cellRenderer({
                     rowData: e.data[x.index],
@@ -6552,18 +6557,18 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
                     columnIndex: P,
                     cellData: e.data[x.index][B.dataKey || B.key]
                   })
-                }, null, 8, ["render"])) : (o(), m("span", pi, A(e.data[x.index][B.dataKey || B.key] ?? ""), 1))
+                }, null, 8, ["render"])) : (l(), m("span", pi, A(e.data[x.index][B.dataKey || B.key] ?? ""), 1))
               ], 6))), 128))
             ], 46, hi))), 128))
           ], 4)) : I("", !0)
         ], 4),
-        !e.data.length && !(e.fixedData && e.fixedData.length) ? (o(), m("div", yi, [
+        !e.data.length && !(e.fixedData && e.fixedData.length) ? (l(), m("div", yi, [
           ae(f.$slots, "empty", {}, () => [
             h("span", null, A(e.emptyText), 1)
           ], !0)
         ])) : I("", !0)
       ], 544),
-      e.loading ? (o(), m("div", xi, [
+      e.loading ? (l(), m("div", xi, [
         h("div", ki, [
           z(Dr, {
             size: "lg",
@@ -6573,7 +6578,7 @@ const Ts = ["id", "name", "placeholder", "disabled", "readonly", "onKeydown"], M
       ])) : I("", !0)
     ], 2));
   }
-}), Fc = /* @__PURE__ */ Oe(wi, [["__scopeId", "data-v-56369e73"]]);
+}), Fc = /* @__PURE__ */ Oe(wi, [["__scopeId", "data-v-290b8e72"]]);
 async function $i(e) {
   const a = String(e ?? "");
   if (!a) return !1;
@@ -6587,13 +6592,13 @@ async function $i(e) {
     ".fd-ui-confirm-content, .fd-ui-drawer-content, .fd-ui-dialog-content, .fd-wmodal__box"
   ) || document.body, n = document.createElement("textarea");
   n.value = a, n.readOnly = !0, n.style.position = "fixed", n.style.left = "-9999px", n.style.top = "0", r.appendChild(n), n.focus({ preventScroll: !0 }), n.select(), n.setSelectionRange(0, a.length);
-  let l = !1;
+  let o = !1;
   try {
-    l = document.execCommand("copy");
+    o = document.execCommand("copy");
   } catch {
-    l = !1;
+    o = !1;
   }
-  return n.remove(), t?.focus?.({ preventScroll: !0 }), l;
+  return n.remove(), t?.focus?.({ preventScroll: !0 }), o;
 }
 const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" }, Si = { class: "flex min-h-0 flex-1 flex-col overflow-hidden" }, zi = ["onKeydown"], Ti = {
   role: "status",
@@ -6621,14 +6626,14 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
   emits: /* @__PURE__ */ he(["confirm", "cancel"], ["update:open"]),
   setup(e, { emit: a }) {
     const t = Pe(e, "open"), r = a, n = ce("");
-    let l = !1;
+    let o = !1;
     async function d() {
       window.getSelection()?.toString() || (n.value = await $i(e.message) ? "已复制" : "复制失败，请手动复制");
     }
     Ee(
       () => t.value,
       (D) => {
-        D ? (l = !1, n.value = "") : l || (l = !0, r("cancel"));
+        D ? (o = !1, n.value = "") : o || (o = !0, r("cancel"));
       }
     );
     const u = y(() => {
@@ -6666,7 +6671,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
       }
     }), i = y(() => e.danger || e.tone === "error");
     function c(D) {
-      l || (l = !0, t.value = !1, r(D === "confirm" ? "confirm" : "cancel"));
+      o || (o = !0, t.value = !1, r(D === "confirm" ? "confirm" : "cancel"));
     }
     function v() {
       c("confirm");
@@ -6680,21 +6685,21 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
     function V(D) {
       e.closeOnEscape || D.preventDefault();
     }
-    return (D, F) => (o(), L(s(so), {
+    return (D, F) => (l(), L(s(sl), {
       open: t.value,
       "onUpdate:open": b
     }, {
       default: $(() => [
-        z(s(io), { to: e.to }, {
+        z(s(il), { to: e.to }, {
           default: $(() => [
-            z(s(uo), {
+            z(s(dl), {
               style: ie({ zIndex: e.zIndex }),
               class: X(s(ee)(
                 "fd-ui-confirm-overlay fixed inset-0 bg-[var(--fd-bg-overlay)] backdrop-blur-[1px]",
                 e.containerClass
               ))
             }, null, 8, ["style", "class"]),
-            z(s(co), {
+            z(s(ul), {
               style: ie({ zIndex: e.zIndex }),
               class: X(s(ee)(
                 "fd-ui-confirm-content fixed inset-0 m-auto h-fit max-h-[min(86vh,calc(100vh-32px))]",
@@ -6715,10 +6720,10 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                     )),
                     "aria-hidden": "true"
                   }, [
-                    (o(), L(Le(u.value.icon), { size: 18 }))
+                    (l(), L(Le(u.value.icon), { size: 18 }))
                   ], 2),
                   h("div", Si, [
-                    e.title ? (o(), L(s(Pa), {
+                    e.title ? (l(), L(s(Pa), {
                       key: 0,
                       class: X(s(ee)("m-0 shrink-0 text-[15px] font-semibold leading-snug", u.value.titleClass))
                     }, {
@@ -6726,7 +6731,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                         _(A(e.title), 1)
                       ]),
                       _: 1
-                    }, 8, ["class"])) : (o(), L(s(He), { key: 1 }, {
+                    }, 8, ["class"])) : (l(), L(s(We), { key: 1 }, {
                       default: $(() => [
                         z(s(Pa), null, {
                           default: $(() => [...F[0] || (F[0] = [
@@ -6737,7 +6742,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                       ]),
                       _: 1
                     })),
-                    e.message ? (o(), m("div", {
+                    e.message ? (l(), m("div", {
                       key: 2,
                       "data-fd-confirm-body": "",
                       class: "min-h-0 flex-1 overflow-y-auto rounded pr-1 cursor-pointer select-text hover:bg-[var(--fd-bg-subtle)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--fd-primary)]",
@@ -6762,7 +6767,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                         _: 1
                       }, 8, ["class"]),
                       h("span", Ti, A(n.value), 1)
-                    ], 40, zi)) : (o(), L(s(He), { key: 3 }, {
+                    ], 40, zi)) : (l(), L(s(We), { key: 3 }, {
                       default: $(() => [
                         z(s(Aa), null, {
                           default: $(() => [
@@ -6776,7 +6781,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                   ])
                 ]),
                 h("div", Mi, [
-                  e.mode === "confirm" ? (o(), L(s(fo), {
+                  e.mode === "confirm" ? (l(), L(s(cl), {
                     key: 0,
                     class: X(s(ee)(
                       "box-border m-0 h-[var(--fd-control-height)] min-w-[76px] px-3.5 inline-flex items-center justify-center",
@@ -6830,7 +6835,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
   },
   emits: ["clickToast", "dismiss", "pause", "resume", "undo", "action"],
   setup(e, { emit: a }) {
-    const t = a, r = ce(!1), n = ce(!1), l = ce([]), d = y(() => r.value || n.value), u = y(() => Number.isFinite(e.maxVisible) ? Math.max(1, Math.floor(e.maxVisible)) : 3), i = y(() => d.value ? e.toasts : e.toasts.slice(-u.value)), c = y(() => Math.max(0, e.toasts.length - u.value));
+    const t = a, r = ce(!1), n = ce(!1), o = ce([]), d = y(() => r.value || n.value), u = y(() => Number.isFinite(e.maxVisible) ? Math.max(1, Math.floor(e.maxVisible)) : 3), i = y(() => d.value ? e.toasts : e.toasts.slice(-u.value)), c = y(() => Math.max(0, e.toasts.length - u.value));
     function v(M, S) {
       M === "hover" ? r.value = S : n.value = S;
       for (const f of e.toasts)
@@ -6848,13 +6853,13 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
       M.currentTarget.contains(M.relatedTarget) || v("focus", !1);
     }
     async function b(M, S) {
-      if (!l.value.includes(M.id)) {
-        l.value = [...l.value, M.id], t(S === "undo" ? "undo" : "action", M);
+      if (!o.value.includes(M.id)) {
+        o.value = [...o.value, M.id], t(S === "undo" ? "undo" : "action", M);
         try {
           S === "undo" ? await M.undo?.onUndo() : await M.action?.onClick();
         } catch {
         } finally {
-          l.value = l.value.filter((f) => f !== M.id), t("dismiss", M.id);
+          o.value = o.value.filter((f) => f !== M.id), t("dismiss", M.id);
         }
       }
     }
@@ -6887,8 +6892,8 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
           return "border-[color-mix(in_srgb,var(--fd-info)_32%,var(--fd-border-subtle))] text-[var(--fd-info-text)]";
       }
     }
-    return (M, S) => (o(), L(Qa, { to: "body" }, [
-      e.toasts.length > 0 ? (o(), m("div", {
+    return (M, S) => (l(), L(Qa, { to: "body" }, [
+      e.toasts.length > 0 ? (l(), m("div", {
         key: 0,
         style: ie({ zIndex: e.zIndex }),
         class: "fd-ui-toast-viewport pointer-events-auto fixed top-5 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 max-w-[calc(100vw-24px)]",
@@ -6900,7 +6905,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
         onFocusin: S[3] || (S[3] = (f) => v("focus", !0)),
         onFocusout: g
       }, [
-        (o(!0), m(te, null, ue(i.value, (f) => (o(), m("div", {
+        (l(!0), m(te, null, ue(i.value, (f) => (l(), m("div", {
           key: f.id,
           role: "status",
           "data-fd-toast-type": f.type,
@@ -6916,25 +6921,25 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
           onMouseenter: (p) => t("pause", f.id),
           onMouseleave: (p) => !d.value && t("resume", f.id)
         }, [
-          (o(), L(Le(f.loading ? s(Et) : D(f.type)), {
+          (l(), L(Le(f.loading ? s(Et) : D(f.type)), {
             size: 15,
             class: X(s(ee)("shrink-0", (f.loading || f.type === "loading") && "fd-ui-toast__spinner")),
             "aria-hidden": "true"
           }, null, 8, ["class"])),
           h("div", Pi, [
             h("span", Ai, A(f.message), 1),
-            f.description ? (o(), m("p", Vi, A(f.description), 1)) : I("", !0)
+            f.description ? (l(), m("p", Vi, A(f.description), 1)) : I("", !0)
           ]),
-          f.undo ? (o(), m("button", {
+          f.undo ? (l(), m("button", {
             key: 0,
-            disabled: l.value.includes(f.id),
+            disabled: o.value.includes(f.id),
             type: "button",
             class: "fd-ui-toast__undo rounded-[var(--fd-radius-sm)] border-0 bg-transparent p-1 font-medium text-[var(--fd-primary)] cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--fd-focus-ring)]",
             onClick: $e((p) => b(f, "undo"), ["stop"])
           }, A(f.undo.label || "撤销"), 9, Ei)) : I("", !0),
-          f.action ? (o(), m("button", {
+          f.action ? (l(), m("button", {
             key: 1,
-            disabled: l.value.includes(f.id),
+            disabled: o.value.includes(f.id),
             type: "button",
             class: "fd-ui-toast__action rounded-[var(--fd-radius-sm)] border-0 bg-transparent p-1 font-medium text-[var(--fd-primary)] cursor-pointer focus-visible:outline-none focus-visible:shadow-[var(--fd-focus-ring)]",
             onClick: $e((p) => b(f, "action"), ["stop"])
@@ -6951,7 +6956,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
             })
           ], 8, Ri)
         ], 42, Fi))), 128)),
-        c.value > 0 ? (o(), m("button", {
+        c.value > 0 ? (l(), m("button", {
           key: 0,
           type: "button",
           class: "fd-ui-toast__stack-preview pointer-events-auto px-4 py-1 rounded-[var(--fd-radius-md)] border border-solid border-[var(--fd-border-subtle)] bg-[var(--fd-bg-elevated)] text-[var(--fd-text-muted)] text-[length:var(--fd-font-size-xs)] shadow-[var(--fd-shadow-sm)] cursor-pointer",
@@ -6978,11 +6983,11 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
   emits: ["layout"],
   setup(e, { emit: a }) {
     const t = a;
-    return (r, n) => (o(), L(s(mo), {
+    return (r, n) => (l(), L(s(fl), {
       direction: e.direction,
       "auto-save-id": e.autoSaveId,
       class: X(s(ee)("fd-ui-split-pane min-h-0 min-w-0 h-full w-full", e.class)),
-      onLayout: n[0] || (n[0] = (l) => t("layout", [...l]))
+      onLayout: n[0] || (n[0] = (o) => t("layout", [...o]))
     }, {
       default: $(() => [
         z(s(Va), {
@@ -7000,7 +7005,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
           ]),
           _: 3
         }, 8, ["default-size", "min-size", "max-size", "collapsible"]),
-        z(s(vo), {
+        z(s(ml), {
           disabled: e.disabled,
           "aria-label": "调整面板大小",
           class: X(s(ee)(
@@ -7016,7 +7021,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
               "aria-hidden": "true",
               class: X(e.direction === "horizontal" ? "fd-ui-split-pane__line w-px h-full" : "fd-ui-split-pane__line h-px w-full")
             }, null, 2),
-            (o(), L(Le(e.direction === "horizontal" ? s(vn) : s(bn)), {
+            (l(), L(Le(e.direction === "horizontal" ? s(vn) : s(bn)), {
               size: 14,
               "aria-hidden": "true",
               class: "absolute bg-[var(--fd-bg-surface)]"
@@ -7043,7 +7048,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
       _: 3
     }, 8, ["direction", "auto-save-id", "class"]));
   }
-}), Pc = /* @__PURE__ */ Oe(Li, [["__scopeId", "data-v-62059475"]]), Ui = { class: "fd-ui-stepper text-[var(--fd-text-primary)] font-sans" }, ji = { key: 2 }, Hi = { class: "min-w-0" }, Yi = {
+}), Pc = /* @__PURE__ */ Oe(Li, [["__scopeId", "data-v-62059475"]]), Ui = { class: "fd-ui-stepper text-[var(--fd-text-primary)] font-sans" }, ji = { key: 2 }, Hi = { class: "min-w-0" }, Wi = {
   key: 0,
   class: "pt-4"
 }, Ac = /* @__PURE__ */ fe({
@@ -7063,21 +7068,21 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
     const t = Pe(e, "modelValue"), r = a;
     function n(d, u, i) {
       const c = d.value ?? u + 1;
-      i.ctrlKey || d.disabled || e.linear && c > t.value + 1 || l(c);
+      i.ctrlKey || d.disabled || e.linear && c > t.value + 1 || o(c);
     }
-    function l(d) {
+    function o(d) {
       d === void 0 || d === t.value || (t.value = d, r("change", d));
     }
-    return (d, u) => (o(), m("div", Ui, [
-      z(s(bo), {
+    return (d, u) => (l(), m("div", Ui, [
+      z(s(vl), {
         "model-value": t.value,
         orientation: e.orientation,
         linear: e.linear,
         class: X(s(ee)("flex gap-3", e.orientation === "vertical" ? "flex-col" : "items-start")),
-        "onUpdate:modelValue": l
+        "onUpdate:modelValue": o
       }, {
         default: $(() => [
-          (o(!0), m(te, null, ue(e.steps, (i, c) => (o(), L(s(go), {
+          (l(!0), m(te, null, ue(e.steps, (i, c) => (l(), L(s(bl), {
             key: i.value ?? c + 1,
             step: i.value ?? c + 1,
             disabled: i.disabled,
@@ -7085,7 +7090,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
             class: X(s(ee)("group relative min-w-0 flex-1", e.orientation === "vertical" && "pb-3"))
           }, {
             default: $(({ state: v }) => [
-              z(s(ho), {
+              z(s(gl), {
                 onClick: (g) => n(i, c, g),
                 class: X(s(ee)(
                   "flex items-center gap-2 p-0 border-0 bg-transparent text-inherit text-left cursor-pointer",
@@ -7094,7 +7099,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                 ))
               }, {
                 default: $(() => [
-                  z(s(po), {
+                  z(s(hl), {
                     class: X(s(ee)(
                       "flex shrink-0 items-center justify-center rounded-full border border-solid border-[var(--fd-border-default)]",
                       "bg-[var(--fd-bg-subtle)] text-[var(--fd-text-muted)]",
@@ -7104,26 +7109,26 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                     ))
                   }, {
                     default: $(() => [
-                      v === "completed" ? (o(), L(s(gt), {
+                      v === "completed" ? (l(), L(s(gt), {
                         key: 0,
                         size: 14,
                         "aria-hidden": "true"
-                      })) : i.icon ? (o(), L(Le(i.icon), {
+                      })) : i.icon ? (l(), L(Le(i.icon), {
                         key: 1,
                         size: 14,
                         "aria-hidden": "true"
-                      })) : (o(), m("span", ji, A(i.value ?? c + 1), 1))
+                      })) : (l(), m("span", ji, A(i.value ?? c + 1), 1))
                     ]),
                     _: 2
                   }, 1032, ["class"]),
                   h("span", Hi, [
-                    z(s(yo), { class: "block text-[length:var(--fd-font-size-sm)] font-medium" }, {
+                    z(s(pl), { class: "block text-[length:var(--fd-font-size-sm)] font-medium" }, {
                       default: $(() => [
                         _(A(i.title), 1)
                       ]),
                       _: 2
                     }, 1024),
-                    i.description && !e.compact ? (o(), L(s(xo), {
+                    i.description && !e.compact ? (l(), L(s(yl), {
                       key: 0,
                       class: "block mt-1 text-[length:var(--fd-font-size-xs)] text-[var(--fd-text-muted)]"
                     }, {
@@ -7136,7 +7141,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
                 ]),
                 _: 2
               }, 1032, ["onClick", "class"]),
-              c < e.steps.length - 1 ? (o(), L(s(ko), {
+              c < e.steps.length - 1 ? (l(), L(s(xl), {
                 key: 0,
                 class: X(s(ee)(
                   "bg-[var(--fd-border-default)] group-data-[state=completed]:bg-[var(--fd-primary)]",
@@ -7149,7 +7154,7 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
         ]),
         _: 1
       }, 8, ["model-value", "orientation", "linear", "class"]),
-      d.$slots[`step-${t.value}`] || d.$slots.content ? (o(), m("div", Yi, [
+      d.$slots[`step-${t.value}`] || d.$slots.content ? (l(), m("div", Wi, [
         ae(d.$slots, `step-${t.value}`, { step: t.value }, () => [
           ae(d.$slots, "content", { step: t.value })
         ])
@@ -7157,11 +7162,11 @@ const Ci = { class: "flex min-h-0 flex-1 items-stretch gap-3 overflow-hidden" },
     ]));
   }
 });
-let Ya = 0;
+let Wa = 0;
 function Ar() {
-  return Ya += 1, `fd-filter-${Date.now().toString(36)}-${Ya}`;
+  return Wa += 1, `fd-filter-${Date.now().toString(36)}-${Wa}`;
 }
-function Wi(e = "", a, t = "") {
+function Yi(e = "", a, t = "") {
   return {
     kind: "rule",
     id: Ar(),
@@ -7180,11 +7185,11 @@ function At(e) {
 function Vr(e) {
   return e !== "is_empty" && e !== "not_empty";
 }
-function oa(e) {
+function la(e) {
   return e == null || e === "" || Array.isArray(e) && e.length === 0;
 }
 function Er(e) {
-  return e.field.trim() !== "" && (!Vr(e.operator) || !oa(e.value));
+  return e.field.trim() !== "" && (!Vr(e.operator) || !la(e.value));
 }
 function pa(e) {
   return e.kind === "group" ? { ...e, children: e.children.map(pa) } : { ...e, value: Array.isArray(e.value) ? [...e.value] : e.value };
@@ -7201,7 +7206,7 @@ function Br(e) {
 function Rr(e) {
   return e.children.reduce((a, t) => a + (t.kind === "group" ? Rr(t) : Number(Er(t))), 0);
 }
-function Wa(e) {
+function Ya(e) {
   if (typeof e == "number") return Number.isFinite(e) ? e : null;
   if (e instanceof Date) return Number.isFinite(e.getTime()) ? e.getTime() : null;
   if (typeof e != "string" || e.trim() === "") return null;
@@ -7216,9 +7221,9 @@ function Gi(e, a) {
     case "neq":
       return t !== r;
     case "is_empty":
-      return oa(t);
+      return la(t);
     case "not_empty":
-      return !oa(t);
+      return !la(t);
     case "contains":
       return Array.isArray(t) ? t.includes(r) : typeof t == "string" && t.includes(String(r));
     case "not_contains":
@@ -7228,8 +7233,8 @@ function Gi(e, a) {
     case "in":
       return Array.isArray(r) && r.includes(t);
     default: {
-      const n = Wa(t), l = Wa(r);
-      return n === null || l === null || typeof n != typeof l ? !1 : a.operator === "gt" ? n > l : a.operator === "gte" ? n >= l : a.operator === "lt" ? n < l : a.operator === "lte" ? n <= l : !1;
+      const n = Ya(t), o = Ya(r);
+      return n === null || o === null || typeof n != typeof o ? !1 : a.operator === "gt" ? n > o : a.operator === "gte" ? n >= o : a.operator === "lt" ? n < o : a.operator === "lte" ? n <= o : !1;
     }
   }
 }
@@ -7273,7 +7278,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
       in: "属于",
       is_empty: "为空",
       not_empty: "不为空"
-    }, l = [{ value: "and", label: "AND · 且" }, { value: "or", label: "OR · 或" }], d = y(() => e.fields.map((p) => ({ value: p.key, label: p.label }))), u = y(() => Rr(t.value));
+    }, o = [{ value: "and", label: "AND · 且" }, { value: "or", label: "OR · 或" }], d = y(() => e.fields.map((p) => ({ value: p.key, label: p.label }))), u = y(() => Rr(t.value));
     function i(p) {
       return e.fields.find((x) => x.key === p.field);
     }
@@ -7298,7 +7303,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
       v({ ...t.value, children: t.value.children.filter((x) => x.id !== p) });
     }
     function V() {
-      e.fields.length !== 0 && v({ ...t.value, children: [...t.value.children, Wi(e.fields[0])] });
+      e.fields.length !== 0 && v({ ...t.value, children: [...t.value.children, Yi(e.fields[0])] });
     }
     function D() {
       e.depth >= Math.max(0, e.maxDepth) || v({ ...t.value, children: [...t.value.children, ea()] });
@@ -7330,7 +7335,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
     }
     return (p, x) => {
       const B = rn("FdFilterBuilder", !0);
-      return o(), m("section", {
+      return l(), m("section", {
         class: X(["fd-ui-filter-builder rounded-[var(--fd-radius-md)] border border-solid border-[var(--fd-border-default)] text-[var(--fd-text-primary)] font-sans", [
           e.compact ? "p-2.5" : "p-3.5",
           e.depth > 0 ? "fd-ui-filter-builder--nested bg-[var(--fd-bg-subtle)]" : "bg-[var(--fd-bg-surface)]"
@@ -7341,7 +7346,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
           h("div", Xi, [
             z(yt, {
               "model-value": t.value.logic,
-              options: l,
+              options: o,
               disabled: e.disabled,
               "aria-label": "条件关系",
               class: "w-28",
@@ -7360,10 +7365,10 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
           ])
         ]),
         h("div", Qi, [
-          (o(!0), m(te, null, ue(t.value.children, (P) => (o(), m(te, {
+          (l(!0), m(te, null, ue(t.value.children, (P) => (l(), m(te, {
             key: P.id
           }, [
-            P.kind === "group" ? (o(), L(B, {
+            P.kind === "group" ? (l(), L(B, {
               key: 0,
               "model-value": P,
               fields: e.fields,
@@ -7388,7 +7393,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
                 }, 8, ["disabled", "onClick"])
               ]),
               _: 2
-            }, 1032, ["model-value", "fields", "max-depth", "depth", "disabled", "compact", "onUpdate:modelValue"])) : (o(), m("div", _i, [
+            }, 1032, ["model-value", "fields", "max-depth", "depth", "disabled", "compact", "onUpdate:modelValue"])) : (l(), m("div", _i, [
               z(yt, {
                 "model-value": P.field,
                 options: d.value,
@@ -7406,8 +7411,8 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
                 "onUpdate:modelValue": (E) => M(P, E)
               }, null, 8, ["model-value", "options", "disabled", "size", "onUpdate:modelValue"]),
               h("div", ed, [
-                s(Vr)(P.operator) ? (o(), m(te, { key: 0 }, [
-                  i(P)?.type === "select" && P.operator !== "in" ? (o(), L(yt, {
+                s(Vr)(P.operator) ? (l(), m(te, { key: 0 }, [
+                  i(P)?.type === "select" && P.operator !== "in" ? (l(), L(yt, {
                     key: 0,
                     "model-value": S(P),
                     options: i(P)?.options ?? [],
@@ -7415,7 +7420,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
                     "aria-label": "筛选值",
                     size: e.compact ? "sm" : "md",
                     "onUpdate:modelValue": (E) => f(P, E)
-                  }, null, 8, ["model-value", "options", "disabled", "size", "onUpdate:modelValue"])) : (o(), L(Fr, {
+                  }, null, 8, ["model-value", "options", "disabled", "size", "onUpdate:modelValue"])) : (l(), L(Fr, {
                     key: 1,
                     "model-value": S(P),
                     type: P.operator === "in" ? "text" : i(P)?.type === "date" ? "date" : i(P)?.type === "number" ? "number" : "text",
@@ -7425,7 +7430,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
                     "aria-label": "筛选值",
                     "onUpdate:modelValue": (E) => f(P, E)
                   }, null, 8, ["model-value", "type", "placeholder", "disabled", "size", "onUpdate:modelValue"]))
-                ], 64)) : (o(), m("span", td, "无需填写筛选值"))
+                ], 64)) : (l(), m("span", td, "无需填写筛选值"))
               ]),
               z(Xe, {
                 variant: "ghost",
@@ -7455,7 +7460,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
             ])]),
             _: 1
           }, 8, ["disabled"]),
-          e.depth < e.maxDepth ? (o(), L(Xe, {
+          e.depth < e.maxDepth ? (l(), L(Xe, {
             key: 0,
             variant: "default",
             size: "sm",
@@ -7474,7 +7479,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
 }), Vc = /* @__PURE__ */ Oe(rd, [["__scopeId", "data-v-b17ae384"]]), nd = {
   class: "inline-flex items-center gap-1.5 text-[length:var(--fd-font-size-sm)]",
   "aria-live": "polite"
-}, od = { class: "flex flex-1 flex-wrap items-center gap-2" }, ld = /* @__PURE__ */ fe({
+}, ld = { class: "flex flex-1 flex-wrap items-center gap-2" }, od = /* @__PURE__ */ fe({
   name: "FdBulkActionBar",
   __name: "FdBulkActionBar",
   props: {
@@ -7488,9 +7493,9 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
   emits: ["action", "clear"],
   setup(e, { emit: a }) {
     const t = a;
-    return (r, n) => (o(), L(nn, { name: "fd-bulk-action" }, {
+    return (r, n) => (l(), L(nn, { name: "fd-bulk-action" }, {
       default: $(() => [
-        e.selectedCount > 0 || e.showWhenEmpty ? (o(), m("div", {
+        e.selectedCount > 0 || e.showWhenEmpty ? (l(), m("div", {
           key: 0,
           role: "toolbar",
           "aria-label": "批量操作",
@@ -7516,21 +7521,21 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
             }),
             _(" " + A(e.unitLabel), 1)
           ]),
-          h("div", od, [
-            (o(!0), m(te, null, ue(e.actions, (l) => (o(), L(Xe, {
-              key: l.key,
-              variant: l.variant ?? "default",
-              disabled: l.disabled,
-              loading: l.loading,
-              onClick: (d) => t("action", l.key)
+          h("div", ld, [
+            (l(!0), m(te, null, ue(e.actions, (o) => (l(), L(Xe, {
+              key: o.key,
+              variant: o.variant ?? "default",
+              disabled: o.disabled,
+              loading: o.loading,
+              onClick: (d) => t("action", o.key)
             }, {
               default: $(() => [
-                l.icon ? (o(), L(Le(l.icon), {
+                o.icon ? (l(), L(Le(o.icon), {
                   key: 0,
                   size: 14,
                   "aria-hidden": "true"
                 })) : I("", !0),
-                _(" " + A(l.label), 1)
+                _(" " + A(o.label), 1)
               ]),
               _: 2
             }, 1032, ["variant", "disabled", "loading", "onClick"]))), 128)),
@@ -7538,7 +7543,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
           ]),
           z(Xe, {
             variant: "ghost",
-            onClick: n[0] || (n[0] = (l) => t("clear"))
+            onClick: n[0] || (n[0] = (o) => t("clear"))
           }, {
             default: $(() => [
               z(s(Ae), {
@@ -7554,7 +7559,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
       _: 3
     }));
   }
-}), Ec = /* @__PURE__ */ Oe(ld, [["__scopeId", "data-v-d20acbbb"]]), sd = ["data-variant"], id = {
+}), Ec = /* @__PURE__ */ Oe(od, [["__scopeId", "data-v-d20acbbb"]]), sd = ["data-variant"], id = {
   key: 1,
   class: "fd-ui-skeleton__card"
 }, dd = { class: "fd-ui-skeleton__body" }, ud = {
@@ -7576,10 +7581,10 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
       width: e.width ?? (e.variant === "circle" ? e.height ?? "2.5rem" : void 0),
       height: e.height ?? (e.variant === "circle" ? e.width ?? "2.5rem" : void 0)
     }));
-    function n(l, d, u) {
-      return Number.isFinite(l) ? Math.max(1, Math.min(u, Math.floor(l))) : d;
+    function n(o, d, u) {
+      return Number.isFinite(o) ? Math.max(1, Math.min(u, Math.floor(o))) : d;
     }
-    return (l, d) => (o(), m("div", {
+    return (o, d) => (l(), m("div", {
       role: "status",
       "aria-busy": "true",
       "aria-label": "正在加载",
@@ -7587,31 +7592,31 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
       style: ie(r.value),
       class: X(["fd-ui-skeleton", { "fd-ui-skeleton--animated": e.animated }])
     }, [
-      e.variant === "text" ? (o(!0), m(te, { key: 0 }, ue(a.value, (u) => (o(), m("div", {
+      e.variant === "text" ? (l(!0), m(te, { key: 0 }, ue(a.value, (u) => (l(), m("div", {
         key: u,
         class: "fd-ui-skeleton__shape fd-ui-skeleton__text",
         style: ie({ width: u === a.value && a.value > 1 ? "65%" : "100%" })
-      }, null, 4))), 128)) : e.variant === "card" ? (o(), m("div", id, [
+      }, null, 4))), 128)) : e.variant === "card" ? (l(), m("div", id, [
         d[0] || (d[0] = h("div", { class: "fd-ui-skeleton__shape fd-ui-skeleton__cover" }, null, -1)),
         h("div", dd, [
-          (o(!0), m(te, null, ue(a.value, (u) => (o(), m("div", {
+          (l(!0), m(te, null, ue(a.value, (u) => (l(), m("div", {
             key: u,
             class: "fd-ui-skeleton__shape fd-ui-skeleton__text",
             style: ie({ width: u === 1 ? "60%" : "100%" })
           }, null, 4))), 128))
         ])
-      ])) : e.variant === "table" ? (o(), m("div", ud, [
-        (o(!0), m(te, null, ue(a.value, (u) => (o(), m("div", {
+      ])) : e.variant === "table" ? (l(), m("div", ud, [
+        (l(!0), m(te, null, ue(a.value, (u) => (l(), m("div", {
           key: u,
           class: "fd-ui-skeleton__row",
           style: ie({ gridTemplateColumns: `repeat(${t.value}, minmax(0, 1fr))` })
         }, [
-          (o(!0), m(te, null, ue(t.value, (i) => (o(), m("div", {
+          (l(!0), m(te, null, ue(t.value, (i) => (l(), m("div", {
             key: i,
             class: "fd-ui-skeleton__shape fd-ui-skeleton__cell"
           }))), 128))
         ], 4))), 128))
-      ])) : (o(), m("div", {
+      ])) : (l(), m("div", {
         key: 3,
         class: X(["fd-ui-skeleton__shape", e.variant === "circle" ? "fd-ui-skeleton__circle" : "fd-ui-skeleton__rect"]),
         style: ie({ minHeight: e.height ? "0" : void 0 })
@@ -7638,7 +7643,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
   emits: ["action"],
   setup(e, { emit: a }) {
     const t = a;
-    return (r, n) => (o(), m("div", {
+    return (r, n) => (l(), m("div", {
       class: X(s(ee)(
         "fd-ui-empty-state flex flex-col items-center justify-center text-center font-sans",
         e.size === "sm" ? "gap-2 px-4 py-6" : e.size === "lg" ? "gap-4 px-8 py-16" : "gap-3 px-6 py-10"
@@ -7651,7 +7656,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
         ))
       }, [
         ae(r.$slots, "icon", {}, () => [
-          (o(), L(Le(e.icon), {
+          (l(), L(Le(e.icon), {
             size: e.size === "sm" ? 20 : e.size === "lg" ? 36 : 26,
             "aria-hidden": "true"
           }, null, 8, ["size"]))
@@ -7668,18 +7673,18 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
             _(A(e.title), 1)
           ])
         ], 2),
-        e.description || r.$slots.description ? (o(), m("div", md, [
+        e.description || r.$slots.description ? (l(), m("div", md, [
           ae(r.$slots, "description", {}, () => [
             _(A(e.description), 1)
           ])
         ])) : I("", !0)
       ]),
-      e.actionLabel || r.$slots.actions || r.$slots.default ? (o(), m("div", vd, [
+      e.actionLabel || r.$slots.actions || r.$slots.default ? (l(), m("div", vd, [
         ae(r.$slots, "actions", {}, () => [
           ae(r.$slots, "default", {}, () => [
             z(Xe, {
               variant: e.actionVariant,
-              onClick: n[0] || (n[0] = (l) => t("action"))
+              onClick: n[0] || (n[0] = (o) => t("action"))
             }, {
               default: $(() => [
                 _(A(e.actionLabel), 1)
@@ -7715,7 +7720,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
   }),
   emits: ["update:open", "update:index"],
   setup(e) {
-    const a = Pe(e, "open"), t = Pe(e, "index"), r = e, n = ce(), l = ce(1), d = ce(0), u = ce(0), i = ce(0), c = ce(0), v = ce(0), g = ce(!1), b = y(() => r.images.length ? r.images : r.src ? [{ src: r.src }] : []), V = y(() => Math.min(Math.max(0, Math.trunc(t.value) || 0), Math.max(0, b.value.length - 1))), D = y(() => b.value[V.value]), F = y(() => {
+    const a = Pe(e, "open"), t = Pe(e, "index"), r = e, n = ce(), o = ce(1), d = ce(0), u = ce(0), i = ce(0), c = ce(0), v = ce(0), g = ce(!1), b = y(() => r.images.length ? r.images : r.src ? [{ src: r.src }] : []), V = y(() => Math.min(Math.max(0, Math.trunc(t.value) || 0), Math.max(0, b.value.length - 1))), D = y(() => b.value[V.value]), F = y(() => {
       const w = Number.isFinite(r.minScale) && r.minScale > 0 ? r.minScale : 0.25, j = Number.isFinite(r.maxScale) && r.maxScale >= w ? r.maxScale : Math.max(w, 6);
       return { min: w, max: j };
     });
@@ -7726,10 +7731,10 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
     const { zIndex: S } = M();
     let f, p = null;
     function x() {
-      l.value = Math.min(F.value.max, Math.max(F.value.min, 1)), d.value = 0, u.value = 0, i.value = 0, f = void 0;
+      o.value = Math.min(F.value.max, Math.max(F.value.min, 1)), d.value = 0, u.value = 0, i.value = 0, f = void 0;
     }
     function B(w) {
-      l.value = Math.min(F.value.max, Math.max(F.value.min, l.value * w));
+      o.value = Math.min(F.value.max, Math.max(F.value.min, o.value * w));
     }
     function P(w) {
       const j = b.value.length;
@@ -7777,8 +7782,8 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
       window.removeEventListener("keydown", K, !0), w ? (p = document.activeElement, window.addEventListener("keydown", K, !0), await vt(), a.value && n.value?.focus()) : p?.focus();
     }, { immediate: !0 }), jt(() => {
       window.removeEventListener("keydown", K, !0), a.value && p?.focus();
-    }), (w, j) => (o(), L(Qa, { to: "body" }, [
-      a.value ? (o(), m("section", {
+    }), (w, j) => (l(), L(Qa, { to: "body" }, [
+      a.value ? (l(), m("section", {
         key: 0,
         ref_key: "dialog",
         ref: n,
@@ -7793,15 +7798,15 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
           h("div", hd, [
             h("strong", null, A(D.value?.title || D.value?.alt || "图片预览"), 1),
             h("span", null, A(V.value + (b.value.length ? 1 : 0)) + " / " + A(b.value.length), 1),
-            c.value || D.value?.width ? (o(), m("span", pd, A(c.value || D.value?.width) + " × " + A(v.value || D.value?.height), 1)) : I("", !0),
-            D.value?.sizeText ? (o(), m("span", yd, A(D.value.sizeText), 1)) : I("", !0)
+            c.value || D.value?.width ? (l(), m("span", pd, A(c.value || D.value?.width) + " × " + A(v.value || D.value?.height), 1)) : I("", !0),
+            D.value?.sizeText ? (l(), m("span", yd, A(D.value.sizeText), 1)) : I("", !0)
           ]),
           h("button", {
             type: "button",
             "aria-label": "缩小",
             onClick: j[0] || (j[0] = (Q) => B(0.8))
           }, "−"),
-          h("output", xd, A(Math.round(l.value * 100)) + "%", 1),
+          h("output", xd, A(Math.round(o.value * 100)) + "%", 1),
           h("button", {
             type: "button",
             "aria-label": "放大",
@@ -7835,20 +7840,20 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
           onPointermove: k,
           onPointerup: C,
           onPointercancel: C,
-          onLostpointercapture: j[7] || (j[7] = (Q) => on(f) ? f.value = void 0 : f = void 0)
+          onLostpointercapture: j[7] || (j[7] = (Q) => ln(f) ? f.value = void 0 : f = void 0)
         }, [
-          D.value && !g.value ? (o(), m("img", {
+          D.value && !g.value ? (l(), m("img", {
             key: D.value.src,
             src: D.value.src,
             alt: D.value.alt || D.value.title || "预览图片",
             draggable: !1,
             class: "lightbox-image",
-            style: ie({ transform: `translate(${u.value}px, ${i.value}px) rotate(${d.value}deg) scale(${l.value})` }),
+            style: ie({ transform: `translate(${u.value}px, ${i.value}px) rotate(${d.value}deg) scale(${o.value})` }),
             onLoad: E,
             onError: j[5] || (j[5] = (Q) => g.value = !0)
-          }, null, 44, kd)) : (o(), m("p", wd, A(g.value ? "图片加载失败" : "没有可预览的图片"), 1))
+          }, null, 44, kd)) : (l(), m("p", wd, A(g.value ? "图片加载失败" : "没有可预览的图片"), 1))
         ], 32),
-        b.value.length > 1 ? (o(), m("nav", $d, [
+        b.value.length > 1 ? (l(), m("nav", $d, [
           h("button", {
             type: "button",
             "aria-label": "上一张",
@@ -7856,7 +7861,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
             onClick: j[8] || (j[8] = (Q) => P(-1))
           }, " ← ", 8, Cd),
           h("div", Sd, [
-            (o(!0), m(te, null, ue(b.value, (Q, de) => (o(), m("button", {
+            (l(!0), m(te, null, ue(b.value, (Q, de) => (l(), m("button", {
               key: `${de}:${Q.src}`,
               type: "button",
               "aria-label": `查看第 ${de + 1} 张`,
@@ -7903,7 +7908,7 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
   },
   emits: ["update:modelValue", "copy", "format"],
   setup(e, { emit: a }) {
-    const t = e, r = a, n = ce(), l = ce(!1), d = ce(t.modelValue ?? t.code ?? ""), u = ce(""), i = y(() => d.value);
+    const t = e, r = a, n = ce(), o = ce(!1), d = ce(t.modelValue ?? t.code ?? ""), u = ce(""), i = y(() => d.value);
     let c = !1, v = !1, g;
     async function b(C) {
       const [K, w, j, Q, de] = await Promise.all([
@@ -8014,9 +8019,9 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
               })
             ]
           })
-        }), l.value = !0;
+        }), o.value = !0;
       } catch {
-        D?.destroy(), D = void 0, l.value = !1;
+        D?.destroy(), D = void 0, o.value = !1;
       }
     }
     function P(C) {
@@ -8072,29 +8077,29 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
         if (c || !D || !V || !F) return;
         D.dispatch({ effects: F.reconfigure(x(V)) });
       }
-    }), ln(B), jt(() => {
+    }), on(B), jt(() => {
       c = !0, clearTimeout(g), D?.destroy();
-    }), (C, K) => (o(), m("section", {
+    }), (C, K) => (l(), m("section", {
       class: X(["fd-ui-code-viewer", { "fd-ui-code-viewer--fill": e.height === "100%" }])
     }, [
-      e.showToolbar ? (o(), m("header", Fd, [
+      e.showToolbar ? (l(), m("header", Fd, [
         h("strong", null, A(e.title || e.language.toUpperCase()), 1),
         h("span", Pd, A(u.value), 1),
-        e.language === "json" ? (o(), m("button", {
+        e.language === "json" ? (l(), m("button", {
           key: 0,
           type: "button",
           onClick: E
         }, "格式化 JSON")) : I("", !0),
-        e.foldable ? (o(), m("button", {
+        e.foldable ? (l(), m("button", {
           key: 1,
           type: "button",
-          disabled: !l.value,
+          disabled: !o.value,
           onClick: K[0] || (K[0] = (w) => k(!0))
         }, " 全部折叠 ", 8, Ad)) : I("", !0),
-        e.foldable ? (o(), m("button", {
+        e.foldable ? (l(), m("button", {
           key: 2,
           type: "button",
-          disabled: !l.value,
+          disabled: !o.value,
           onClick: K[1] || (K[1] = (w) => k(!1))
         }, " 全部展开 ", 8, Vd)) : I("", !0),
         h("button", {
@@ -8111,16 +8116,16 @@ const Zi = ["aria-label"], qi = { class: "fd-ui-filter-builder__header" }, Xi = 
           ref: n,
           class: "code-editor"
         }, null, 512), [
-          [sn, l.value]
+          [sn, o.value]
         ]),
-        !l.value && e.editable ? (o(), m("textarea", {
+        !o.value && e.editable ? (l(), m("textarea", {
           key: 0,
           value: i.value,
           "aria-label": e.title || "代码编辑器",
           class: "code-fallback",
           spellcheck: "false",
           onInput: K[2] || (K[2] = (w) => f(w.target.value))
-        }, null, 40, Ed)) : l.value ? I("", !0) : (o(), m("pre", Bd, A(i.value), 1))
+        }, null, 40, Ed)) : o.value ? I("", !0) : (l(), m("pre", Bd, A(i.value), 1))
       ], 4)
     ], 2));
   }
@@ -8132,10 +8137,10 @@ function Nd(e, a, t) {
 function Id(e, a = 80, t = 24) {
   const r = e.filter(Number.isFinite);
   if (!r.length) return { linePath: "", areaPath: "", min: 0, max: 0 };
-  const n = Number.isFinite(a) && a > 0 ? a : 80, l = Number.isFinite(t) && t > 0 ? t : 24, d = r.reduce((D, F) => Math.min(D, F), 1 / 0), u = r.reduce((D, F) => Math.max(D, F), -1 / 0), i = (D) => Number(D.toFixed(3)).toString(), c = r.map((D, F) => {
-    const M = r.length === 1 ? n / 2 : F * n / (r.length - 1), S = d === u ? l / 2 : l * (1 - Nd(D, d, u) / 100);
+  const n = Number.isFinite(a) && a > 0 ? a : 80, o = Number.isFinite(t) && t > 0 ? t : 24, d = r.reduce((D, F) => Math.min(D, F), 1 / 0), u = r.reduce((D, F) => Math.max(D, F), -1 / 0), i = (D) => Number(D.toFixed(3)).toString(), c = r.map((D, F) => {
+    const M = r.length === 1 ? n / 2 : F * n / (r.length - 1), S = d === u ? o / 2 : o * (1 - Nd(D, d, u) / 100);
     return `${i(M)},${i(S)}`;
-  }), v = c.map((D, F) => `${F ? "L" : "M"}${D}`).join(" "), g = c[0].split(",")[0], b = c[c.length - 1].split(",")[0], V = `${v} L${b},${i(l)} L${g},${i(l)} Z`;
+  }), v = c.map((D, F) => `${F ? "L" : "M"}${D}`).join(" "), g = c[0].split(",")[0], b = c[c.length - 1].split(",")[0], V = `${v} L${b},${i(o)} L${g},${i(o)} Z`;
   return { linePath: v, areaPath: V, min: d, max: u };
 }
 function Oc(e, a) {
@@ -8147,10 +8152,10 @@ function Oc(e, a) {
 const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "metric-heading" }, Ud = { class: "metric-title" }, jd = {
   key: 0,
   class: "metric-icon"
-}, Hd = { class: "metric-main" }, Yd = {
+}, Hd = { class: "metric-main" }, Wd = {
   key: 0,
   class: "metric-unit"
-}, Wd = {
+}, Yd = {
   key: 1,
   class: "metric-unit"
 }, Gd = {
@@ -8182,11 +8187,11 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
   },
   emits: ["click"],
   setup(e, { emit: a }) {
-    const t = e, r = a, n = y(() => Id(t.sparkline ?? [], 120, 36)), l = y(() => {
+    const t = e, r = a, n = y(() => Id(t.sparkline ?? [], 120, 36)), o = y(() => {
       if (t.trend !== "auto") return t.trend;
       const g = typeof t.delta == "number" ? t.delta : Number.parseFloat(t.delta ?? "");
       return !Number.isFinite(g) || g === 0 ? "flat" : g > 0 ? "up" : "down";
-    }), d = y(() => ({ up: yn, down: pn, flat: ca })[l.value]), u = y(() => l.value === "flat" ? "info" : l.value === "up" !== t.invertTrendColors ? "success" : "danger"), i = y(() => typeof t.delta != "number" ? t.delta : `${t.delta > 0 ? "+" : ""}${t.delta}%`);
+    }), d = y(() => ({ up: yn, down: pn, flat: ca })[o.value]), u = y(() => o.value === "flat" ? "info" : o.value === "up" !== t.invertTrendColors ? "success" : "danger"), i = y(() => typeof t.delta != "number" ? t.delta : `${t.delta > 0 ? "+" : ""}${t.delta}%`);
     function c(g) {
       t.clickable && !t.loading && r("click", g);
     }
@@ -8194,7 +8199,7 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
       if (!t.clickable || t.loading) return;
       g.preventDefault(), g.currentTarget.click();
     }
-    return (g, b) => (o(), m("article", {
+    return (g, b) => (l(), m("article", {
       class: X(["fd-ui-metric-card", { "is-clickable": e.clickable, "is-loading": e.loading }]),
       style: ie({ "--metric-tone": `var(--fd-${e.tone})` }),
       role: e.clickable ? "button" : void 0,
@@ -8209,7 +8214,7 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
     }, [
       h("header", Ld, [
         h("span", Ud, A(e.title), 1),
-        g.$slots.icon ? (o(), m("span", jd, [
+        g.$slots.icon ? (l(), m("span", jd, [
           ae(g.$slots, "icon", {}, void 0, !0)
         ])) : I("", !0),
         ae(g.$slots, "extra", {}, void 0, !0)
@@ -8219,13 +8224,13 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
           h("div", {
             class: X(["metric-value", { "metric-skeleton": e.loading }])
           }, [
-            e.prefix ? (o(), m("span", Yd, A(e.prefix), 1)) : I("", !0),
+            e.prefix ? (l(), m("span", Wd, A(e.prefix), 1)) : I("", !0),
             h("span", null, A(e.loading ? "—" : e.value), 1),
-            e.suffix ? (o(), m("span", Wd, A(e.suffix), 1)) : I("", !0)
+            e.suffix ? (l(), m("span", Yd, A(e.suffix), 1)) : I("", !0)
           ], 2),
-          e.subtitle ? (o(), m("p", Gd, A(e.subtitle), 1)) : I("", !0)
+          e.subtitle ? (l(), m("p", Gd, A(e.subtitle), 1)) : I("", !0)
         ]),
-        n.value.linePath && !e.loading ? (o(), m("svg", {
+        n.value.linePath && !e.loading ? (l(), m("svg", {
           key: 0,
           viewBox: "0 0 120 36",
           class: "metric-sparkline",
@@ -8246,20 +8251,20 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
           }, null, 8, qd)
         ], 8, Kd)) : I("", !0)
       ]),
-      e.delta !== void 0 || g.$slots.footer ? (o(), m("footer", Xd, [
-        e.delta !== void 0 && !e.loading ? (o(), m("span", {
+      e.delta !== void 0 || g.$slots.footer ? (l(), m("footer", Xd, [
+        e.delta !== void 0 && !e.loading ? (l(), m("span", {
           key: 0,
           class: "metric-delta",
-          "data-trend": l.value,
+          "data-trend": o.value,
           style: ie({ color: `var(--fd-${u.value}-text)`, background: `var(--fd-${u.value}-soft)` })
         }, [
-          (o(), L(Le(d.value), {
+          (l(), L(Le(d.value), {
             size: 13,
             "aria-hidden": "true"
           })),
           _(" " + A(i.value), 1)
         ], 12, Jd)) : I("", !0),
-        e.deltaLabel ? (o(), m("span", Qd, A(e.deltaLabel), 1)) : I("", !0),
+        e.deltaLabel ? (l(), m("span", Qd, A(e.deltaLabel), 1)) : I("", !0),
         ae(g.$slots, "footer", {}, void 0, !0)
       ])) : I("", !0)
     ], 46, Od));
@@ -8270,7 +8275,7 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
 }, au = {
   key: 0,
   role: "status"
-}, ru = { key: 1 }, nu = ["disabled"], ou = /* @__PURE__ */ fe({
+}, ru = { key: 1 }, nu = ["disabled"], lu = /* @__PURE__ */ fe({
   name: "FdTagInput",
   __name: "FdTagInput",
   props: /* @__PURE__ */ he({
@@ -8290,11 +8295,11 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
   }),
   emits: /* @__PURE__ */ he(["change", "batchPaste"], ["update:modelValue"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "modelValue"), r = e, n = a, l = ce(""), d = y(() => r.disabled || r.readonly);
+    const t = Pe(e, "modelValue"), r = e, n = a, o = ce(""), d = y(() => r.disabled || r.readonly);
     let u, i = !1;
     function c(M) {
-      i || (l.value = M, clearTimeout(u), u = setTimeout(() => {
-        l.value = "";
+      i || (o.value = M, clearTimeout(u), u = setTimeout(() => {
+        o.value = "";
       }, 3e3));
     }
     function v(M) {
@@ -8346,11 +8351,11 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
     }
     return jt(() => {
       i = !0, clearTimeout(u);
-    }), (M, S) => (o(), m("div", {
+    }), (M, S) => (l(), m("div", {
       class: "fd-ui-tag-input",
       "data-size": e.size
     }, [
-      z(s(wo), {
+      z(s(kl), {
         "model-value": t.value,
         disabled: d.value,
         duplicate: !e.dedupe,
@@ -8359,14 +8364,14 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
         "onUpdate:modelValue": v
       }, {
         default: $(() => [
-          (o(!0), m(te, null, ue(t.value, (f, p) => (o(), L(s($o), {
+          (l(!0), m(te, null, ue(t.value, (f, p) => (l(), L(s(wl), {
             key: `${p}:${f}`,
             value: f,
             class: "tag-item"
           }, {
             default: $(() => [
-              z(s(Co)),
-              d.value ? I("", !0) : (o(), L(s(So), {
+              z(s($l)),
+              d.value ? I("", !0) : (l(), L(s(Cl), {
                 key: 0,
                 type: "button",
                 "aria-label": `移除 ${f}`,
@@ -8383,7 +8388,7 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
             ]),
             _: 2
           }, 1032, ["value"]))), 128)),
-          z(s(zo), {
+          z(s(Sl), {
             placeholder: e.placeholder,
             readonly: e.readonly,
             class: "tag-draft",
@@ -8391,7 +8396,7 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
             onKeydown: D,
             onBlur: V
           }, null, 8, ["placeholder", "readonly"]),
-          e.clearable && t.value.length && !d.value ? (o(), L(s(To), {
+          e.clearable && t.value.length && !d.value ? (l(), L(s(zl), {
             key: 0,
             type: "button",
             "aria-label": "清空标签",
@@ -8408,9 +8413,9 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
         ]),
         _: 1
       }, 8, ["model-value", "disabled", "duplicate"]),
-      e.showCount || e.copyable || l.value ? (o(), m("div", tu, [
-        l.value ? (o(), m("span", au, A(l.value), 1)) : e.showCount ? (o(), m("span", ru, "共 " + A(t.value.length) + " 项" + A(e.maxTags !== void 0 ? ` / ${e.maxTags}` : ""), 1)) : I("", !0),
-        e.copyable ? (o(), m("button", {
+      e.showCount || e.copyable || o.value ? (l(), m("div", tu, [
+        o.value ? (l(), m("span", au, A(o.value), 1)) : e.showCount ? (l(), m("span", ru, "共 " + A(t.value.length) + " 项" + A(e.maxTags !== void 0 ? ` / ${e.maxTags}` : ""), 1)) : I("", !0),
+        e.copyable ? (l(), m("button", {
           key: 2,
           type: "button",
           disabled: e.disabled || !t.value.length,
@@ -8426,7 +8431,7 @@ const Od = ["role", "tabindex", "aria-busy", "aria-disabled"], Ld = { class: "me
       ])) : I("", !0)
     ], 8, eu));
   }
-}), Uc = /* @__PURE__ */ Oe(ou, [["__scopeId", "data-v-bcd894c4"]]), lu = [
+}), Uc = /* @__PURE__ */ Oe(lu, [["__scopeId", "data-v-bcd894c4"]]), ou = [
   { label: "每分钟", expression: "* * * * *" },
   { label: "每5分钟", expression: "*/5 * * * *" },
   { label: "每小时整点", expression: "0 * * * *" },
@@ -8472,16 +8477,16 @@ function ta(e, a, t, r) {
     return Nt[n];
   if (!/^\d+$/.test(n))
     throw new Error(`非法数值 "${e}"`);
-  let l = Number(n);
-  if (r === "dayOfWeek" && l === 7 && (l = 0), l < a || l > t)
+  let o = Number(n);
+  if (r === "dayOfWeek" && o === 7 && (o = 0), o < a || o > t)
     throw new Error(`数值 ${e} 超出范围 ${a}-${t}`);
-  return l;
+  return o;
 }
 function iu(e, a, t, r) {
   const n = e.trim();
   if (!n)
     throw new Error("字段不能为空");
-  const l = /* @__PURE__ */ new Set(), d = n.split(",");
+  const o = /* @__PURE__ */ new Set(), d = n.split(",");
   for (const i of d) {
     const c = i.trim();
     if (!c) throw new Error(`存在空分段 "${e}"`);
@@ -8501,8 +8506,8 @@ function iu(e, a, t, r) {
       if (F.length !== 2) throw new Error(`范围语法错误 "${g}"`);
       const M = ta(F[0], a, t, r), S = ta(F[1], a, t, r);
       if (r === "dayOfWeek" && F[1].trim() === "7" && M <= 6) {
-        for (let f = M; f <= 6; f += b) l.add(f);
-        (7 - M) % b === 0 && l.add(0);
+        for (let f = M; f <= 6; f += b) o.add(f);
+        (7 - M) % b === 0 && o.add(0);
         continue;
       }
       if (M > S) throw new Error(`范围起点 ${M} 不能大于终点 ${S}`);
@@ -8512,19 +8517,19 @@ function iu(e, a, t, r) {
       if (v.length === 2)
         V = F, D = t;
       else {
-        l.add(F);
+        o.add(F);
         continue;
       }
     }
     for (let F = V; F <= D; F += b)
-      l.add(F);
+      o.add(F);
   }
-  const u = Array.from(l).sort((i, c) => i - c);
+  const u = Array.from(o).sort((i, c) => i - c);
   if (u.length === 0)
     throw new Error("未匹配任何有效值");
   return { values: u, isWildcard: n === "*" };
 }
-function We(e, a) {
+function Ge(e, a) {
   const t = e.trim(), r = {
     minute: "分钟",
     hour: "小时",
@@ -8537,7 +8542,7 @@ function We(e, a) {
   const n = /^\*\/(\d+)$/.exec(t);
   if (n)
     return `每隔 ${n[1]} ${r[a]}`;
-  const l = (u) => {
+  const o = (u) => {
     const i = u.toUpperCase();
     if (a === "dayOfWeek") {
       const c = Nt[i] !== void 0 ? Nt[i] : Number(i) === 7 ? 0 : Number(i);
@@ -8546,28 +8551,28 @@ function We(e, a) {
     return a === "month" ? `${Rt[i] !== void 0 ? Rt[i] : Number(i)}月` : a === "dayOfMonth" ? `${u}号` : a === "hour" ? `${u.padStart(2, "0")}点` : `${u.padStart(2, "0")}分`;
   }, d = /^([A-Za-z0-9]+)-([A-Za-z0-9]+)(?:\/(\d+))?$/.exec(t);
   if (d) {
-    const u = `${l(d[1])}至${l(d[2])}`;
+    const u = `${o(d[1])}至${o(d[2])}`;
     return d[3] ? `${u}每隔 ${d[3]} ${r[a]}` : u;
   }
-  return /^[A-Za-z0-9]+(,[A-Za-z0-9]+)*$/.test(t) ? `第 ${t.split(",").map(l).join("、")}` : `自定义规则（${t}）`;
+  return /^[A-Za-z0-9]+(,[A-Za-z0-9]+)*$/.test(t) ? `第 ${t.split(",").map(o).join("、")}` : `自定义规则（${t}）`;
 }
 function du(e, a) {
-  const [t, r, n, l, d] = e, u = [];
-  a.month.isWildcard || u.push(We(l, "month")), !a.dayOfMonth.isWildcard && !a.dayOfWeek.isWildcard ? u.push(`每月${We(n, "dayOfMonth")}或${We(d, "dayOfWeek")}`) : a.dayOfMonth.isWildcard ? a.dayOfWeek.isWildcard || u.push(`每${We(d, "dayOfWeek")}`) : u.push(`每月 ${We(n, "dayOfMonth")}`);
+  const [t, r, n, o, d] = e, u = [];
+  a.month.isWildcard || u.push(Ge(o, "month")), !a.dayOfMonth.isWildcard && !a.dayOfWeek.isWildcard ? u.push(`每月${Ge(n, "dayOfMonth")}或${Ge(d, "dayOfWeek")}`) : a.dayOfMonth.isWildcard ? a.dayOfWeek.isWildcard || u.push(`每${Ge(d, "dayOfWeek")}`) : u.push(`每月 ${Ge(n, "dayOfMonth")}`);
   let i = "";
   const c = /^\*\/(\d+)$/.exec(t), v = /^\*\/(\d+)$/.exec(r);
-  return t === "*" && r === "*" ? i = "每分钟" : c && r === "*" ? i = `每隔 ${c[1]} 分钟` : v && /^\d+$/.test(t) ? i = `每隔 ${v[1]} 小时的第 ${t.padStart(2, "0")} 分` : /^\d+$/.test(t) && r === "*" ? i = `每小时第 ${t.padStart(2, "0")} 分` : /^\d+$/.test(t) && /^\d+$/.test(r) ? i = `${r.padStart(2, "0")}:${t.padStart(2, "0")}` : /^\d+$/.test(t) && !a.hour.isWildcard ? i = `${We(r, "hour")}的第 ${t.padStart(2, "0")} 分` : i = `${We(r, "hour")}的 ${We(t, "minute")}`, `${u.length > 0 ? `在 ${u.join("、")} ` : a.hour.isWildcard ? "" : "每天 "}${i} 执行`.replace(/\s+/g, " ").trim();
+  return t === "*" && r === "*" ? i = "每分钟" : c && r === "*" ? i = `每隔 ${c[1]} 分钟` : v && /^\d+$/.test(t) ? i = `每隔 ${v[1]} 小时的第 ${t.padStart(2, "0")} 分` : /^\d+$/.test(t) && r === "*" ? i = `每小时第 ${t.padStart(2, "0")} 分` : /^\d+$/.test(t) && /^\d+$/.test(r) ? i = `${r.padStart(2, "0")}:${t.padStart(2, "0")}` : /^\d+$/.test(t) && !a.hour.isWildcard ? i = `${Ge(r, "hour")}的第 ${t.padStart(2, "0")} 分` : i = `${Ge(r, "hour")}的 ${Ge(t, "minute")}`, `${u.length > 0 ? `在 ${u.join("、")} ` : a.hour.isWildcard ? "" : "每天 "}${i} 执行`.replace(/\s+/g, " ").trim();
 }
 function uu(e) {
   const a = Math.max(1, Math.round(e / 6e4));
   if (a < 60) return `${a} 分钟后`;
   const t = Math.floor(a / 60), r = a % 60;
   if (t < 24) return r > 0 ? `${t} 小时 ${r} 分钟后` : `${t} 小时后`;
-  const n = Math.floor(t / 24), l = t % 24;
-  return l > 0 ? `${n} 天 ${l} 小时后` : `${n} 天后`;
+  const n = Math.floor(t / 24), o = t % 24;
+  return o > 0 ? `${n} 天 ${o} 小时后` : `${n} 天后`;
 }
 function cu(e, a = {}) {
-  const t = String(e ?? "").trim(), r = a.offsetMinutes ?? 480, n = Math.max(1, Math.min(a.count ?? 10, 50)), l = a.nowMs ?? Date.now(), d = [
+  const t = String(e ?? "").trim(), r = a.offsetMinutes ?? 480, n = Math.max(1, Math.min(a.count ?? 10, 50)), o = a.nowMs ?? Date.now(), d = [
     { key: "minute", label: "分钟", range: "0-59", min: 0, max: 59 },
     { key: "hour", label: "小时", range: "0-23", min: 0, max: 23 },
     { key: "dayOfMonth", label: "日", range: "1-31", min: 1, max: 31 },
@@ -8623,7 +8628,7 @@ function cu(e, a = {}) {
         label: w.label,
         raw: Q,
         range: w.range,
-        description: We(Q, w.key),
+        description: Ge(Q, w.key),
         valid: !0
       });
     } catch (de) {
@@ -8651,7 +8656,7 @@ function cu(e, a = {}) {
   const V = du(
     c,
     v
-  ), D = new Set(v.month.values), F = new Set(v.dayOfMonth.values), M = new Set(v.dayOfWeek.values), S = v.hour.values, f = v.minute.values, p = v.dayOfMonth.isWildcard, x = v.dayOfWeek.isWildcard, B = r * 6e4, P = Math.floor((l + B) / 6e4) * 6e4 + 6e4, E = new Date(P), T = E.getUTCFullYear() + 5, k = [], C = (w, j, Q) => {
+  ), D = new Set(v.month.values), F = new Set(v.dayOfMonth.values), M = new Set(v.dayOfWeek.values), S = v.hour.values, f = v.minute.values, p = v.dayOfMonth.isWildcard, x = v.dayOfWeek.isWildcard, B = r * 6e4, P = Math.floor((o + B) / 6e4) * 6e4 + 6e4, E = new Date(P), T = E.getUTCFullYear() + 5, k = [], C = (w, j, Q) => {
     const de = new Date(Date.UTC(w, j - 1, Q)).getUTCDay();
     return p && x ? !0 : p ? M.has(de) : x ? F.has(Q) : F.has(Q) || M.has(de);
   };
@@ -8685,7 +8690,7 @@ function cu(e, a = {}) {
       timestampMs: ke,
       formatted: `${E.getUTCFullYear()}-${Z(E.getUTCMonth() + 1)}-${Z(E.getUTCDate())} ${Z(E.getUTCHours())}:${Z(E.getUTCMinutes())}:00`,
       weekday: Nr[Ce],
-      relative: uu(ke - l)
+      relative: uu(ke - o)
     }), E.setUTCMinutes(E.getUTCMinutes() + 1, 0, 0);
   }
   return {
@@ -8734,7 +8739,7 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
   }),
   emits: /* @__PURE__ */ he(["change"], ["update:modelValue"]),
   setup(e, { emit: a }) {
-    const t = Pe(e, "modelValue"), r = e, n = a, l = ce(!1), d = ce("0"), u = [
+    const t = Pe(e, "modelValue"), r = e, n = a, o = ce(!1), d = ce("0"), u = [
       { value: "0", label: "分", min: 0, max: 59 },
       { value: "1", label: "时", min: 0, max: 23 },
       { value: "2", label: "日", min: 1, max: 31 },
@@ -8769,7 +8774,7 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
       const k = new Set(F.value);
       k.has(T) ? k.delete(T) : k.add(T), x(k.size ? [...k].sort((C, K) => C - K).join(",") : "*");
     }
-    return (T, k) => (o(), m("div", fu, [
+    return (T, k) => (l(), m("div", fu, [
       h("div", mu, [
         z(Fr, {
           "model-value": t.value,
@@ -8781,8 +8786,8 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
           "onUpdate:modelValue": p
         }, null, 8, ["model-value", "placeholder", "disabled", "readonly", "invalid"])
       ]),
-      (o(), L(Le(e.inline ? "div" : ei), Ve(e.inline ? {} : { open: l.value, width: "min(520px, calc(100vw - 32px))", disabled: c.value, align: "start" }, {
-        "onUpdate:open": k[4] || (k[4] = (C) => l.value = C)
+      (l(), L(Le(e.inline ? "div" : ei), Ve(e.inline ? {} : { open: o.value, width: "min(520px, calc(100vw - 32px))", disabled: c.value, align: "start" }, {
+        "onUpdate:open": k[4] || (k[4] = (C) => o.value = C)
       }), dn({
         default: $(() => [
           h("div", {
@@ -8790,7 +8795,7 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
             "aria-disabled": c.value
           }, [
             h("div", bu, [
-              (o(!0), m(te, null, ue(s(lu), (C) => (o(), L(Xe, {
+              (l(!0), m(te, null, ue(s(ou), (C) => (l(), L(Xe, {
                 key: C.expression,
                 size: "xs",
                 variant: t.value === C.expression ? "secondary" : "ghost",
@@ -8825,7 +8830,7 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
                 k[7] || (k[7] = h("option", { value: "values" }, "指定值", -1)),
                 k[8] || (k[8] = h("option", { value: "range" }, "区间", -1))
               ], 40, hu),
-              V.value === "step" ? (o(), m("label", yu, [
+              V.value === "step" ? (l(), m("label", yu, [
                 k[9] || (k[9] = _(" 每隔 ", -1)),
                 h("input", {
                   value: M.value,
@@ -8838,8 +8843,8 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
                 }, null, 40, xu),
                 _(" " + A(v.value.label), 1)
               ])) : I("", !0),
-              V.value === "values" ? (o(), m("div", ku, [
-                (o(!0), m(te, null, ue(D.value, (C) => (o(), m("button", {
+              V.value === "values" ? (l(), m("div", ku, [
+                (l(!0), m(te, null, ue(D.value, (C) => (l(), m("button", {
                   key: C,
                   type: "button",
                   "aria-pressed": F.value.has(C),
@@ -8847,7 +8852,7 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
                   onClick: (K) => E(C)
                 }, A(Number(d.value) === 4 ? ["日", "一", "二", "三", "四", "五", "六"][C] : C), 9, wu))), 128))
               ])) : I("", !0),
-              V.value === "range" ? (o(), m("div", $u, [
+              V.value === "range" ? (l(), m("div", $u, [
                 h("input", {
                   value: S.value,
                   type: "number",
@@ -8879,15 +8884,15 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
                 ]),
                 _: 1
               }, 8, ["tone"]),
-              i.value.valid ? (o(), m("p", Tu, A(i.value.summary), 1)) : (o(), m("p", Mu, A(i.value.error), 1)),
-              i.value.nextRuns.length ? (o(), m("ol", Du, [
-                (o(!0), m(te, null, ue(i.value.nextRuns.slice(0, 5), (C) => (o(), m("li", {
+              i.value.valid ? (l(), m("p", Tu, A(i.value.summary), 1)) : (l(), m("p", Mu, A(i.value.error), 1)),
+              i.value.nextRuns.length ? (l(), m("ol", Du, [
+                (l(!0), m(te, null, ue(i.value.nextRuns.slice(0, 5), (C) => (l(), m("li", {
                   key: C.timestampMs
                 }, [
                   h("time", null, A(C.formatted), 1),
                   h("span", null, A(C.weekday) + " · " + A(C.relative), 1)
                 ]))), 128))
-              ])) : i.value.valid ? (o(), m("p", Fu, "无固定触发时间或未来五年内没有匹配日期")) : I("", !0)
+              ])) : i.value.valid ? (l(), m("p", Fu, "无固定触发时间或未来五年内没有匹配日期")) : I("", !0)
             ])
           ], 8, vu)
         ]),
@@ -8909,7 +8914,7 @@ const fu = { class: "fd-ui-cron-input" }, mu = { class: "cron-input-row" }, vu =
           key: "0"
         }
       ]), 1040)),
-      e.inline ? I("", !0) : (o(), m("p", {
+      e.inline ? I("", !0) : (l(), m("p", {
         key: 0,
         class: "cron-summary",
         role: i.value.valid ? "status" : "alert"
@@ -8937,7 +8942,7 @@ function Ir() {
             toasts: Fe.value,
             zIndex: Math.max(2600, t + 40),
             onClickToast: (r) => {
-              Fe.value.find((l) => l.id === r.id)?.onClick?.(r), It(r.id);
+              Fe.value.find((o) => o.id === r.id)?.onClick?.(r), It(r.id);
             },
             onDismiss: (r) => {
               It(r);
@@ -9020,12 +9025,12 @@ function Nu(e) {
   };
 }
 function Ga(e, a) {
-  const t = Fe.value.find((l) => l.id === e);
+  const t = Fe.value.find((o) => o.id === e);
   if (!t) return !1;
   const r = { ...t, ...a, id: e };
   r.message = String(r.message ?? ""), r.type = r.type ?? "info", "type" in a && !("loading" in a) && (r.loading = r.type === "loading");
   const n = "duration" in a || "loading" in a || "type" in a || "undo" in a;
-  return n && (Ct(t), r.duration = Or({ ...r, duration: a.duration }), r.remaining = r.duration, r.timerId = void 0), Fe.value = Fe.value.map((l) => l.id === e ? r : l), n && !r.paused && typeof document < "u" && ya(r, r.duration), !0;
+  return n && (Ct(t), r.duration = Or({ ...r, duration: a.duration }), r.remaining = r.duration, r.timerId = void 0), Fe.value = Fe.value.map((o) => o.id === e ? r : o), n && !r.paused && typeof document < "u" && ya(r, r.duration), !0;
 }
 function Ka(e, a, t) {
   try {
@@ -9043,8 +9048,8 @@ async function Hc(e, a, t = {}) {
     const u = Ka(a.error, d, "操作失败");
     throw Ga(r.id, { type: "error", loading: !1, message: u, duration: t.duration }), d;
   }
-  const l = Ka(a.success, n, "操作成功");
-  return Ga(r.id, { type: "success", loading: !1, message: l, duration: t.duration }), n;
+  const o = Ka(a.success, n, "操作成功");
+  return Ga(r.id, { type: "success", loading: !1, message: o, duration: t.duration }), n;
 }
 function It(e) {
   const a = Fe.value.findIndex((r) => r.id === e);
@@ -9052,7 +9057,7 @@ function It(e) {
   const [t] = Fe.value.slice(a, a + 1);
   return Ct(t), Fe.value = Fe.value.filter((r) => r.id !== e), t.onClose?.(), !0;
 }
-function Yc() {
+function Wc() {
   if (Fe.value.length === 0) return !1;
   const e = Fe.value;
   Fe.value = [];
@@ -9065,7 +9070,7 @@ function Yc() {
   }
   return !0;
 }
-function Wc() {
+function Yc() {
   return Fe.value.length > 0;
 }
 function $t(e) {
@@ -9230,7 +9235,7 @@ const Iu = {
     timeLabel: "Occurred At",
     errorLabel: "Error"
   }
-}, la = {
+}, oa = {
   "zh-CN": Iu,
   "en-US": Ou
 }, Ur = /* @__PURE__ */ Symbol("fd-flowdesk-locale");
@@ -9252,10 +9257,10 @@ function Pt(e, a) {
   const t = a.split(".");
   let r = e;
   for (let n = 0; n < t.length; n += 1) {
-    const l = t[n];
-    if (!r || typeof r != "object" || !Object.prototype.hasOwnProperty.call(r, l))
+    const o = t[n];
+    if (!r || typeof r != "object" || !Object.prototype.hasOwnProperty.call(r, o))
       return;
-    r = r[l];
+    r = r[o];
   }
   return typeof r == "string" ? r : void 0;
 }
@@ -9274,25 +9279,25 @@ function Uu(e, a) {
   } : e;
 }
 function ju(e, a, t, r) {
-  const n = la[e], l = la["zh-CN"], d = Pt(r?.[e], a) ?? Pt(n, a) ?? (e !== "zh-CN" ? Pt(r?.["zh-CN"], a) : void 0) ?? (e !== "zh-CN" ? Pt(l, a) : void 0) ?? a;
+  const n = oa[e], o = oa["zh-CN"], d = Pt(r?.[e], a) ?? Pt(n, a) ?? (e !== "zh-CN" ? Pt(r?.["zh-CN"], a) : void 0) ?? (e !== "zh-CN" ? Pt(o, a) : void 0) ?? a;
   return Lu(d, t);
 }
 function jr(e = {}) {
   const a = ce(Za(e.locale)), t = e.overrides, r = y(() => {
     const d = a.value;
-    return Uu(la[d], t?.[d]);
+    return Uu(oa[d], t?.[d]);
   });
   function n(d) {
     a.value = Za(d);
   }
-  function l(d, u) {
+  function o(d, u) {
     return ju(a.value, d, u, t);
   }
   return {
     locale: Ht(a),
     messages: r,
     setLocale: n,
-    t: l
+    t: o
   };
 }
 function qc(e = "zh-CN", a) {
@@ -9320,7 +9325,7 @@ function xa(e) {
     return !1;
   }
 }
-function Yu() {
+function Wu() {
   try {
     const e = typeof window < "u" ? window.localStorage.getItem(Hr) : null;
     if (e && xa(e))
@@ -9329,15 +9334,15 @@ function Yu() {
   }
   return "Asia/Shanghai";
 }
-const ka = ce(Yu());
+const ka = ce(Wu());
 function Jc() {
   return {
     timeZone: Ht(ka),
     options: Hu,
-    setTimeZone: Wu
+    setTimeZone: Yu
   };
 }
-function Wu(e) {
+function Yu(e) {
   if (!xa(e))
     return !1;
   ka.value = e;
@@ -9366,7 +9371,7 @@ function Qc(e, a = {}) {
   }
   if (Number.isNaN(t.getTime()))
     return String(e);
-  const r = a.timeZone && xa(a.timeZone) ? a.timeZone : ka.value, n = a.locale || "zh-CN", l = new Intl.DateTimeFormat(n, {
+  const r = a.timeZone && xa(a.timeZone) ? a.timeZone : ka.value, n = a.locale || "zh-CN", o = new Intl.DateTimeFormat(n, {
     timeZone: r,
     year: "numeric",
     month: "2-digit",
@@ -9375,7 +9380,7 @@ function Qc(e, a = {}) {
     minute: "2-digit",
     ...a.includeSeconds !== !1 ? { second: "2-digit" } : {},
     hour12: !1
-  }).formatToParts(t), d = (c) => l.find((v) => v.type === c)?.value || "00", u = `${d("year")}-${d("month")}-${d("day")}`, i = `${d("hour")}:${d("minute")}`;
+  }).formatToParts(t), d = (c) => o.find((v) => v.type === c)?.value || "00", u = `${d("year")}-${d("month")}-${d("day")}`, i = `${d("hour")}:${d("minute")}`;
   return a.includeSeconds !== !1 ? `${u} ${i}:${d("second")}` : `${u} ${i}`;
 }
 function Gu(e, a = {}) {
@@ -9472,7 +9477,7 @@ const wa = [
   },
   {
     value: "robin-feather",
-    label: "知更鸟 · 羽白星紫",
+    label: "羽白星紫",
     description: "羽白珍珠底 · 柔雾星紫与香槟金",
     mode: "light",
     actionPrimary: "#7c3aed",
@@ -9546,7 +9551,7 @@ const wa = [
   },
   {
     value: "robin-night",
-    label: "知更鸟 · 夜幕星穹",
+    label: "夜幕星穹",
     description: "夜幕靛蓝底 · 柔紫星光与香槟金",
     mode: "dark",
     actionPrimary: "#7c3aed",
@@ -9576,9 +9581,9 @@ function ef(e) {
   const t = e.extends || e.mode, r = wa.find((u) => u.value === t);
   if (!r || r.mode !== e.mode)
     throw new Error("DeckCore theme must extend a built-in preset of the same mode");
-  const n = e.actionPrimary || e.defaultPrimary || r.actionPrimary, l = {};
+  const n = e.actionPrimary || e.defaultPrimary || r.actionPrimary, o = {};
   for (const [u, i] of Object.entries(e.tokens || {}))
-    /^--[a-zA-Z0-9_-]+$/.test(u) && typeof i == "string" && i.trim() && (l[u] = i.trim());
+    /^--[a-zA-Z0-9_-]+$/.test(u) && typeof i == "string" && i.trim() && (o[u] = i.trim());
   const d = Object.freeze({
     ...e,
     extends: t,
@@ -9589,7 +9594,7 @@ function ef(e) {
     ...e.auraSwatches ? {
       auraSwatches: Object.freeze([...e.auraSwatches])
     } : {},
-    tokens: Object.freeze(l)
+    tokens: Object.freeze(o)
   });
   return Ot.set(a, d), qt.value += 1, () => {
     Ot.get(a) === d && Xu(a);
@@ -9598,14 +9603,15 @@ function ef(e) {
 function Xu(e) {
   return Ot.delete(e) ? (qt.value += 1, !0) : !1;
 }
-const sa = 70, Yr = 100, Wr = 90, Ze = {
+const sa = 70, Wr = 100, Yr = 90, He = {
   preset: "slate-pro",
   backgroundFx: "none",
   clickFx: "none",
   borderBeam: !1,
   density: "compact",
   radiusScale: "rounded",
-  darkTextBrightness: Wr
+  shellStyle: "classic",
+  darkTextBrightness: Yr
 }, tf = [
   { value: "none", label: "静态纯净", hint: "无动态背景" },
   { value: "aurora", label: "流动极光", hint: "柔光色团缓慢呼吸漂移" },
@@ -9650,10 +9656,10 @@ const sa = 70, Yr = 100, Wr = 90, Ze = {
   { value: "compact", label: "紧凑", hint: "28px 控件 · 32px 行高" },
   { value: "default", label: "标准", hint: "32px 控件 · 36px 行高" },
   { value: "comfortable", label: "宽松", hint: "38px 控件 · 44px 行高" }
-], of = [
+], lf = [
   { value: "rounded", label: "圆润" },
   { value: "sharp", label: "利落" }
-], lf = [
+], of = [
   { label: "跟随主题", value: "" },
   { label: "青瓷绿", value: "#0f766e" },
   { label: "商务蓝", value: "#2563eb" },
@@ -9692,7 +9698,7 @@ const sa = 70, Yr = 100, Wr = 90, Ze = {
   "--fd-tab-text",
   "--fd-sidebar-text",
   "--fd-sidebar-text-strong"
-], mt = ce({ ...Ze });
+], mt = ce({ ...He });
 let Xt = !1;
 const ra = /* @__PURE__ */ new WeakMap(), Jt = /* @__PURE__ */ new WeakMap(), Gr = /* @__PURE__ */ new WeakMap();
 function sf(e) {
@@ -9704,8 +9710,8 @@ function Qt(e) {
   if (!a) return;
   const t = /^#([0-9a-f]{3})$/i.exec(a);
   if (t) {
-    const [n, l, d] = t[1].split("");
-    return `#${n}${n}${l}${l}${d}${d}`.toLowerCase();
+    const [n, o, d] = t[1].split("");
+    return `#${n}${n}${o}${o}${d}${d}`.toLowerCase();
   }
   const r = /^#([0-9a-f]{6})$/i.exec(a);
   if (r)
@@ -9737,18 +9743,18 @@ function et(e, a, t) {
 }
 function Ie({ r: e, g: a, b: t }) {
   const r = (n) => {
-    const l = n / 255;
-    return l <= 0.03928 ? l / 12.92 : ((l + 0.055) / 1.055) ** 2.4;
+    const o = n / 255;
+    return o <= 0.03928 ? o / 12.92 : ((o + 0.055) / 1.055) ** 2.4;
   };
   return 0.2126 * r(e) + 0.7152 * r(a) + 0.0722 * r(t);
 }
-function Ke(e, a) {
+function Ze(e, a) {
   const t = Math.max(e, a), r = Math.min(e, a);
   return (t + 0.05) / (r + 0.05);
 }
 function df(e, a) {
   const t = rt(e), r = rt(a);
-  return !t || !r ? 1 : Ke(Ie(t), Ie(r));
+  return !t || !r ? 1 : Ze(Ie(t), Ie(r));
 }
 function uf(e, a, t) {
   const r = rt(e), n = rt(a);
@@ -9817,7 +9823,7 @@ const Ne = { r: 255, g: 255, b: 255 }, ct = { r: 0, g: 0, b: 0 }, qa = { r: 15, 
   // robin-night surface
   { r: 40, g: 36, b: 89 }
   // robin-night elevated
-], Ge = 4.5;
+], Ke = 4.5;
 function Zr(e, a, t) {
   return {
     r: Math.round(e.r * t + a.r * (1 - t)),
@@ -9825,25 +9831,25 @@ function Zr(e, a, t) {
     b: Math.round(e.b * t + a.b * (1 - t))
   };
 }
-function ia(e, a, t, r = Ge, n = 0) {
-  for (let l = Math.round(n * 100); l <= 100; l += 2) {
-    const d = xt(e, t, l / 100);
-    if (Ke(Ie(d), a) >= r)
+function ia(e, a, t, r = Ke, n = 0) {
+  for (let o = Math.round(n * 100); o <= 100; o += 2) {
+    const d = xt(e, t, o / 100);
+    if (Ze(Ie(d), a) >= r)
       return d;
   }
   return t;
 }
-function oc(e, a = !1) {
+function lc(e, a = !1) {
   const t = Qt(e);
   if (!t) return null;
   const r = rt(t);
   if (!r) return null;
-  const n = Ie(r), l = Ke(n, 1), d = Ke(n, 0);
+  const n = Ie(r), o = Ze(n, 1), d = Ze(n, 0);
   let u = "#ffffff", i = Ne, c = !0;
-  l < Ge && l < d && (c = !1, Ke(n, Ie(qa)) >= Ge ? (u = "#0f172a", i = qa) : Ke(n, Ie(Xa)) >= Ge ? (u = "#020617", i = Xa) : (u = "#000000", i = ct));
-  const v = Ie(i), g = c ? ct : Ne, b = ia(r, v, g, Ge, 0), V = qe(b), D = Ie(b), F = (K, w) => {
+  o < Ke && o < d && (c = !1, Ze(n, Ie(qa)) >= Ke ? (u = "#0f172a", i = qa) : Ze(n, Ie(Xa)) >= Ke ? (u = "#020617", i = Xa) : (u = "#000000", i = ct));
+  const v = Ie(i), g = c ? ct : Ne, b = ia(r, v, g, Ke, 0), V = qe(b), D = Ie(b), F = (K, w) => {
     const Q = xt(b, K ? Ne : ct, w);
-    return Ke(Ie(Q), v) >= Ge ? qe(Q) : qe(ia(b, v, g, Ge, w));
+    return Ze(Ie(Q), v) >= Ke ? qe(Q) : qe(ia(b, v, g, Ke, w));
   };
   let M, S;
   if (c)
@@ -9858,7 +9864,7 @@ function oc(e, a = !1) {
   })), B = (K) => {
     const w = Ie(K);
     return x.every(
-      ({ opaqueLum: j, softLum: Q }) => Ke(w, j) >= Ge && Ke(w, Q) >= Ge
+      ({ opaqueLum: j, softLum: Q }) => Ze(w, j) >= Ke && Ze(w, Q) >= Ke
     );
   }, P = a ? Ne : ct;
   let E = P;
@@ -9894,13 +9900,13 @@ function oc(e, a = !1) {
 }
 function qr(e) {
   const a = typeof e == "number" ? e : Number(e);
-  return Number.isFinite(a) ? Math.max(sa, Math.min(Yr, Math.round(a))) : Wr;
+  return Number.isFinite(a) ? Math.max(sa, Math.min(Wr, Math.round(a))) : Yr;
 }
-function lc(e) {
-  const t = (qr(e) - sa) / (Yr - sa), r = (g, b) => {
+function oc(e) {
+  const t = (qr(e) - sa) / (Wr - sa), r = (g, b) => {
     const V = rt(g), D = rt(b);
     return et(V, D, t);
-  }, n = r("#b6c2d2", "#ffffff"), l = r("#c6d1df", "#ffffff"), d = r("#99a8bd", "#edf2f8"), u = r("#aab7c9", "#ffffff"), i = Math.max(...Kr.map(Ie)), c = qe(ia(
+  }, n = r("#b6c2d2", "#ffffff"), o = r("#c6d1df", "#ffffff"), d = r("#99a8bd", "#edf2f8"), u = r("#aab7c9", "#ffffff"), i = Math.max(...Kr.map(Ie)), c = qe(ia(
     rt(r("#72839b", "#b8c7dc")),
     i,
     Ne
@@ -9911,31 +9917,32 @@ function lc(e) {
     "--fd-text-muted": c,
     "--fd-text-placeholder": v,
     "--fd-table-text": n,
-    "--fd-table-header-text": l,
+    "--fd-table-header-text": o,
     "--fd-tab-text": u,
     "--fd-sidebar-text": d,
-    "--fd-sidebar-text-strong": l
+    "--fd-sidebar-text-strong": o
   };
 }
 function Sa(e = {}) {
-  const a = $a().some((v) => v.value === e.preset) ? e.preset : Ze.preset, t = Ju.has(e.backgroundFx) ? e.backgroundFx : Ze.backgroundFx, r = Qu.has(e.clickFx) ? e.clickFx : Ze.clickFx, n = typeof e.borderBeam == "boolean" ? e.borderBeam : Ze.borderBeam, l = _u.has(e.density) ? e.density : Ze.density, d = ec.has(e.radiusScale) ? e.radiusScale : Ze.radiusScale, u = qr(e.darkTextBrightness), i = Qt(e.brandPrimary);
-  let c;
+  const a = $a().some((g) => g.value === e.preset) ? e.preset : He.preset, t = Ju.has(e.backgroundFx) ? e.backgroundFx : He.backgroundFx, r = Qu.has(e.clickFx) ? e.clickFx : He.clickFx, n = typeof e.borderBeam == "boolean" ? e.borderBeam : He.borderBeam, o = _u.has(e.density) ? e.density : He.density, d = ec.has(e.radiusScale) ? e.radiusScale : He.radiusScale, u = e.shellStyle === "deckcore" || e.shellStyle === "classic" ? e.shellStyle : He.shellStyle, i = qr(e.darkTextBrightness), c = Qt(e.brandPrimary);
+  let v;
   if (e.customTokens && typeof e.customTokens == "object") {
-    const v = {};
-    for (const [g, b] of Object.entries(e.customTokens))
-      g.startsWith("--") && typeof b == "string" && b.trim() && (v[g] = b.trim());
-    Object.keys(v).length > 0 && (c = v);
+    const g = {};
+    for (const [b, V] of Object.entries(e.customTokens))
+      b.startsWith("--") && typeof V == "string" && V.trim() && (g[b] = V.trim());
+    Object.keys(g).length > 0 && (v = g);
   }
   return {
     preset: a,
     backgroundFx: t,
     clickFx: r,
     borderBeam: n,
-    density: l,
+    density: o,
     radiusScale: d,
-    darkTextBrightness: u,
-    ...i ? { brandPrimary: i } : {},
-    ...c ? { customTokens: c } : {}
+    shellStyle: u,
+    darkTextBrightness: i,
+    ...c ? { brandPrimary: c } : {},
+    ...v ? { customTokens: v } : {}
   };
 }
 function sc(e) {
@@ -9945,18 +9952,18 @@ function Ut(e = {}, a) {
   const t = sc(a), r = !a || typeof document < "u" && a === document.documentElement, n = Sa(e);
   if (r ? ("brandPrimary" in e && (Xt = e.brandPrimary === null || e.brandPrimary === ""), mt.value = n) : t && ("brandPrimary" in e && Gr.set(t, e.brandPrimary === null || e.brandPrimary === ""), Jt.set(t, n)), !t)
     return n;
-  const l = qu(n.preset), d = Lt(n.preset);
-  t.setAttribute("data-fd-theme", n.preset), t.setAttribute("data-fd-theme-base", d.extends || n.preset), t.setAttribute("data-fd-theme-mode", l ? "dark" : "light"), t.setAttribute("data-fd-bg-fx", n.backgroundFx), t.setAttribute("data-fd-click-fx", n.clickFx), typeof t.removeAttribute == "function" && (t.removeAttribute("data-fd-surface"), t.removeAttribute("data-fd-glass-intensity"), t.removeAttribute("data-fd-cursor-glow")), t.setAttribute("data-fd-border-beam", n.borderBeam ? "on" : "off"), t.setAttribute("data-fd-density", n.density), t.setAttribute("data-fd-radius", n.radiusScale), l ? t.setAttribute("data-fd-dark-text-brightness", String(n.darkTextBrightness)) : typeof t.removeAttribute == "function" && t.removeAttribute("data-fd-dark-text-brightness");
+  const o = qu(n.preset), d = Lt(n.preset);
+  t.setAttribute("data-fd-theme", n.preset), t.setAttribute("data-fd-theme-base", d.extends || n.preset), t.setAttribute("data-fd-theme-mode", o ? "dark" : "light"), t.setAttribute("data-fd-bg-fx", n.backgroundFx), t.setAttribute("data-fd-click-fx", n.clickFx), typeof t.removeAttribute == "function" && (t.removeAttribute("data-fd-surface"), t.removeAttribute("data-fd-glass-intensity"), t.removeAttribute("data-fd-cursor-glow")), t.setAttribute("data-fd-border-beam", n.borderBeam ? "on" : "off"), t.setAttribute("data-fd-density", n.density), t.setAttribute("data-fd-radius", n.radiusScale), t.setAttribute("data-fd-shell", n.shellStyle), o ? t.setAttribute("data-fd-dark-text-brightness", String(n.darkTextBrightness)) : typeof t.removeAttribute == "function" && t.removeAttribute("data-fd-dark-text-brightness");
   const u = ra.get(t);
   if (u) {
     for (const b of u)
       t.style.removeProperty(b);
     u.clear();
   }
-  const i = l ? lc(n.darkTextBrightness) : null;
+  const i = o ? oc(n.darkTextBrightness) : null;
   for (const b of ac)
     i && i[b] ? t.style.setProperty(b, i[b]) : t.style.removeProperty(b);
-  const c = n.brandPrimary || (d.extends ? d.actionPrimary : void 0), v = c ? oc(c, l) : null;
+  const c = n.brandPrimary || (d.extends ? d.actionPrimary : void 0), v = c ? lc(c, o) : null;
   for (const b of tc)
     v && v[b] ? t.style.setProperty(b, v[b]) : t.style.removeProperty(b);
   const g = { ...d.tokens, ...n.customTokens };
@@ -9998,7 +10005,7 @@ function dc() {
     }
 }
 function uc(e, a = !0, t) {
-  const r = !t || typeof document < "u" && t === document.documentElement, n = r ? mt.value : Jt.get(t) || Ze, l = r ? Xt : Gr.get(t) || !1, d = a && r ? Xr() : null, u = "brandPrimary" in e, i = u && (e.brandPrimary === null || e.brandPrimary === ""), c = u ? Qt(e.brandPrimary) : void 0, v = !!(d && "brandPrimary" in d && (d.brandPrimary === null || d.brandPrimary === "")), g = u ? i : l || v, b = {
+  const r = !t || typeof document < "u" && t === document.documentElement, n = r ? mt.value : Jt.get(t) || He, o = r ? Xt : Gr.get(t) || !1, d = a && r ? Xr() : null, u = "brandPrimary" in e, i = u && (e.brandPrimary === null || e.brandPrimary === ""), c = u ? Qt(e.brandPrimary) : void 0, v = !!(d && "brandPrimary" in d && (d.brandPrimary === null || d.brandPrimary === "")), g = u ? i : o || v, b = {
     ...n,
     ...e
   };
@@ -10017,7 +10024,7 @@ function cc(e) {
   Xt = !!(t && (a?.brandPrimary === null || a?.brandPrimary === ""));
   const n = t ? a?.brandPrimary ?? null : e?.brandPrimary;
   return Sa({
-    ...Ze,
+    ...He,
     ...e || {},
     ...a || {},
     brandPrimary: n,
@@ -10035,14 +10042,14 @@ Ee(Ku, () => {
     }
 }, { flush: "sync" });
 export {
-  lf as BRAND_COLOR_PRESETS,
+  of as BRAND_COLOR_PRESETS,
   su as CRON_NICKNAMES,
-  lu as CRON_QUICK_PRESETS,
-  Yr as DARK_TEXT_BRIGHTNESS_MAX,
+  ou as CRON_QUICK_PRESETS,
+  Wr as DARK_TEXT_BRIGHTNESS_MAX,
   sa as DARK_TEXT_BRIGHTNESS_MIN,
-  Wr as DEFAULT_DARK_TEXT_BRIGHTNESS,
-  Ze as DEFAULT_FLOWDESK_THEME,
-  la as FLOWDESK_LOCALE_BUNDLES,
+  Yr as DEFAULT_DARK_TEXT_BRIGHTNESS,
+  He as DEFAULT_FLOWDESK_THEME,
+  oa as FLOWDESK_LOCALE_BUNDLES,
   Ur as FLOWDESK_LOCALE_KEY,
   Hu as FLOWDESK_TIMEZONE_OPTIONS,
   hc as FdBadge,
@@ -10084,7 +10091,7 @@ export {
   af as THEME_CLICK_FX_OPTIONS,
   nf as THEME_DENSITY_OPTIONS,
   wa as THEME_PRESET_OPTIONS,
-  of as THEME_RADIUS_OPTIONS,
+  lf as THEME_RADIUS_OPTIONS,
   rf as THEME_VIBE_PRESETS,
   Ut as applyFlowDeskTheme,
   uf as blendHexOver,
@@ -10096,11 +10103,11 @@ export {
   Oc as computeTrendDelta,
   Rr as countActiveFilterRules,
   ea as createFilterGroup,
-  Wi as createFilterRule,
+  Yi as createFilterRule,
   jr as createFlowDeskLocaleContext,
-  oc as deriveBrandPalette,
-  lc as deriveDarkTextPalette,
-  Yc as dismissAllFdToasts,
+  lc as deriveBrandPalette,
+  oc as deriveDarkTextPalette,
+  Wc as dismissAllFdToasts,
   It as dismissFdToast,
   Ou as enUS,
   Ki as evaluateFilterGroup,
@@ -10113,7 +10120,7 @@ export {
   Lt as getThemePresetOption,
   Zc as handleFdConfirmEscape,
   Lr as hasVisibleFdConfirm,
-  Wc as hasVisibleFdToasts,
+  Yc as hasVisibleFdToasts,
   rt as hexToRgb,
   Lu as interpolateLocaleMessage,
   qu as isDarkThemePreset,
@@ -10136,7 +10143,7 @@ export {
   Sa as sanitizeThemeConfig,
   ic as saveStoredFlowDeskTheme,
   ff as selectFlowDeskPreset,
-  Wu as setFlowDeskTimeZone,
+  Yu as setFlowDeskTimeZone,
   Gc as showFdConfirm,
   Nu as showFdToast,
   Hc as showFdToastPromise,

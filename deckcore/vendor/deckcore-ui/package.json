@@ -1,7 +1,7 @@
 {
-  "name": "@flowdesk/ui",
+  "name": "@plinth-lab/deckcore-ui",
   "version": "0.1.0",
-  "description": "FlowDesk Design System & Enterprise Vue 3 UI Primitives powered by Reka UI + Tailwind CSS v4 tokens",
+  "description": "Plinth DeckCore Design System & Enterprise Vue 3 UI Primitives powered by Reka UI + Tailwind CSS v4 tokens",
   "type": "module",
   "main": "./flowdesk-ui.umd.cjs",
   "module": "./flowdesk-ui.es.js",

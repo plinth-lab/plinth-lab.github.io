@@ -9,9 +9,10 @@
  * 5. Full everyday admin foundation checklist (with themes mentioned concisely)
  * 6. Clear comparison & quick-start CTA
  */
-import { ref } from 'vue'
-import PageCopilotSandbox from './PageCopilotSandbox.vue'
-import ExcelGridSandbox from './ExcelGridSandbox.vue'
+import { defineAsyncComponent, ref } from 'vue'
+import RealDeckCoreGridDemo from './RealDeckCoreGridDemo.vue'
+
+const PageCopilotSandbox = defineAsyncComponent(() => import('./PageCopilotSandbox.vue'))
 
 const previewTab = ref<'excel' | 'copilot'>('excel')
 
@@ -24,12 +25,12 @@ const metrics = [
   {
     value: '老项目渐进式升级',
     label: '多框架多版本平滑升级',
-    detail: 'PHP 7.2~8.5 · TP5/TP8 · Laravel 10–12 通用，支持分阶段接入与业务迁移',
+    detail: '仅需 ~20 行桥接配置即可支持所有 PHP 7.2~8.5 框架底座（内置 ThinkPHP 5/8、Laravel、Yii2、Symfony、Hyperf/Webman 适配）',
   },
   {
     value: '10 万行超级数据表',
     label: '多列排序、框选合计与制图',
-    detail: '万级虚拟下拉/树选、图片/视频列预览、框选统计制图、复制直贴 Excel',
+    detail: '10 万项虚拟下拉/树选、图片/视频列预览、框选统计制图、复制直贴 Excel',
   },
   {
     value: 'AI 导数 + taskd 任务',
@@ -44,7 +45,7 @@ const teamScenarios = [
     title: '运营后台开箱即用，帮助后端团队快速搭建运营界面',
     pain: '痛点：业务急着上线，没时间从零打磨权限、表单、大表和导出，也没预算养专职前端天天修后台细节。',
     outcomes: [
-      '凝聚多年高并发真实运营业务沉淀：开箱自带万级虚拟下拉/树选、快捷日期、图片/视频列、批量栏、异步导出与任务中心',
+      '凝聚多年高并发真实运营业务沉淀：开箱自带 10 万项虚拟下拉/树选、快捷日期、图片/视频列、批量栏、异步导出与任务中心',
       '只需后端输出配置与接口，即可直接上线高完成度运营后台，不再从零造轮子',
       '支持自定义数据库表前缀（默认 deckcore_），安装时可配置前缀以避免业务表名冲突',
     ],
@@ -90,12 +91,12 @@ const highlights = [
   {
     tag: '老项目平滑升级',
     title: '多框架多版本原生兼容，辅助迁移纯业务代码',
-    summary: '一套底座同时支持 PHP 7.2~8.5 及 TP5/TP8/Laravel 10–12/PSR-7。老项目先原位接入把底层彻底解耦，后续只需把纯业务代码交给 AI 迁移，可逐步迁移框架版本，具体兼容范围见能力交付矩阵。',
+    summary: '仅需 ~20 行桥接配置即可接入所有 PHP 7.2~8.5 框架或自研原生底座（内置 ThinkPHP 5/8、Laravel、Yii2、Symfony、Hyperf/Webman 适配）。老项目先原位接入把底层彻底解耦，后续只需把纯业务代码交给 AI 迁移，平滑升级框架版本。',
   },
   {
     tag: '动态扩展表单 & 选项联动',
-    title: '0 代码在线加字段免发版 + 万级虚拟搜索与多级级联联动',
-    summary: '业务表留一个 JSON 容器即可在后台在线增删扩展字段与分组；万级虚拟下拉/树选、常用项置顶、多级级联联动与结构化明细子表全配置化托管，大幅减少重复前端模板代码。',
+    title: '0 代码在线加字段免发版 + 10 万项虚拟搜索与多级级联联动',
+    summary: '业务表留一个 JSON 容器即可在后台在线增删扩展字段与分组；10 万项虚拟下拉/树选、常用项置顶、多级级联联动与结构化明细子表全配置化托管，大幅减少重复前端模板代码。',
   },
   {
     tag: '10 万行超级大表 & AI 副驾驶',
@@ -109,7 +110,7 @@ const baselineGroups = [
     title: '核心业务表单与选择器沉淀',
     items: [
       '动态扩展表单（JSON 容器在线加字段、分组排序、导入导出）',
-      '万级虚拟下拉 / 虚拟树选、常用项置顶与远程共享缓存',
+      '10 万项虚拟下拉 / 虚拟树选、常用项置顶与远程共享缓存',
       '多级选项联动配置化（声明依赖即可自动级联刷新）',
       '结构化明细行表单（阶梯配置/多行子表，支持粘贴与撤销）',
       '高级筛选器、弹窗/抽屉表单、行内编辑、多标签缓存与多主题扩展',
@@ -142,7 +143,7 @@ const baselineGroups = [
       '拒绝优先 RBAC（菜单/按钮/字段/行级数据范围）与权限诊断',
       'Append-Only 防篡改审计（30 天留存、法律保全、SIEM 导出）',
       'SaaS 多租户协程隔离、自定义表前缀（默认 deckcore_）',
-      'PHP 7.2~8.5 · MySQL 5.6+/PG/SQLite · CLI 四步安装与离线授权',
+      'PHP 7.2~8.5 任意框架/原生底座 · MySQL 5.6+/PG/SQLite · CLI 四步安装与离线授权',
     ],
   },
 ]
@@ -151,7 +152,7 @@ const comparisons = [
   {
     dim: '新增一个业务模块的工作量',
     deckcore: '零前端模板：后端一份 Schema 即可跑通列表/筛选/联动/表单/导出，大幅减少重复前端模板代码',
-    filament: '绑定新版 Laravel + Livewire，缺少配置化扩展表单与万级树选沉淀',
+    filament: '绑定新版 Laravel + Livewire，缺少配置化扩展表单与 10 万项树选沉淀',
     lowcode: '简单页面快，复杂联动、扩展字段和权限校验通常需要定制开发',
   },
   {
@@ -214,10 +215,10 @@ const comparisons = [
     <section class="dc-section">
       <div class="dc-section-head dc-live-head">
         <div>
-          <span class="dc-eyebrow">Live Preview · 直接动手试</span>
-          <h2 class="dc-section-title">先看实际体验：10 万行超级大表 &amp; AI 副驾驶侧边栏</h2>
+          <span class="dc-eyebrow">Live Full-Stack Demo · 100% 真实运行中的后台</span>
+          <h2 class="dc-section-title">所见即真实框架 UI：直接在线操作完整 PHP + Vue 3 后台</h2>
           <p class="dc-section-desc">
-            试试按住鼠标拖拽框选营收/订单列看实时合计与一键制图、点击图片/视频列预览、或向右侧 AI 副驾驶提问。
+            下方直接嵌入运行中的真实全栈演示环境（<code>demo.plinth-lab.com</code>，每日凌晨自动重置），零模拟 UI——可直接体验真实侧边栏、主题工坊、10 万行大表、动态扩展表单、文档中心与权限审计。
           </p>
         </div>
         <div class="dc-live-switch">
@@ -227,7 +228,7 @@ const comparisons = [
             :class="{ 'dc-btn--active': previewTab === 'excel' }"
             @click="previewTab = 'excel'"
           >
-            📊 100,000 行大表
+            📊 真实大表与 10 万项筛选
           </button>
           <button
             type="button"
@@ -237,11 +238,20 @@ const comparisons = [
           >
             ✨ AI 副驾驶侧边栏
           </button>
-          <a class="dc-btn dc-btn--primary" href="/demo">打开完整互动演示台 →</a>
+          <a
+            class="dc-btn dc-btn--primary"
+            href="https://demo.plinth-lab.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            进入真实在线后台 ↗
+          </a>
         </div>
       </div>
 
-      <ExcelGridSandbox v-if="previewTab === 'excel'" />
+      <ClientOnly v-if="previewTab === 'excel'">
+        <RealDeckCoreGridDemo />
+      </ClientOnly>
       <PageCopilotSandbox v-else />
     </section>
 

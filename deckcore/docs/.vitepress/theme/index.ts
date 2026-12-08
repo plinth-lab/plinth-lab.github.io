@@ -1,31 +1,27 @@
+import { defineAsyncComponent } from 'vue'
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import DeckCoreHomeShowcase from './components/DeckCoreHomeShowcase.vue'
-import DemoWorkbench from './components/DemoWorkbench.vue'
-import ExcelGridSandbox from './components/ExcelGridSandbox.vue'
-import CrudExtensionSandbox from './components/CrudExtensionSandbox.vue'
-import AiDataExportSandbox from './components/AiDataExportSandbox.vue'
-import ThemePreviewSandbox from './components/ThemePreviewSandbox.vue'
-import PageCopilotSandbox from './components/PageCopilotSandbox.vue'
-import DocCenterSandbox from './components/DocCenterSandbox.vue'
-import '../../../vendor/deckcore-ui/flowdesk-ui.css'
+import RealDeckCoreGridDemo from './components/RealDeckCoreGridDemo.vue'
 import './style.css'
 
 /**
  * Plinth DeckCore VitePress theme extension.
- * Registers landing showcase and full-width interactive demo workbench components.
+ * Keeps homepage bundle lean by lazy-loading secondary workbench & sandbox components on demand.
  */
 const theme: Theme = {
   extends: DefaultTheme,
   enhanceApp({ app }) {
     app.component('DeckCoreHomeShowcase', DeckCoreHomeShowcase)
-    app.component('DemoWorkbench', DemoWorkbench)
-    app.component('ExcelGridSandbox', ExcelGridSandbox)
-    app.component('CrudExtensionSandbox', CrudExtensionSandbox)
-    app.component('AiDataExportSandbox', AiDataExportSandbox)
-    app.component('ThemePreviewSandbox', ThemePreviewSandbox)
-    app.component('PageCopilotSandbox', PageCopilotSandbox)
-    app.component('DocCenterSandbox', DocCenterSandbox)
+    app.component('RealDeckCoreGridDemo', RealDeckCoreGridDemo)
+    app.component('DeckCorePricingPage', defineAsyncComponent(() => import('./components/DeckCorePricingPage.vue')))
+    app.component('DemoWorkbench', defineAsyncComponent(() => import('./components/DemoWorkbench.vue')))
+    app.component('ExcelGridSandbox', defineAsyncComponent(() => import('./components/ExcelGridSandbox.vue')))
+    app.component('CrudExtensionSandbox', defineAsyncComponent(() => import('./components/CrudExtensionSandbox.vue')))
+    app.component('AiDataExportSandbox', defineAsyncComponent(() => import('./components/AiDataExportSandbox.vue')))
+    app.component('ThemePreviewSandbox', defineAsyncComponent(() => import('./components/ThemePreviewSandbox.vue')))
+    app.component('PageCopilotSandbox', defineAsyncComponent(() => import('./components/PageCopilotSandbox.vue')))
+    app.component('DocCenterSandbox', defineAsyncComponent(() => import('./components/DocCenterSandbox.vue')))
   },
 }
 

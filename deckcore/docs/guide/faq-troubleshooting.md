@@ -49,7 +49,53 @@ title: 常见报错、排障清单与升级 FAQ
 
 ---
 
-## 4. 一键环境自检命令
+## 4. 生产部署配置参考（Nginx + PHP-FPM / 安全加固）
+
+上线生产环境时，建议按以下基线配置 Nginx 反向代理：
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name admin.example.com;
+
+    # 1. 开启静态资源长缓存与 Gzip（确保 Vue 运行时和 10 万行 NDJSON 报表高压缩）
+    gzip on;
+    gzip_types application/javascript text/css application/json application/x-ndjson;
+
+    location /static/deckcore/ {
+        alias /var/www/app/public/static/deckcore/;
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # 2. 登录接口防爆破限流（示例：单 IP 6 次/分钟）
+    location ~ ^/(flowdesk|deckcore)/auth/(credentials|login) {
+        limit_req zone=dc_login burst=5 nodelay;
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+
+    # 3. 禁用流式大表导出接口缓冲，防止 10 万行报表内存堆积
+    location /api/ {
+        proxy_buffering off;
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    }
+}
+```
+
+上线前 checklist：
+1. 关闭 `php.ini` 中的 `display_errors = Off` 与 `expose_php = Off`；
+2. 确认 HTTPS 终结后正确透传 `X-Forwarded-Proto: https`，避免 `WriteOriginGuard` 误判同源协议；
+3. 若启用 `taskd` 异步任务中心，在系统 Crontab 中配置 1 条守护拉起命令并开启日志轮转。
+
+---
+
+## 5. 一键环境自检命令
 
 上线前或排查异常时，随时运行内置体检命令：
 

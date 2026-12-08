@@ -4,7 +4,7 @@ title: 动态扩展表单、选项联动与明细子表
 
 # 动态扩展表单、选项联动与结构化明细子表手册
 
-> 这是磐台区别于普通 CRUD 框架的核心生产力模块：解决后台业务中最常见的三大硬骨头——**频繁加字段发版、万级多级联动筛选、表单内嵌复杂多行 JSON 配置**。
+> 这是磐台区别于普通 CRUD 框架的核心生产力模块：解决后台业务中最常见的三大硬骨头——**频繁加字段发版、10 万项多级联动筛选、表单内嵌复杂多行 JSON 配置**。
 
 ---
 
@@ -15,19 +15,28 @@ title: 动态扩展表单、选项联动与明细子表
 
 ### 接入只需 2 步
 
-**第一步：业务表预留 1 个 JSON/TEXT 扩展列（例如 `ext_json`）**
+**第一步：执行扩展配置表 DDL（`packages/php/sql/mysql/field_config.sql`）并在业务表预留 1 个 JSON/TEXT 扩展列（例如 `ext_json`）**
 
 ```sql
+-- 1) 首次接入扩展字段能力时，先导入 packages/php/sql/mysql/field_config.sql 创建 flowdesk_field_config 配置表
+-- 2) 在需要动态加字段的业务表预留 JSON/TEXT 容器列：
 ALTER TABLE biz_activity ADD COLUMN ext_json TEXT NULL COMMENT '动态扩展字段 JSON 容器';
 ```
 
-**第二步：在业务控制器中声明 `ExtensionFieldConfigService`**
+**第二步：在宿主应用中初始化 `FieldConfigSupport` 与 `ExtensionFieldConfigService`**
 
 ```php
 <?php
 
+use Plinth\DeckCore\Core\Database\PdoConnection;
 use Plinth\DeckCore\Core\FieldConfig\ExtensionFieldConfigService;
+use Plinth\DeckCore\Core\FieldConfig\FieldConfigSupport;
 
+// 1) 初始化扩展字段支撑服务（复用业务 PDO 连接）
+$db = new PdoConnection($pdo);
+$fieldConfigSupport = new FieldConfigSupport($db);
+
+// 2) 声明业务模块的动态扩展配置服务
 $extService = new ExtensionFieldConfigService(
     $fieldConfigSupport,
     'biz_activity',                  // 业务表名
@@ -35,6 +44,12 @@ $extService = new ExtensionFieldConfigService(
     ['ext_json'],                    // 允许承载动态字段的 JSON 容器列
     ['基础扩展', '风控与结算', '运营标签'] // 表单分组顺序（后台可按分组展示与拖拽排序）
 );
+
+// 3) 导出扩展字段管理页 Schema，并对接配置列表 / 保存接口
+$configPageSchema = $extService->schema('/api/activity/ext-fields');
+// 列表查询：$extService->rows($request->query());
+// 新增/编辑：$extService->save($request->all());
+// 运行时合并：$runtime = $fieldConfigSupport->runtime('biz_activity');
 ```
 
 接入后自动获得：
@@ -44,7 +59,7 @@ $extService = new ExtensionFieldConfigService(
 
 ---
 
-## 2. 万级选项搜索与多级级联联动配置化
+## 2. 10 万项选项搜索与多级级联联动配置化
 
 通过 `SelectorConfigService` 与 `Field` / `StructuredRowField` 的联动声明，告别每个页面手写 `watch` 和远程下拉联调：
 
@@ -70,7 +85,7 @@ $channelField = Field::multiSelect('channel_ids', '投放渠道')
 
 | 能力 | 配置方式 | 解决的痛点 |
 |---|---|---|
-| **10 万级虚拟滚动** | `->virtualThreshold(100)` | 渠道/账号/游戏列表上万条时打开下拉不再卡死浏览器 |
+| **10 万项虚拟滚动** | `->virtualThreshold(100)` | 渠道/账号/游戏列表达 10 万项时打开下拉依然毫秒响应、不卡浏览器 |
 | **常用项置顶（Pin）** | `->optionPinning(true, 10)` | 运营每天只看 3–5 个核心渠道，置顶后无需反复搜索 |
 | **共享选项缓存** | `sharedLookupCache` | 多个 Tab 复用同一份选项字典，不重复请求后端 |
 | **级联依赖刷新** | `->dependsOn('region_id')->remoteOnDependencyChange(true)` | 上级选项变化自动清空/重拉下级选项，零手写联动 JS |

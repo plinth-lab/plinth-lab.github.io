@@ -1,6 +1,9 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig } from 'vitepress'
 
 const siteBase = process.env.DOCS_BASE || '/'
+let cachedSearchPrefetchLinks: Array<['link', Record<string, string>]> | null = null
 
 export default defineConfig({
   base: siteBase,
@@ -17,45 +20,90 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: '磐石工坊 · 磐台 Plinth DeckCore' }],
     ['meta', { property: 'og:type', content: 'website' }],
   ],
+  transformHead({ siteConfig }) {
+    if (cachedSearchPrefetchLinks === null) {
+      const chunksDir = path.join(siteConfig.outDir, 'assets', 'chunks')
+      if (fs.existsSync(chunksDir)) {
+        const prefix = siteBase.endsWith('/') ? siteBase : `${siteBase}/`
+        cachedSearchPrefetchLinks = fs
+          .readdirSync(chunksDir)
+          .filter((name) => /^(VPLocalSearchBox|@localSearchIndex).*\.js$/.test(name))
+          .map((name) => [
+            'link',
+            { rel: 'prefetch', as: 'script', href: `${prefix}assets/chunks/${name}` },
+          ])
+      } else {
+        cachedSearchPrefetchLinks = []
+      }
+    }
+    return cachedSearchPrefetchLinks
+  },
   themeConfig: {
     logo: '/logo.png',
     siteTitle: '磐台 DeckCore',
     nav: [
       { text: '首页', link: '/' },
-      { text: '互动演示台', link: '/demo' },
-      { text: '上手文档', link: '/guide/quick-start' },
-      { text: 'AI 辅助分析', link: '/guide/ai-copilot-bi' },
+      {
+        text: '在线体验',
+        items: [
+          { text: '框架全栈演示 (Demo)', link: 'https://demo.plinth-lab.com/' },
+          { text: '多后台统一权限总控台 (Hub)', link: 'https://hub.plinth-lab.com/' },
+          { text: '套件 A：海外买量发行运营后台', link: 'https://ua.plinth-lab.com/' },
+          { text: '套件 B：游戏 GM 与研发运营后台', link: 'https://game.plinth-lab.com/' },
+        ],
+      },
+      { text: '快速开始', link: '/guide/quick-start' },
+      { text: '开发手册', link: '/guide/secondary-dev-backend' },
       { text: '版本与定价', link: '/pricing' },
-      { text: '商业授权', link: '/guide/license-commercial' },
     ],
     sidebar: {
       '/guide/': [
         {
-          text: '一、入门与多框架接入',
+          text: '起步',
+          collapsed: false,
           items: [
-            { text: '3 分钟演示 / 15 分钟正式接入', link: '/guide/quick-start' },
-            { text: '能力交付矩阵（已内置 / 接入 / 规划）', link: '/guide/capabilities-matrix' },
-            { text: 'Laravel / ThinkPHP / PSR-7 接入', link: '/guide/frameworks' },
-            { text: '架构全景与多库迁移（001~008）', link: '/guide/architecture' },
+            { text: '快速开始', link: '/guide/quick-start' },
+            { text: '能力交付矩阵', link: '/guide/capabilities-matrix' },
+            { text: '框架接入指南', link: '/guide/frameworks' },
+            { text: '架构与数据库迁移', link: '/guide/architecture' },
           ],
         },
         {
-          text: '二、核心开发手册（TP5/Layui 速查）',
+          text: '后端开发',
+          collapsed: false,
           items: [
-            { text: '页面 Schema、表格与表单全量参考', link: '/guide/page-schema-crud' },
-            { text: '动态扩展表单、选项联动与明细子表', link: '/guide/extension-and-selectors' },
-            { text: 'taskd 异步任务中心与 Crontab 替代', link: '/guide/taskd-async' },
-            { text: '前端 SDK、Excel 网格与组件库', link: '/guide/frontend-sdk' },
+            { text: '后端总览与能力开启', link: '/guide/secondary-dev-backend' },
+            { text: '端到端 CRUD 实战', link: '/guide/crud-e2e-tutorial' },
+            { text: 'Schema 属性字典', link: '/guide/schema-reference' },
+            { text: '页面与表格表单详解', link: '/guide/page-schema-crud' },
+            { text: '动态扩展与多级联动', link: '/guide/extension-and-selectors' },
           ],
         },
         {
-          text: '三、AI 能力、安全治理与商业化',
+          text: '前端与组件',
+          collapsed: false,
           items: [
-            { text: 'Page Copilot、AI 导数与受控 BI', link: '/guide/ai-copilot-bi' },
-            { text: '四模式登录、RBAC 与 SIEM 审计', link: '/guide/auth-rbac-audit' },
-            { text: '多租户协程隔离（Fiber / Swoole）', link: '/guide/multi-tenant' },
-            { text: 'Ed25519 离线商业授权', link: '/guide/license-commercial' },
-            { text: '常见报错、排障清单与升级 FAQ', link: '/guide/faq-troubleshooting' },
+            { text: '前端 SDK 与自定义页', link: '/guide/secondary-dev-frontend' },
+            { text: 'Excel 网格与组件库', link: '/guide/frontend-sdk' },
+          ],
+        },
+        {
+          text: '认证与安全',
+          collapsed: false,
+          items: [
+            { text: '登录、RBAC 与审计', link: '/guide/auth-rbac-audit' },
+            { text: 'SSO 与多租户开发', link: '/guide/secondary-dev-auth-sso' },
+            { text: '多租户协程隔离', link: '/guide/multi-tenant' },
+          ],
+        },
+        {
+          text: '进阶与运维',
+          collapsed: false,
+          items: [
+            { text: 'taskd 异步任务中心', link: '/guide/taskd-async' },
+            { text: 'AI 副驾驶与受控 BI', link: '/guide/ai-copilot-bi' },
+            { text: '离线商业授权', link: '/guide/license-commercial' },
+            { text: '生产部署与排障 FAQ', link: '/guide/faq-troubleshooting' },
           ],
         },
       ],

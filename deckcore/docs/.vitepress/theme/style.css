@@ -5,6 +5,7 @@
  */
 
 :root {
+  --vp-layout-max-width: 1560px;
   --vp-c-brand-1: #b45309;
   --vp-c-brand-2: #d97706;
   --vp-c-brand-3: #92400e;
@@ -56,6 +57,71 @@
 .VPHero .tagline {
   max-width: 680px;
   line-height: 1.65;
+}
+
+/* Prevent horizontal layout shift / flash when VitePress search modal locks body scroll */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Widen doc reading column so 3-column guide pages don't feel cramped */
+.VPDoc.has-aside .content-container {
+  max-width: 860px !important;
+}
+
+.VPDoc:not(.has-sidebar) .content-container {
+  max-width: 980px !important;
+}
+
+/* Crisp engineering-manual sidebar tree styling (single-line items, subtle active pill, clean hierarchy) */
+.VPSidebar {
+  padding-top: 16px !important;
+}
+
+.VPSidebarItem.level-0 {
+  padding-bottom: 10px !important;
+}
+
+.VPSidebarItem.level-0 + .VPSidebarItem.level-0 {
+  border-top: 1px solid var(--dc-border);
+  padding-top: 10px !important;
+}
+
+.VPSidebarItem.level-0 > .item > .text {
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em;
+  color: var(--dc-text) !important;
+  padding: 5px 0 !important;
+}
+
+.VPSidebarItem.level-1 > .item {
+  border-radius: 7px;
+  padding: 0 10px !important;
+  margin: 2px 0;
+  transition: background-color 0.14s ease;
+}
+
+.VPSidebarItem.level-1 > .item:hover {
+  background-color: var(--dc-surface-elevated);
+}
+
+.VPSidebarItem.level-1 > .item > .link > .text {
+  font-size: 13.5px !important;
+  line-height: 22px !important;
+  padding: 5px 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.VPSidebarItem.level-1.is-active > .item {
+  background-color: var(--dc-accent-soft);
+}
+
+.VPSidebarItem.level-1.is-active > .item > .link > .text {
+  font-weight: 600 !important;
+  color: var(--dc-accent) !important;
 }
 
 .dc-section {

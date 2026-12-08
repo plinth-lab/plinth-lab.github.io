@@ -18,7 +18,7 @@ title: 前端 SDK、Excel 网格与主题工坊
 
 专为高频运营分析与大表核对场景打磨：
 
-- 30,000 行前端双列排序实测约 **23 ms**；
+- 30,000 行前端双列排序通过自动化性能门禁（`< 150 ms`，Apple Silicon / Node 22 实测热排序约 **23 ms**、冷排序约 **50–120 ms**）；
 - 支持表头图钉冻结、列宽调整、快捷键复制与 CSV / Excel 导出；
 - 配合后端无 `COUNT(*)` 游标分页与流式查询取消（`QueryCancellationHandler`），避免大表慢查询拖垮数据库。
 
@@ -95,7 +95,7 @@ registerCustomPage('app.operations', {
 
 ## 6. 手把手添加一个自定义表单字段
 
-简单显示控件可通过 `registerFlowDeskCustomField(key, component)` 注册。它位于 `src/runtime/customFieldRegistry.ts`，是源码接入点；若只拿到编译资产，需在交付时确认可用的扩展打包方式，不能假定该函数已暴露为浏览器全局 API。
+简单显示控件可通过 `registerDeckCoreCustomField(key, component)` 注册（兼容旧别名 `registerFlowDeskCustomField`）。它位于 `src/runtime/customFieldRegistry.ts`，是源码接入点；若只拿到编译资产，需在交付时确认可用的扩展打包方式，不能假定该函数已暴露为浏览器全局 API。
 
 ### 第 1 步：编写遵守 v-model 契约的组件
 
@@ -144,20 +144,20 @@ function onInput(event: Event): void {
 
 ```ts
 import CustomerNameField from './custom-fields/CustomerNameField.vue'
-import { registerFlowDeskCustomField } from './runtime/customFieldRegistry'
+import { registerDeckCoreCustomField } from './runtime/customFieldRegistry'
 ```
 
 在同文件的挂载执行前加入：
 
 ```ts
-registerFlowDeskCustomField('app.customer-name', CustomerNameField)
+registerDeckCoreCustomField('app.customer-name', CustomerNameField)
 ```
 
 注册只需执行一次；不需要把业务组件写进框架自带注册中心。需要自定义校验、序列化或详情格式化时，再使用 `src/sdk/pluginRegistry.ts` 导出的 `registerFieldAdapter()`，按 `src/runtime/fields/` 的 `FieldAdapter` 契约实现完整适配器。
 
 ### 第 3 步：在 Schema 中使用字段
 
-以演示的“订阅订单”为例，找到 `apps/demo-server/src/DemoApp.php` 中已有 `customer_name` 字段定义，将它替换为：
+以演示的“订阅订单”为例，找到 `apps/demo-server/src/DemoSchemas.php` 中已有 `customer_name` 字段定义，将它替换为：
 
 ```php
 [
